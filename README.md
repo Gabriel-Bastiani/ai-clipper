@@ -1,4 +1,4 @@
-<p align="center"><img src="public/icon.png" width="96" alt="AI Clipper" /></p>
+![AI Clipper](images/banner.png)
 
 # AI Clipper
 
