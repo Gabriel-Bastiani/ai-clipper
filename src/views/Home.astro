@@ -7,6 +7,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = T[lang].home
 const v = await latest()
+const stepShots = ['capturar', 'jobs', 'revisao', 'revisao', 'publicacoes']
+const zoom = { en: 'Click to enlarge', pt: 'Clique para ampliar', es: 'Haz clic para ampliar' }[lang]
 const brands = ['YouTube Shorts', 'TikTok', 'Instagram Reels', 'Facebook Reels', 'X', 'Twitch', 'Telegram']
 ---
 <Layout title={t.title} page="home" lang={lang} path="/">
@@ -60,18 +62,26 @@ const brands = ['YouTube Shorts', 'TikTok', 'Instagram Reels', 'Facebook Reels',
     <p class="eyebrow text-center" data-reveal>01 · Pipeline</p>
     <h2 id="how" class="mt-3 text-center text-3xl font-bold tracking-tight text-hi sm:text-4xl" data-reveal>{t.howT}</h2>
     <p class="mx-auto mt-3 max-w-2xl text-center text-mute" data-reveal>{t.howD}</p>
-    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {t.steps.map((s, i) => (
-        <li class="card spot p-5" data-reveal style={`--d:${i * 80}ms`}>
-          <div class="flex items-center justify-between">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand/30 to-brand2/20 text-accent ring-1 ring-white/10"><Icon name={s.icon} /></span>
-            <span class="eyebrow">0{i + 1}</span>
-          </div>
-          <h3 class="mt-4 font-semibold text-hi">{s.t}</h3>
-          <p class="mt-1.5 text-sm text-mute">{s.d}</p>
-        </li>
-      ))}
-    </ol>
+    <div class="mt-12 grid items-center gap-8 lg:grid-cols-[1fr_1.35fr]">
+      <ol class="tl relative space-y-2">
+        {t.steps.map((s, i) => (
+          <li data-reveal style={`--d:${i * 80}ms`}>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} class={`tl-step flex w-full gap-4 rounded-xl p-3 text-left ${i === 0 ? 'on' : ''}`}>
+              <span class="tl-dot relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line2 bg-panel text-sm font-bold">0{i + 1}</span>
+              <span><span class="block font-semibold text-hi">{s.t}</span><span class="mt-0.5 block text-sm text-mute">{s.d}</span></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" class="tl-frame card group relative block overflow-hidden p-1.5 text-left" aria-label={zoom}>
+        {stepShots.map((n, i) => <img src={`/shots/${n}.jpg`} alt={t.steps[i].t} width="1440" height="900" loading={i ? 'lazy' : undefined} class={`tl-shot w-full rounded-[.8rem] ${i ? 'hidden' : ''}`} data-i={i} />)}
+        <span class="pointer-events-none absolute bottom-3 right-3 rounded-lg bg-black/60 px-2.5 py-1 text-xs text-white opacity-90 group-hover:opacity-100">⤢ {zoom}</span>
+      </button>
+    </div>
+    <dialog class="tl-zoom" aria-label={zoom}>
+      <button type="button" class="tl-x" aria-label="×">×</button>
+      <img alt="" />
+    </dialog>
   </section>
 
   <section class="mx-auto max-w-6xl px-5" aria-label={t.shotAlt} data-reveal>
@@ -110,4 +120,18 @@ const brands = ['YouTube Shorts', 'TikTok', 'Instagram Reels', 'Facebook Reels',
       </div>
     </div>
   </section>
+  <script is:inline>
+    (() => {
+      const steps = document.querySelectorAll('.tl-step'), shots = document.querySelectorAll('.tl-shot'), dlg = document.querySelector('.tl-zoom')
+      steps.forEach((b) => b.addEventListener('click', () => {
+        steps.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false') })
+        shots.forEach((im) => im.classList.toggle('hidden', im.dataset.i !== b.dataset.i))
+      }))
+      document.querySelector('.tl-frame')?.addEventListener('click', () => {
+        const cur = [...shots].find((im) => !im.classList.contains('hidden'))
+        const big = dlg.querySelector('img'); big.src = cur.src; big.alt = cur.alt; dlg.showModal()
+      })
+      dlg?.addEventListener('click', (e) => { if (e.target !== dlg.querySelector('img')) dlg.close() })
+    })()
+  </script>
 </Layout>
