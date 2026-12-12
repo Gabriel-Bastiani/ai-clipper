@@ -102,3 +102,4 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 .car-item.on { transform: none; opacity: 1; filter: none; }
 .car-item:not(.on) figcaption { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .car-item { transition: none; } }
+.car.jump .car-item { transition: none; }
