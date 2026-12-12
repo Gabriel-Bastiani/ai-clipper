@@ -1,0 +1,12 @@
+AI CLIPPER - SITE PÚBLICO - COMPONENTES DE TERCEIROS / THIRD-PARTY NOTICES
+
+O site usa estes componentes, cada um com a sua licença. Eles não estão cobertos pelo LICENSE.txt deste repositório.
+The website uses these components, each under its own license. They are not covered by this repository's LICENSE.txt.
+
+- Astro 7.5 ............................ MIT License ........ https://github.com/withastro/astro
+- Tailwind CSS 4.3 ..................... MIT License ........ https://github.com/tailwindlabs/tailwindcss
+- Lucide icons (lucide-static) ......... ISC License ........ https://github.com/lucide-icons/lucide
+- Inter (fonte, @fontsource-variable) .. SIL Open Font License 1.1 .. https://github.com/rsms/inter
+
+O texto completo de cada licença está no repositório de cada projeto e na pasta node_modules após "bun install".
+The full text of each license is in each project's repository and in node_modules after "bun install".

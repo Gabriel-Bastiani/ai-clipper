@@ -1,0 +1,29 @@
+# Segurança / Security
+
+## Como relatar um problema
+
+Achou uma falha de segurança no AI Clipper, no instalador, nas atualizações ou neste site? Escreva para
+**contatogabrielvalverde@gmail.com** com o assunto "Segurança". Conte o que encontrou, como reproduzir e qual versão
+você usa (aparece em **Sobre** no app). Respondemos em até 15 dias.
+
+Por favor, não abra uma issue pública e não divulgue o problema antes de ele ser corrigido.
+
+## O que vale
+
+- O programa AI Clipper e o instalador ([download](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)).
+- As atualizações automáticas (cada pacote é conferido por assinatura digital antes de instalar).
+- Este site: https://ai-clipper-app.vercel.app
+
+Contas e chaves das plataformas (YouTube, TikTok, Meta e outras) ficam só no computador de cada pessoa. O AI Clipper não
+tem servidor próprio nem guarda dados de ninguém. Problemas nas próprias plataformas devem ser relatados a elas.
+
+Recebemos e corrigimos só a versão mais recente.
+
+---
+
+## Reporting a vulnerability
+
+Found a security issue in AI Clipper, its installer, updates or this website? Email **contatogabrielvalverde@gmail.com**
+with the subject "Security", describing what you found, how to reproduce it and your version (shown in **About**).
+We reply within 15 days. Please do not open a public issue or disclose it before it is fixed. Only the latest version
+is supported. AI Clipper has no server of its own and stores no one's data; account keys stay on each user's computer.

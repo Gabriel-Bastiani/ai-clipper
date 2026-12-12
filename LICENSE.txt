@@ -1,0 +1,29 @@
+AI CLIPPER - SITE PÚBLICO
+Copyright (c) 2026 AI Clipper. Todos os direitos reservados.
+
+Este repositório contém o código, os textos, as imagens, o vídeo de apresentação, o nome, o ícone e a marca do site
+público do AI Clipper (https://ai-clipper-app.vercel.app). Ele é público só para consulta e transparência.
+
+Sem autorização por escrito do titular (contato: contatogabrielvalverde@gmail.com), não é permitido copiar, publicar,
+distribuir, modificar ou criar obras derivadas deste conteúdo, nem usar o nome ou o ícone do AI Clipper.
+
+O programa AI Clipper tem a sua própria licença de uso (EULA):
+https://github.com/Gabriel-Bastiani/ai-clipper-download/blob/main/LICENSE.txt
+
+O uso do site e do programa também segue a Política de Privacidade e os Termos de Uso:
+https://ai-clipper-app.vercel.app/privacy
+https://ai-clipper-app.vercel.app/terms
+
+Componentes de terceiros usados no site têm as próprias licenças: veja THIRD-PARTY-NOTICES.txt.
+
+-------------------------------------------------------------------------------------------------------------------
+
+AI CLIPPER - PUBLIC WEBSITE
+Copyright (c) 2026 AI Clipper. All rights reserved.
+
+This repository contains the code, text, images, presentation video, name, icon and brand of the AI Clipper public
+website. It is public for reference and transparency only. Without written permission from the owner
+(contatogabrielvalverde@gmail.com), you may not copy, publish, distribute, modify or create derivative works from it,
+or use the AI Clipper name or icon. The AI Clipper program has its own end-user license (link above), and use of the
+site and program is also governed by the Privacy Policy and Terms of Service. Third-party components keep their own
+licenses: see THIRD-PARTY-NOTICES.txt.
