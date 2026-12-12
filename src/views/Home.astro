@@ -27,23 +27,27 @@ const brands = ['YouTube Shorts', 'TikTok', 'Instagram Reels', 'Facebook Reels',
       </div>
       <p class="mt-4 inline-flex items-center gap-2 text-xs text-mute" data-reveal style="--d:300ms"><span class="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_10px] shadow-ok"></span>{t.badge(v.version)} · {t.small}</p>
     </div>
-    <div class="relative mx-auto max-w-5xl px-5" data-reveal style="--d:200ms">
+    <div class="relative mx-auto max-w-sm px-5" data-reveal style="--d:200ms">
       <div class="card ring-grad overflow-hidden p-1.5 shadow-[0_30px_120px_-30px] shadow-brand/40">
-        <div class="flex items-center gap-1.5 px-3 py-2"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span><span class="ml-3 text-[11px] text-mute">AI Clipper</span></div>
-        <video class="aspect-video w-full rounded-[.8rem] bg-panel2" controls preload="none" poster="/media/pitch-poster.jpg" playsinline>
-          <source src="/media/ai-clipper.mp4" type="video/mp4" />
-        </video>
+        <div class="relative">
+          <video id="pitch" class="aspect-[9/16] w-full rounded-[.8rem] bg-black object-contain" preload="metadata" poster="/media/pitch-poster.jpg" playsinline>
+            <source src="/media/ai-clipper.mp4" type="video/mp4" />
+          </video>
+          <button id="play" type="button" class="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-[.8rem] bg-black/45 text-white transition hover:bg-black/35" aria-label={t.watch}>
+            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand2 shadow-2xl shadow-brand/50"><Icon name="play" class="ml-1 h-9 w-9" /></span>
+            <span class="text-base font-semibold">{t.watch}</span>
+          </button>
+        </div>
+        <script is:inline>(() => { const v = document.getElementById('pitch'), b = document.getElementById('play'); b.addEventListener('click', () => { b.remove(); v.controls = true; v.play() }) })()</script>
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 pt-16" aria-label={t.worksWith}>
     <p class="eyebrow text-center">{t.worksWith}</p>
-    <div class="marquee mt-5 overflow-hidden">
-      <div class="flex w-max gap-12 pr-12">
-        {[...brands, ...brands].map((b) => <span class="whitespace-nowrap text-lg font-semibold text-mute/80">{b}</span>)}
-      </div>
-    </div>
+    <ul class="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3">
+      {brands.map((b) => <li class="whitespace-nowrap text-lg font-semibold text-mute/80">{b}</li>)}
+    </ul>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-20" aria-labelledby="how">

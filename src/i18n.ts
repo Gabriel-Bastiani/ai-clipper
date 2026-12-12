@@ -18,7 +18,7 @@ const en = {
     badge: (v: string) => (v ? `Version ${v} · free for Windows` : 'Free for Windows'),
     h1a: 'Turn long streams into', h1b: 'short clips', h1c: 'on your own computer.',
     lead: 'AI Clipper finds the best moments of your lives and videos, edits them for Shorts, TikTok and Reels, and publishes them to your accounts after you approve.',
-    cta1: 'Download for Windows', cta2: 'See how it works', small: 'Windows 10/11 · English, Português, Español',
+    watch: 'Watch the presentation', cta1: 'Download for Windows', cta2: 'See how it works', small: 'Windows 10/11 · English, Português, Español',
     worksWith: 'Publishes to your own accounts on',
     howT: 'From stream to post in five steps', howD: 'The whole pipeline runs on your machine. You only step in to approve.',
     steps: [
@@ -114,7 +114,7 @@ const pt: Dict = {
     badge: (v: string) => (v ? `Versão ${v} · grátis para Windows` : 'Grátis para Windows'),
     h1a: 'Transforme lives longas em', h1b: 'clipes curtos', h1c: 'no seu próprio computador.',
     lead: 'O AI Clipper acha os melhores momentos das suas lives e vídeos, edita para Shorts, TikTok e Reels e publica nas suas contas depois que você aprova.',
-    cta1: 'Baixar para Windows', cta2: 'Veja como funciona', small: 'Windows 10/11 · Português, English, Español',
+    watch: 'Assista à apresentação', cta1: 'Baixar para Windows', cta2: 'Veja como funciona', small: 'Windows 10/11 · Português, English, Español',
     worksWith: 'Publica nas suas próprias contas do',
     howT: 'Da live ao post em cinco passos', howD: 'Tudo roda na sua máquina. Você só entra para aprovar.',
     steps: [
@@ -209,7 +209,7 @@ const es: Dict = {
     badge: (v: string) => (v ? `Versión ${v} · gratis para Windows` : 'Gratis para Windows'),
     h1a: 'Convierte directos largos en', h1b: 'clips cortos', h1c: 'en tu propia computadora.',
     lead: 'AI Clipper encuentra los mejores momentos de tus directos y videos, los edita para Shorts, TikTok y Reels y los publica en tus cuentas después de que los apruebes.',
-    cta1: 'Descargar para Windows', cta2: 'Mira cómo funciona', small: 'Windows 10/11 · Español, English, Português',
+    watch: 'Mira la presentación', cta1: 'Descargar para Windows', cta2: 'Mira cómo funciona', small: 'Windows 10/11 · Español, English, Português',
     worksWith: 'Publica en tus propias cuentas de',
     howT: 'Del directo al post en cinco pasos', howD: 'Todo corre en tu máquina. Tú solo apruebas.',
     steps: [
