@@ -25,11 +25,11 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 .grad-text { background: linear-gradient(90deg, var(--color-accent), var(--color-brand2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .8rem; padding: .7rem 1.15rem; font-weight: 600; font-size: .95rem; transition: transform .15s, box-shadow .15s, background .15s; }
 .btn:hover { transform: translateY(-1px); }
-.btn-primary { background: linear-gradient(90deg, var(--color-brand), var(--color-brand2)); color: #fff; box-shadow: 0 8px 30px -10px rgb(124 108 255 / .7); }
+.btn-primary { background: linear-gradient(90deg, var(--color-brand), var(--color-brand2)); color: #fff; box-shadow: 0 6px 18px -12px rgb(124 108 255 / .45); }
 .btn-ghost { border: 1px solid var(--color-line2); color: var(--color-ink); background: rgb(255 255 255 / .02); }
 .btn-ghost:hover { background: rgb(255 255 255 / .06); }
 .card { border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-panel) 85%, transparent); border-radius: 1.1rem; }
-.glow { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .35; pointer-events: none; }
+.glow { position: absolute; border-radius: 9999px; filter: blur(110px); opacity: .16; pointer-events: none; }
 .icon svg { width: 100%; height: 100%; }
 
 /* Textos legais */
@@ -64,7 +64,10 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .float { animation: float 14s ease-in-out infinite alternate; }
 @keyframes float { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(40px,30px,0) scale(1.12); } }
-.marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: slide 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
 /* Entrada ao rolar com animação ligada à rolagem (CSS puro): sem suporte, o conteúdo só aparece normal */
 @supports (animation-timeline: view()) {
   [data-reveal] { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
@@ -73,5 +76,7 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { animation: none !important; }
   .float { animation: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+  .marquee-track [aria-hidden] { display: none; }
   .underline-draw path { animation: none; stroke-dashoffset: 0; }
 }

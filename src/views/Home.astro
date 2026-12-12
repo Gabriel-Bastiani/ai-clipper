@@ -45,9 +45,15 @@ const brands = ['YouTube Shorts', 'TikTok', 'Instagram Reels', 'Facebook Reels',
 
   <section class="mx-auto max-w-6xl px-5 pt-16" aria-label={t.worksWith}>
     <p class="eyebrow text-center">{t.worksWith}</p>
-    <ul class="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3">
-      {brands.map((b) => <li class="whitespace-nowrap text-lg font-semibold text-mute/80">{b}</li>)}
-    </ul>
+    <div class="marquee mt-5">
+      <div class="marquee-track">
+        {[0, 1].map((k) => (
+          <ul class="flex shrink-0 gap-x-12 pr-12" aria-hidden={k ? 'true' : undefined}>
+            {brands.map((b) => <li class="whitespace-nowrap text-lg font-semibold text-mute/80">{b}</li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-20" aria-labelledby="how">
