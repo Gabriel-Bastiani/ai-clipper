@@ -1,0 +1,80 @@
+---
+import Legal from '../layouts/Legal.astro'
+import pt from '../legal/terms-pt.html?raw'
+import { EMAIL } from '../data'
+const toc: [string, string][] = [
+  ['accept', '1. Acceptance'], ['service', '2. The App'], ['eligibility', '3. Eligibility'], ['license', '4. License'],
+  ['content', '5. Your content and rights'], ['platforms', '6. Third-party platforms'], ['acceptable', '7. Acceptable use'],
+  ['ai', '8. AI output'], ['privacy', '9. Privacy'], ['ip', '10. Intellectual property'], ['warranty', '11. No warranties'],
+  ['liability', '12. Limitation of liability'], ['indemnity', '13. Indemnity'], ['termination', '14. Termination'],
+  ['changes', '15. Changes'], ['law', '16. Governing law'], ['contact', '17. Contact'],
+]
+---
+<Legal title="AI Clipper Terms of Service" heading="AI Clipper Terms of Service" updated="December 12, 2026" toc={toc} ptTitle="Termos de Uso do AI Clipper (português)"
+  description="AI Clipper Terms of Service: the rules for using the AI Clipper desktop app and website.">
+  <h2 id="accept">1. Acceptance</h2>
+  <p>These Terms of Service (“Terms”) govern your use of the AI Clipper desktop application (the “App”) and this website (the “Website”), provided by AI Clipper (“we”, “us”). By installing or using the App you agree to these Terms and to the <a href="/privacy">Privacy Policy</a>. If you do not agree, do not use the App.</p>
+
+  <h2 id="service">2. The App</h2>
+  <p>AI Clipper is free software that each user installs on their own Windows computer to capture streams and videos, find highlight moments with on-device AI, edit short vertical clips and, after the user’s approval, publish them to the user’s own accounts on platforms such as YouTube, TikTok, Instagram and Facebook. AI Clipper is not a hosting or publishing service: we do not receive, view, review, approve or publish anyone’s content.</p>
+
+  <h2 id="eligibility">3. Eligibility</h2>
+  <p>You must be at least 13 years old (or the minimum age in your country) and able to accept these Terms. To connect a platform you must meet that platform’s own requirements, including minimum age.</p>
+
+  <h2 id="license">4. License</h2>
+  <p>We grant you a personal, free, non-exclusive, non-transferable and revocable license to install and use the App, subject to these Terms and the license distributed with the installer. You may not sell the App, remove notices, or use it to break the law or any platform’s rules.</p>
+
+  <h2 id="content">5. Your content and your responsibility</h2>
+  <p>You keep all rights to your content. You are solely responsible for:</p>
+  <ul>
+    <li>the content you record, download, edit and publish with the App;</li>
+    <li>having permission from the creators and right holders (including copyright, music, trademarks, image and voice). A public stream is not an authorization;</li>
+    <li>reviewing every clip, title, description and hashtag before publishing;</li>
+    <li>your accounts, keys, any costs charged by third parties and the security of your computer;</li>
+    <li>personal data you process with the App, as its controller.</li>
+  </ul>
+
+  <h2 id="platforms">6. Third-party platforms</h2>
+  <p>When you connect TikTok, YouTube, Meta, X, Twitch, Telegram, Discord or other services, you must follow their terms, community guidelines and developer policies, including the <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en" rel="noopener">TikTok Terms of Service</a> and the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>. Posting to a platform happens only when you approve a clip, through the official APIs and with your own authorization. Platforms may change or limit their APIs at any time, which can affect App features. AI Clipper is not affiliated with or endorsed by these platforms.</p>
+
+  <h2 id="acceptable">7. Acceptable use</h2>
+  <p>You agree not to use the App to:</p>
+  <ul>
+    <li>infringe copyright or other rights, or clip creators without their authorization;</li>
+    <li>publish spam, misleading, hateful, violent, sexual or illegal content, or content that violates platform rules;</li>
+    <li>impersonate others, manipulate engagement or automate activity that platforms prohibit;</li>
+    <li>reverse engineer the App to circumvent security, or interfere with the Website or Support.</li>
+  </ul>
+
+  <h2 id="ai">8. AI output</h2>
+  <p>Clip selection, titles, descriptions, captions, music detection and warnings are generated automatically and may contain mistakes. They are aids, not guarantees: a clip may still receive claims, blocks or penalties. Always review before publishing.</p>
+
+  <h2 id="privacy">9. Privacy</h2>
+  <p>Your data stays on your computer; we have no access to it except what you voluntarily send to Support. Details are in the <a href="/privacy">Privacy Policy</a>.</p>
+
+  <h2 id="ip">10. Intellectual property</h2>
+  <p>The App, the AI Clipper name, logo and Website are our property or used under license. Open-source components remain under their own licenses. Platform names and logos belong to their owners.</p>
+
+  <h2 id="warranty">11. No warranties</h2>
+  <p>The App is provided “as is” and “as available”, without warranties of any kind, including error-free operation, results, reach, revenue or continued compatibility with third-party platforms, to the maximum extent permitted by law.</p>
+
+  <h2 id="liability">12. Limitation of liability</h2>
+  <p>To the maximum extent permitted by law, we are not liable for direct or indirect damages arising from the use of or inability to use the App, including infringement committed by users, removed videos, claims, strikes, suspended or lost accounts, third-party costs, data loss, lost revenue, or failures and changes in third-party services. Nothing in these Terms excludes liability that cannot be excluded by law.</p>
+
+  <h2 id="indemnity">13. Indemnity</h2>
+  <p>You agree to be responsible for claims caused by your use of the App and to reimburse us for losses we suffer because of them.</p>
+
+  <h2 id="termination">14. Termination</h2>
+  <p>You may stop using the App at any time by uninstalling it and disconnecting your accounts. We may end your license if you breach these Terms. The App or these Terms may change or be discontinued.</p>
+
+  <h2 id="changes">15. Changes</h2>
+  <p>We may update these Terms. The date at the top shows the version in force; continued use after a change means you accept it.</p>
+
+  <h2 id="law">16. Governing law</h2>
+  <p>These Terms are governed by the laws of Brazil, without prejudice to mandatory consumer protections in your country.</p>
+
+  <h2 id="contact">17. Contact</h2>
+  <p>AI Clipper · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href="/support">Support page</a></p>
+
+  <Fragment slot="pt" set:html={pt} />
+</Legal>

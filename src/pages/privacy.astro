@@ -1,0 +1,107 @@
+---
+import Legal from '../layouts/Legal.astro'
+import pt from '../legal/privacy-pt.html?raw'
+import { EMAIL } from '../data'
+const toc: [string, string][] = [
+  ['about', '1. About this policy'], ['controller', '2. Who is responsible'], ['local', '3. Data on your computer'],
+  ['platforms', '4. Connected platforms'], ['tiktok', '5. TikTok data'], ['google', '6. YouTube and Google data'],
+  ['other', '7. Other services'], ['support', '8. Support'], ['website', '9. This website'], ['use', '10. How data is used'],
+  ['sharing', '11. Sharing and selling'], ['retention', '12. Retention and deletion'], ['security', '13. Security'],
+  ['transfers', '14. International transfers'], ['rights', '15. Your rights'], ['children', '16. Children'],
+  ['changes', '17. Changes'], ['contact', '18. Contact'],
+]
+---
+<Legal title="AI Clipper Privacy Policy" heading="AI Clipper Privacy Policy" updated="December 12, 2026" toc={toc} ptTitle="Política de Privacidade do AI Clipper (português)"
+  description="AI Clipper Privacy Policy: what data the AI Clipper app and website process, including data from TikTok, YouTube and other connected platforms, and your rights.">
+  <h2 id="about">1. About this policy</h2>
+  <p>AI Clipper (“AI Clipper”, “we”, “us”) is a free desktop application for Windows that helps creators turn live streams and videos into short vertical clips and publish them to their own social media accounts. This Privacy Policy explains what personal data the AI Clipper application (the “App”), this website (the “Website”) and our support channels process, why, and the choices you have. It applies to everyone who uses the App or visits the Website.</p>
+  <p>The key point: <strong>the App runs on your own computer.</strong> Your videos, clips, database, connected accounts and access tokens are stored locally on your device. AI Clipper does not operate a server that receives this data, and the App does not send usage analytics (telemetry) to us.</p>
+
+  <h2 id="controller">2. Who is responsible for your data</h2>
+  <ul>
+    <li><strong>Data processed inside your installation</strong> (your videos, clips, connected accounts, creators you add): you are the controller. AI Clipper, as the software author, has no access to this data.</li>
+    <li><strong>Data you send to Support and data about visits to the Website</strong>: AI Clipper is the controller. Contact, including for our data protection officer: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</li>
+  </ul>
+  <p>We follow Brazil’s General Data Protection Law (Lei 13.709/2018, “LGPD”) and, where applicable, other privacy laws such as the GDPR and US state privacy laws.</p>
+
+  <h2 id="local">3. Data stored on your computer</h2>
+  <p>To work, the App stores the following on your device only:</p>
+  <ul>
+    <li>Videos you record, import or download, their transcripts, the clips produced and their titles, descriptions and hashtags.</li>
+    <li>A local database with your settings, the creators you add (name, channel link, proof of authorization and a style profile built from public information) and your review decisions.</li>
+    <li>Credentials and access tokens of the platforms you connect, and basic profile information of those accounts (for example, display name and avatar).</li>
+    <li>Statistics of your published clips (views, likes, comments, followers) read from the platforms you connect, to show them in Metrics.</li>
+    <li>Public live chat messages, used only to detect the most engaging moments. The names of the people who wrote them are not stored.</li>
+  </ul>
+  <p>AI processing (speech-to-text, clip selection, image analysis) runs locally on your computer. Old videos are deleted automatically according to the retention periods you choose in the App.</p>
+
+  <h2 id="platforms">4. Connected platforms</h2>
+  <p>You may connect accounts on YouTube/Google, TikTok, Instagram and Facebook (Meta), X, Twitch and Telegram, using your own developer keys or sign-in. When you use a feature, the App communicates <strong>directly from your computer</strong> with that platform, under the platform’s own terms and privacy policy. Data never passes through AI Clipper’s servers. We only request the permissions needed for the features you use, and the App never posts anything without your explicit action (approving a clip).</p>
+
+  <h2 id="tiktok">5. TikTok data</h2>
+  <p>If you connect a TikTok account, you sign in with TikTok (Login Kit) and authorize the App. The App may request the following permissions (scopes), and uses the data only as described:</p>
+  <table>
+    <thead><tr><th>Permission</th><th>Data accessed</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>user.info.basic</td><td>Open ID, display name and avatar</td><td>Identify which account is connected and show it in the App.</td></tr>
+      <tr><td>video.upload, video.publish</td><td>Clips you approved, with their caption and posting settings</td><td>Upload or publish the clip to your TikTok account at your request.</td></tr>
+      <tr><td>video.list</td><td>Your public videos and their basic statistics</td><td>Show the performance of clips you published in Metrics.</td></tr>
+      <tr><td>user.info.stats (optional)</td><td>Follower, like and video counts</td><td>Show account growth in Metrics, only if you enable it.</td></tr>
+    </tbody>
+  </table>
+  <p>TikTok data and tokens are stored only on your computer. They are not sent to AI Clipper, not sold, not shared with third parties, and not used for advertising or to train AI models. You can disconnect TikTok at any time in the App (Configure → Platforms → Disconnect), which deletes the stored tokens, and you can revoke access in TikTok’s settings (Settings and privacy → Security → Manage app permissions). Use of TikTok is also subject to the <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en" rel="noopener">TikTok Terms of Service</a> and <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" rel="noopener">TikTok Privacy Policy</a>.</p>
+
+  <h2 id="google">6. YouTube and Google data</h2>
+  <p>The App uses YouTube API Services to upload clips you approve and to read their statistics, and, if you enable it, Google Drive to store a backup copy in your own Drive (scope limited to files created by the App). By connecting, you also agree to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. You can revoke access at <a href="https://myaccount.google.com/permissions" rel="noopener">Google security settings</a>. Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+  <h2 id="other">7. Other services</h2>
+  <ul>
+    <li><strong>Music recognition:</strong> to detect protected songs, short audio samples (about 10 seconds) are sent to Shazam.</li>
+    <li><strong>Search:</strong> when you ask for research about a creator, the search terms are sent to search services such as DuckDuckGo, Brave Search or X.</li>
+    <li><strong>Downloads and updates:</strong> programs, AI models and new versions are downloaded from the internet (for example, GitHub and Hugging Face). These services may log technical data such as your IP address.</li>
+  </ul>
+
+  <h2 id="support">8. Support</h2>
+  <p>If you open a ticket from the App or contact us, we receive what you write and attach, the name you provide and, if you choose to link it, your Discord profile. Tickets are delivered through Cloudflare and Discord to the AI Clipper team, only to help you.</p>
+
+  <h2 id="website">9. This website</h2>
+  <p>The Website has no accounts, forms, advertising, analytics or tracking cookies. It is hosted by Vercel (with a copy on GitHub Pages), whose servers may log technical data such as IP address, browser and pages requested, for security and operation.</p>
+
+  <h2 id="use">10. How we use data and legal bases</h2>
+  <ul>
+    <li>To provide the features you request, such as publishing a clip you approved (performance of a contract, LGPD art. 7, V).</li>
+    <li>For optional features like Support and backups, with your consent, which you can withdraw at any time (art. 7, I).</li>
+    <li>To keep the Website and Support secure and working (legitimate interest, art. 7, IX).</li>
+  </ul>
+  <p>Using the image and voice of creators requires their authorization, which the App user is responsible for obtaining.</p>
+
+  <h2 id="sharing">11. Sharing and selling</h2>
+  <p>We do not sell or rent personal data and we do not share it for advertising. Data reaches third parties only when you use a feature that needs them (the platforms and services listed above) or when required by law.</p>
+
+  <h2 id="retention">12. Retention and deletion</h2>
+  <ul>
+    <li>Local data stays on your computer until you delete it or uninstall the App and remove its folder.</li>
+    <li>Platform tokens are deleted when you disconnect the account in the App.</li>
+    <li>Support tickets are kept in the team’s Discord until you ask us to delete them; we do so within 15 days.</li>
+  </ul>
+
+  <h2 id="security">13. Security</h2>
+  <p>The App serves only your own computer and stores credentials locally. Updates are signed so the App only installs genuine versions. Keep your computer and accounts protected; no system is 100% secure.</p>
+
+  <h2 id="transfers">14. International transfers</h2>
+  <p>The platforms and services you connect, and our support providers, may process data outside Brazil under their own policies (LGPD art. 33).</p>
+
+  <h2 id="rights">15. Your rights</h2>
+  <p>You may ask for confirmation of processing, access, correction, anonymization, deletion, information about sharing, portability and withdrawal of consent. For Support and Website data, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>; we answer within 15 days. To remove a published clip, contact the person who published it or use the platform’s reporting tools; we will help when possible. You may also complain to Brazil’s data protection authority (ANPD) or your local authority.</p>
+
+  <h2 id="children">16. Children</h2>
+  <p>AI Clipper is not intended for children under 13 (or the minimum age required in your country), and we do not knowingly collect their data. Using connected platforms requires meeting each platform’s minimum age.</p>
+
+  <h2 id="changes">17. Changes</h2>
+  <p>We may update this policy. The date at the top shows the version in force, and important changes are announced in the App’s release notes.</p>
+
+  <h2 id="contact">18. Contact</h2>
+  <p>AI Clipper · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href="/support">Support page</a></p>
+
+  <Fragment slot="pt" set:html={pt} />
+</Legal>

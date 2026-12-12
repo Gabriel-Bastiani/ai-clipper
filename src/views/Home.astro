@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Icon from '../components/Icon.astro'
+import { latest } from '../data'
+import { T, href, type Lang } from '../i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = T[lang].home
+const v = await latest()
+const brands = ['YouTube Shorts', 'TikTok', 'Instagram Reels', 'Facebook Reels', 'X', 'Twitch', 'Telegram']
+---
+<Layout title={t.title} page="home" lang={lang} path="/">
+  <section class="relative overflow-hidden">
+    <div class="glow float -left-40 -top-40 h-[30rem] w-[30rem] bg-brand"></div>
+    <div class="glow float -right-40 top-24 h-[26rem] w-[26rem] bg-brand2" style="animation-delay:-7s"></div>
+    <div class="relative mx-auto max-w-6xl px-5 pb-10 pt-16 text-center md:pt-24">
+      <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+      <h1 class="mx-auto mt-5 max-w-4xl text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-hi sm:text-6xl md:text-7xl" data-reveal style="--d:80ms">
+        {t.h1a} <span class="relative inline-block whitespace-nowrap"><span class="grad-text">{t.h1b}</span>
+          <svg class="underline-draw absolute -bottom-2 left-0 h-4 w-full" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 90 4, 200 4, 396 12" fill="none" stroke="url(#u)" stroke-width="5" stroke-linecap="round"/><defs><linearGradient id="u"><stop stop-color="#7c6cff"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient></defs></svg>
+        </span> <span class="text-mute">{t.h1c}</span>
+      </h1>
+      <p class="mx-auto mt-7 max-w-2xl text-lg text-mute" data-reveal style="--d:160ms">{t.lead}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--d:240ms">
+        <a href={href(lang, '/download')} class="btn btn-primary"><Icon name="download" class="h-4 w-4" />{t.cta1}</a>
+        <a href={href(lang, '/features')} class="btn btn-ghost">{t.cta2}<Icon name="arrow-right" class="h-4 w-4" /></a>
+      </div>
+      <p class="mt-4 inline-flex items-center gap-2 text-xs text-mute" data-reveal style="--d:300ms"><span class="h-1.5 w-1.5 rounded-full bg-ok shadow-[0_0_10px] shadow-ok"></span>{t.badge(v.version)} · {t.small}</p>
+    </div>
+    <div class="relative mx-auto max-w-5xl px-5" data-reveal style="--d:200ms">
+      <div class="card ring-grad overflow-hidden p-1.5 shadow-[0_30px_120px_-30px] shadow-brand/40">
+        <div class="flex items-center gap-1.5 px-3 py-2"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span><span class="ml-3 text-[11px] text-mute">AI Clipper</span></div>
+        <video class="aspect-video w-full rounded-[.8rem] bg-panel2" controls preload="none" poster="/media/pitch-poster.jpg" playsinline>
+          <source src="/media/ai-clipper.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pt-16" aria-label={t.worksWith}>
+    <p class="eyebrow text-center">{t.worksWith}</p>
+    <div class="marquee mt-5 overflow-hidden">
+      <div class="flex w-max gap-12 pr-12">
+        {[...brands, ...brands].map((b) => <span class="whitespace-nowrap text-lg font-semibold text-mute/80">{b}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-20" aria-labelledby="how">
+    <p class="eyebrow text-center" data-reveal>01 · Pipeline</p>
+    <h2 id="how" class="mt-3 text-center text-3xl font-bold tracking-tight text-hi sm:text-4xl" data-reveal>{t.howT}</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-mute" data-reveal>{t.howD}</p>
+    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {t.steps.map((s, i) => (
+        <li class="card spot p-5" data-reveal style={`--d:${i * 80}ms`}>
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand/30 to-brand2/20 text-accent ring-1 ring-white/10"><Icon name={s.icon} /></span>
+            <span class="eyebrow">0{i + 1}</span>
+          </div>
+          <h3 class="mt-4 font-semibold text-hi">{s.t}</h3>
+          <p class="mt-1.5 text-sm text-mute">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5" aria-label={t.shotAlt} data-reveal>
+    <div class="card overflow-hidden p-1.5">
+      <img src="/shots/revisao.jpg" alt={t.shotAlt} width="1440" height="900" loading="lazy" class="w-full rounded-[.8rem]" />
+    </div>
+    <p class="mt-3 text-center text-xs text-mute">{t.shotCap}</p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-20">
+    <p class="eyebrow text-center" data-reveal>02 · {t.whyEyebrow}</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {t.points.map((p, i) => (
+        <div class="card spot p-7" data-reveal style={`--d:${i * 90}ms`}>
+          <Icon name={p.icon} class="h-6 w-6 text-accent" />
+          <h3 class="mt-4 text-lg font-semibold text-hi">{p.t}</h3>
+          <p class="mt-2 text-sm text-mute">{p.d}</p>
+        </div>
+      ))}
+    </div>
+    <dl class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+      {t.stats.map(([n, l], i) => (
+        <div class="card px-6 py-5 text-center" data-reveal style={`--d:${i * 70}ms`}><dt class="text-3xl font-extrabold tracking-tight grad-text">{n}</dt><dd class="eyebrow mt-1">{l}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5" data-reveal>
+    <div class="card ring-grad relative overflow-hidden px-6 py-14 text-center">
+      <div class="glow left-1/2 top-0 h-60 w-96 -translate-x-1/2 bg-brand"></div>
+      <h2 class="relative text-3xl font-bold tracking-tight text-hi sm:text-4xl">{t.readyT}</h2>
+      <p class="relative mx-auto mt-3 max-w-lg text-mute">{t.readyD}</p>
+      <div class="relative mt-7 flex flex-wrap justify-center gap-3">
+        <a href={href(lang, '/download')} class="btn btn-primary"><Icon name="download" class="h-4 w-4" />{t.readyBtn}</a>
+        <a href={href(lang, '/support')} class="btn btn-ghost"><Icon name="life-buoy" class="h-4 w-4" />{t.helpBtn}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

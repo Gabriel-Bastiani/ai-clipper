@@ -1,0 +1,31 @@
+---
+import Layout from './Layout.astro'
+interface Props { title: string; heading: string; updated: string; toc: [string, string][]; ptTitle: string; description: string }
+const { title, heading, updated, toc, ptTitle, description } = Astro.props
+---
+<Layout title={title} description={description} alts={false}>
+  <div class="mx-auto max-w-6xl px-5 pt-14">
+    <div class="flex items-center gap-4">
+      <img src="/icon.png" alt="AI Clipper logo" width="56" height="56" class="rounded-xl" />
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{heading}</h1>
+        <p class="mt-1 text-sm text-mute">Last updated: {updated} · <a class="text-accent underline underline-offset-4" href="#pt" hreflang="pt-BR">Português</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 pt-8 lg:grid-cols-[15rem_1fr]">
+    <nav aria-label="On this page" class="hidden lg:block">
+      <div class="sticky top-24 card p-4 text-sm">
+        <p class="mb-2 font-semibold text-hi">On this page</p>
+        <ol class="space-y-1.5 text-mute">{toc.map(([id, t]) => <li><a class="hover:text-hi" href={`#${id}`}>{t}</a></li>)}</ol>
+      </div>
+    </nav>
+    <article class="legal max-w-3xl">
+      <slot />
+      <section id="pt" lang="pt-BR" class="mt-16 border-t border-line pt-10">
+        <h2 class="!mt-0 !text-2xl">{ptTitle}</h2>
+        <slot name="pt" />
+      </section>
+    </article>
+  </div>
+</Layout>

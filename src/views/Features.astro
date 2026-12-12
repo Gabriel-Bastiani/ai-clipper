@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Icon from '../components/Icon.astro'
+import { T, href, type Lang } from '../i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = T[lang].features
+const terms = '/terms' + (lang === 'pt' ? '#pt' : '')
+---
+<Layout title={t.title} description={t.meta} page="features" lang={lang} path="/features">
+  <section class="relative mx-auto max-w-6xl px-5 pb-6 pt-16 text-center">
+    <div class="glow float left-1/2 top-0 h-72 w-[32rem] -translate-x-1/2 bg-brand"></div>
+    <p class="eyebrow relative" data-reveal>{t.eyebrow}</p>
+    <h1 class="relative mx-auto mt-3 max-w-3xl text-4xl font-extrabold tracking-[-0.03em] text-hi sm:text-6xl" data-reveal style="--d:80ms">{t.h1}</h1>
+    <p class="relative mx-auto mt-5 max-w-2xl text-lg text-mute" data-reveal style="--d:160ms">{t.lead}</p>
+  </section>
+
+  <section class="mx-auto max-w-6xl space-y-6 px-5 py-10">
+    {t.blocks.map((b, i) => (
+      <div class="card spot grid items-center gap-8 overflow-hidden p-6 md:grid-cols-2 md:p-8" data-reveal>
+        <div class:list={[i % 2 ? 'md:order-2' : '']}>
+          <p class="eyebrow">0{i + 1}</p>
+          <span class="mt-3 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand/30 to-brand2/20 text-accent ring-1 ring-white/10"><Icon name={b.icon} /></span>
+          <h2 class="mt-4 text-2xl font-semibold tracking-tight text-hi">{b.t}</h2>
+          <p class="mt-3 text-mute">{b.d}</p>
+        </div>
+        <img src={`/shots/${b.img}.jpg`} alt={`AI Clipper ${b.alt} (${t.blurred})`} width="1440" height="900" loading="lazy" class="w-full rounded-xl border border-line shadow-2xl shadow-black/40" />
+      </div>
+    ))}
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-12" aria-labelledby="ai">
+    <h2 id="ai" class="text-3xl font-bold tracking-tight text-hi" data-reveal>{t.aiT}</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {t.ai.map((a, i) => (
+        <div class="card spot flex gap-4 p-5" data-reveal style={`--d:${(i % 3) * 80}ms`}>
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand2/15 text-[#ff8aa0]"><Icon name={a.icon} /></span>
+          <div><h3 class="font-semibold text-hi">{a.t}</h3><p class="mt-1 text-sm text-mute">{a.d}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="platforms" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-12" aria-labelledby="pl">
+    <h2 id="pl" class="text-3xl font-bold tracking-tight text-hi" data-reveal>{t.plT}</h2>
+    <p class="mt-3 max-w-2xl text-mute" data-reveal>{t.plD}</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {t.platforms.map((p, i) => (
+        <div class:list={['card spot p-6', p.n === 'TikTok' && 'ring-grad']} data-reveal style={`--d:${(i % 2) * 80}ms`}><h3 class="text-lg font-semibold text-hi">{p.n}</h3><p class="mt-2 text-sm text-mute">{p.d}</p></div>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-mute">{t.authA} <a class="text-accent underline underline-offset-4" href={terms}>{t.authB}</a>.</p>
+  </section>
+</Layout>
