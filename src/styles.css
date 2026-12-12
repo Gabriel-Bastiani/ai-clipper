@@ -92,3 +92,13 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 .tl-zoom img { max-width: 96vw; max-height: 90vh; border-radius: .8rem; display: block; }
 @media (max-width: 640px) { .tl-zoom[open] { overflow: auto; } .tl-zoom img { max-width: none; width: 200vw; max-height: none; } }
 .tl-x { position: fixed; top: .8rem; right: .8rem; width: 2.6rem; height: 2.6rem; border-radius: 9999px; background: rgb(255 255 255 / .12); color: #fff; font-size: 1.6rem; line-height: 1; }
+.car { scrollbar-width: none; padding: 0 7%; scroll-padding: 0 7%; }
+.car::-webkit-scrollbar { display: none; }
+.zoomable { cursor: zoom-in; }
+.car-btn { position: absolute; top: 42%; transform: translateY(-50%); display: none; align-items: center; justify-content: center; color: rgb(255 255 255 / .75); background: none; border: 0; padding: .4rem; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .8)); }
+.car-btn:hover { color: #fff; }
+@media (min-width: 768px) { .car-btn { display: flex; } }
+.car-item { transition: transform .45s ease, opacity .45s ease, filter .45s ease; transform: scale(.88); opacity: .45; filter: blur(2px); }
+.car-item.on { transform: none; opacity: 1; filter: none; }
+.car-item:not(.on) figcaption { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .car-item { transition: none; } }
