@@ -1,4 +1,4 @@
-# Cópia do site no GitHub Pages (os links antigos de privacy.html e terms.html continuam valendo).
+# GitHub Pages: os links antigos (privacy.html, terms.html) levam para o site na Vercel.
 name: Pages
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
@@ -9,11 +9,13 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - run: bun run build
-        env: { SITE_URL: "${{ vars.SITE_URL }}" }
+      - name: Paginas que redirecionam
+        run: |
+          SITE=https://ai-clipper-nine-pearl.vercel.app
+          mkdir out && cp public/tiktok*.txt public/icon.png public/favicon.ico out/ 2>/dev/null || true
+          for p in index:/ privacy:/privacy terms:/terms; do f=${p%%:*}; u=$SITE${p#*:}
+            printf '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI Clipper</title><link rel="icon" href="favicon.ico"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"></head><body><p><a href="%s">AI Clipper</a></p></body></html>' "$u" "$u" "$u" > out/$f.html; done
       - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
+        with: { path: out }
       - id: d
         uses: actions/deploy-pages@v4
