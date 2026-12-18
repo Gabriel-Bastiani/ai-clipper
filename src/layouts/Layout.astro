@@ -12,6 +12,8 @@ const nav = [
   { href: href(lang, '/support'), label: t.nav.support, k: 'support' },
 ]
 const legal = lang === 'pt' ? '#pt' : ''
+// o endereço sem idioma mostra o inglês, mas o oficial dessa página é o de /en
+const url = new URL(alts ? href(lang, path) : Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
 const year = new Date().getFullYear()
 const cur = LANGS.find((l) => l.k === lang)!
 ---
@@ -26,8 +28,11 @@ const cur = LANGS.find((l) => l.k === lang)!
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="canonical" href={new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site)} />
+  <link rel="canonical" href={url} />
   {alts && LANGS.map((l) => <link rel="alternate" hreflang={T[l.k].htmlLang} href={new URL(href(l.k, path), Astro.site)} />)}
+  {alts && <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site)} />}
+  <meta property="og:url" content={url} />
+  <meta property="og:locale" content={{ en: 'en_US', pt: 'pt_BR', es: 'es_ES' }[lang]} />
   <meta property="og:site_name" content="AI Clipper" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -55,7 +60,7 @@ const cur = LANGS.find((l) => l.k === lang)!
         </summary>
         <ul class="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-line bg-panel p-1 shadow-2xl">
           {LANGS.map((l) => (
-            <li><a href={href(l.k, path)} hreflang={T[l.k].htmlLang} data-lang={l.k}
+            <li><a href={href(l.k, path)} hreflang={T[l.k].htmlLang}
               class:list={['flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-white/5', l.k === lang ? 'text-hi' : 'text-mute']}>
               {l.name}<span class="text-[10px] font-semibold tracking-wider text-mute">{l.label}</span></a></li>
           ))}
@@ -88,18 +93,9 @@ const cur = LANGS.find((l) => l.k === lang)!
     </div>
   </footer>
   <script is:inline>
-    // Lembra o idioma escolhido; na primeira visita sugere pt/es pelo navegador.
     (() => {
-      document.querySelectorAll('a[data-lang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('aic-lang', a.dataset.lang) } catch {} }))
       document.querySelectorAll('.spot').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', `${e.clientX - r.left}px`); c.style.setProperty('--y', `${e.clientY - r.top}px`) }))
       document.addEventListener('click', (e) => { document.querySelectorAll('details.lang[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false }) })
-      try {
-        if (location.pathname === '/' && !localStorage.getItem('aic-lang')) {
-          const n = (navigator.language || '').slice(0, 2)
-          localStorage.setItem('aic-lang', 'en')
-          if (n === 'pt' || n === 'es') location.replace(`/${n}/`)
-        }
-      } catch {}
     })()
   </script>
 </body>

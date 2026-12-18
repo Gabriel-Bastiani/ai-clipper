@@ -1,9 +1,10 @@
-// Textos do site em inglês (raiz, usado na revisão do TikTok), português (/pt) e espanhol (/es).
+// Textos do site em inglês (/en), português (/pt) e espanhol (/es). Os endereços sem idioma (/, /features, /download e
+// /support) levam para o idioma de quem abre (redirects do vercel.json); sem pt nem es, mostram o inglês ali mesmo.
 export type Lang = 'en' | 'pt' | 'es'
 export const LANGS: { k: Lang; label: string; name: string }[] = [
   { k: 'en', label: 'EN', name: 'English' }, { k: 'pt', label: 'PT', name: 'Português' }, { k: 'es', label: 'ES', name: 'Español' },
 ]
-export const href = (lang: Lang, path = '/') => (lang === 'en' ? path : `/${lang}${path === '/' ? '/' : path}`)
+export const href = (lang: Lang, path = '/') => `/${lang}${path}`
 
 type Step = { icon: string; t: string; d: string }
 const en = {
