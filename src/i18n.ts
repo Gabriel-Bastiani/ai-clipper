@@ -32,7 +32,7 @@ const en = {
     shotAlt: 'AI Clipper Review screen with clips waiting for approval', shotCap: 'The Review screen: approve, reject or edit each clip before it is published. Creator names are blurred.',
     whyEyebrow: 'Why AI Clipper',
     points: [
-      { icon: 'shield-check', t: 'Private by design', d: 'Your videos, accounts and keys stay on your computer. There is no AI Clipper server and no telemetry.' },
+      { icon: 'shield-check', t: 'Private by design', d: 'Your videos and clips stay on your computer and never pass through our server, which only keeps your AI Clipper account and the connections you make without keys. No telemetry.' },
       { icon: 'cpu', t: 'AI that runs locally', d: 'Transcription and the clip judge run on your own GPU or CPU. No per-minute fees.' },
       { icon: 'user-check', t: 'You stay in control', d: 'Every post needs your approval, uses your own accounts and follows each platform’s rules.' },
     ] as Step[],
@@ -58,7 +58,7 @@ const en = {
       { icon: 'bot', t: 'Maestro assistant', d: 'Ask by voice or text what is going on, or open any screen.' },
       { icon: 'languages', t: 'Three languages', d: 'The app speaks English, Portuguese and Spanish.' },
     ] as Step[],
-    plT: 'Platforms', plD: 'Each person connects their own accounts with their own keys. Content goes straight from their computer to the platform.',
+    plT: 'Platforms', plD: 'Each person connects their own accounts: TikTok and YouTube without keys, or every platform with their own keys. Content goes straight from their computer to the platform.',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publishes approved clips with the title, description and tags you chose, and reads views for Metrics.' },
       { n: 'TikTok', d: 'You sign in with your own TikTok account (Login Kit). The app shows your account name and avatar, and uploads a clip through the Content Posting API only after you approve it. You can disconnect at any time.' },
@@ -74,7 +74,7 @@ const en = {
     startT: 'Get started', reqT: 'Requirements',
     steps: [
       ['Download and run the installer', 'It asks which drive and folder to use, checks your computer and recommends the right AI models.'],
-      ['Follow “First steps”', 'The app walks you through connecting your accounts. Every key is created by you and stays on your computer.'],
+      ['Follow “First steps”', 'Create your AI Clipper account (18 or older) and the app walks you through connecting your platforms. If you use your own keys, they stay on your computer.'],
       ['Start clipping', 'Capture a live or a video, review the clips and approve what should be published.'],
     ],
     req: [
@@ -94,9 +94,9 @@ const en = {
     faqT: 'Frequently asked questions',
     faq: [
       ['Is AI Clipper free?', 'Yes. The app is free. Some platforms or AI providers you choose to connect may have their own limits or costs.'],
-      ['Does AI Clipper see my videos or accounts?', 'No. Everything stays on your computer and goes straight to the platforms you connect. The only exception is what you send to Support yourself.'],
+      ['Does AI Clipper see my videos or accounts?', 'Your videos, no: they stay on your computer and go straight to the platforms. Our server keeps your AI Clipper account, the encrypted connections you make without keys and public facts about the channels you clip, without recording who sent them. Support sees what you send it. Details are in the Privacy Policy.'],
       ['How do I disconnect TikTok or another account?', 'Open Configure → Platforms in the app and click Disconnect. You can also remove the app’s access in the security settings of each platform.'],
-      ['How do I delete my data?', 'Delete clips and videos inside the app, or uninstall it and remove its folder. For data sent to Support, email us and we delete it within 15 days.'],
+      ['How do I delete my data?', 'Delete clips and videos inside the app, or uninstall it and remove its folder. Delete your account under My account. For data sent to Support, email us and we delete it within 15 days.'],
       ['Can I clip any streamer?', 'Only creators who authorized you. A public stream is not an authorization. See the Terms of Service.'],
     ],
   },
@@ -128,7 +128,7 @@ const pt: Dict = {
     shotAlt: 'Tela de Revisão do AI Clipper com clipes esperando aprovação', shotCap: 'A tela de Revisão: aprove, rejeite ou edite cada clipe antes de publicar. Nomes de criadores borrados.',
     whyEyebrow: 'Por que o AI Clipper',
     points: [
-      { icon: 'shield-check', t: 'Privado de verdade', d: 'Vídeos, contas e chaves ficam no seu computador. Não existe servidor do AI Clipper nem telemetria.' },
+      { icon: 'shield-check', t: 'Privado de verdade', d: 'Vídeos e clipes ficam no seu computador e nunca passam pelo nosso servidor, que só guarda a sua conta do AI Clipper e as conexões feitas sem chaves. Sem telemetria.' },
       { icon: 'cpu', t: 'IA que roda no seu PC', d: 'A transcrição e o juiz dos clipes rodam na sua placa de vídeo ou processador. Sem custo por minuto.' },
       { icon: 'user-check', t: 'Você no controle', d: 'Todo post precisa da sua aprovação, usa as suas contas e segue as regras de cada plataforma.' },
     ],
@@ -154,7 +154,7 @@ const pt: Dict = {
       { icon: 'bot', t: 'Maestro', d: 'Pergunte por voz ou texto o que está acontecendo, ou abra qualquer tela.' },
       { icon: 'languages', t: 'Três idiomas', d: 'O app fala português, inglês e espanhol.' },
     ],
-    plT: 'Plataformas', plD: 'Cada pessoa conecta as próprias contas, com as próprias chaves. O conteúdo vai direto do computador dela para a plataforma.',
+    plT: 'Plataformas', plD: 'Cada pessoa conecta as próprias contas: TikTok e YouTube sem chaves, ou todas as plataformas com as próprias chaves. O conteúdo vai direto do computador dela para a plataforma.',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publica os clipes aprovados com o título, a descrição e as tags que você escolheu, e lê as visualizações para Métricas.' },
       { n: 'TikTok', d: 'Você entra com a sua conta do TikTok (Login Kit). O app mostra o nome e a foto da conta e só envia um clipe pela Content Posting API depois da sua aprovação. Dá para desconectar quando quiser.' },
@@ -170,7 +170,7 @@ const pt: Dict = {
     startT: 'Primeiros passos', reqT: 'Requisitos',
     steps: [
       ['Baixe e abra o instalador', 'Ele pergunta o disco e a pasta, confere o seu computador e recomenda os modelos de IA certos.'],
-      ['Siga os “Primeiros passos”', 'O app guia a conexão das suas contas. Cada chave é criada por você e fica no seu computador.'],
+      ['Siga os “Primeiros passos”', 'Crie a sua conta do AI Clipper (18 anos ou mais) e o app guia a conexão das plataformas. Se você usar chaves próprias, elas ficam no seu computador.'],
       ['Comece a clipar', 'Capture uma live ou um vídeo, revise os clipes e aprove o que deve ser publicado.'],
     ],
     req: [
@@ -190,9 +190,9 @@ const pt: Dict = {
     faqT: 'Perguntas frequentes',
     faq: [
       ['O AI Clipper é grátis?', 'Sim. O app é grátis. Algumas plataformas ou provedores de IA que você escolher conectar podem ter limites ou custos próprios.'],
-      ['O AI Clipper vê meus vídeos ou contas?', 'Não. Tudo fica no seu computador e vai direto para as plataformas que você conecta. A única exceção é o que você mesmo manda ao Suporte.'],
+      ['O AI Clipper vê meus vídeos ou contas?', 'Seus vídeos, não: ficam no seu computador e vão direto para as plataformas. Nosso servidor guarda a sua conta do AI Clipper, as conexões feitas sem chaves (criptografadas) e fatos públicos sobre os canais que você clipa, sem registrar quem mandou. O Suporte vê o que você mandar para ele. Os detalhes estão na Política de Privacidade.'],
       ['Como desconecto o TikTok ou outra conta?', 'Abra Configurar → Plataformas no app e clique em Desconectar. Você também pode tirar o acesso do app nas configurações de segurança de cada plataforma.'],
-      ['Como apago meus dados?', 'Apague clipes e vídeos dentro do app, ou desinstale e remova a pasta. Para dados enviados ao Suporte, mande um e-mail e apagamos em até 15 dias.'],
+      ['Como apago meus dados?', 'Apague clipes e vídeos dentro do app, ou desinstale e remova a pasta. Apague a conta em Minha conta. Para dados enviados ao Suporte, mande um e-mail e apagamos em até 15 dias.'],
       ['Posso clipar qualquer streamer?', 'Só criadores que autorizaram você. Live pública não é autorização. Veja os Termos de Uso.'],
     ],
   },
@@ -223,7 +223,7 @@ const es: Dict = {
     shotAlt: 'Pantalla de Revisión de AI Clipper con clips esperando aprobación', shotCap: 'La pantalla de Revisión: aprueba, rechaza o edita cada clip antes de publicarlo. Nombres de creadores difuminados.',
     whyEyebrow: 'Por qué AI Clipper',
     points: [
-      { icon: 'shield-check', t: 'Privado por diseño', d: 'Tus videos, cuentas y claves se quedan en tu computadora. No hay servidor de AI Clipper ni telemetría.' },
+      { icon: 'shield-check', t: 'Privado por diseño', d: 'Tus videos y clips se quedan en tu computadora y nunca pasan por nuestro servidor, que solo guarda tu cuenta de AI Clipper y las conexiones hechas sin claves. Sin telemetría.' },
       { icon: 'cpu', t: 'IA que corre en tu PC', d: 'La transcripción y el juez de clips corren en tu tarjeta gráfica o procesador. Sin costo por minuto.' },
       { icon: 'user-check', t: 'Tú tienes el control', d: 'Cada post necesita tu aprobación, usa tus cuentas y sigue las reglas de cada plataforma.' },
     ],
@@ -249,7 +249,7 @@ const es: Dict = {
       { icon: 'bot', t: 'Maestro', d: 'Pregunta por voz o texto qué está pasando, o abre cualquier pantalla.' },
       { icon: 'languages', t: 'Tres idiomas', d: 'La app habla español, inglés y portugués.' },
     ],
-    plT: 'Plataformas', plD: 'Cada persona conecta sus propias cuentas con sus propias claves. El contenido va directo de su computadora a la plataforma.',
+    plT: 'Plataformas', plD: 'Cada persona conecta sus propias cuentas: TikTok y YouTube sin claves, o todas las plataformas con sus propias claves. El contenido va directo de su computadora a la plataforma.',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publica los clips aprobados con el título, la descripción y las etiquetas que elegiste, y lee las vistas para Métricas.' },
       { n: 'TikTok', d: 'Inicias sesión con tu cuenta de TikTok (Login Kit). La app muestra el nombre y la foto de la cuenta y solo sube un clip con la Content Posting API después de que lo apruebes. Puedes desconectarla cuando quieras.' },
@@ -265,7 +265,7 @@ const es: Dict = {
     startT: 'Primeros pasos', reqT: 'Requisitos',
     steps: [
       ['Descarga y abre el instalador', 'Pregunta el disco y la carpeta, revisa tu computadora y recomienda los modelos de IA adecuados.'],
-      ['Sigue los “Primeros pasos”', 'La app te guía para conectar tus cuentas. Cada clave la creas tú y se queda en tu computadora.'],
+      ['Sigue los “Primeros pasos”', 'Crea tu cuenta de AI Clipper (18 años o más) y la app te guía para conectar las plataformas. Si usas claves propias, se quedan en tu computadora.'],
       ['Empieza a clipear', 'Captura un directo o un video, revisa los clips y aprueba lo que se debe publicar.'],
     ],
     req: [
@@ -285,9 +285,9 @@ const es: Dict = {
     faqT: 'Preguntas frecuentes',
     faq: [
       ['¿AI Clipper es gratis?', 'Sí. La app es gratis. Algunas plataformas o proveedores de IA que elijas conectar pueden tener sus propios límites o costos.'],
-      ['¿AI Clipper ve mis videos o cuentas?', 'No. Todo se queda en tu computadora y va directo a las plataformas que conectas. La única excepción es lo que tú mismo envías a Soporte.'],
+      ['¿AI Clipper ve mis videos o cuentas?', 'Tus videos, no: se quedan en tu computadora y van directo a las plataformas. Nuestro servidor guarda tu cuenta de AI Clipper, las conexiones hechas sin claves (cifradas) y hechos públicos sobre los canales de los que haces clips, sin registrar quién los envió. Soporte ve lo que le envías. Los detalles están en la Política de Privacidad.'],
       ['¿Cómo desconecto TikTok u otra cuenta?', 'Abre Configurar → Plataformas en la app y haz clic en Desconectar. También puedes quitar el acceso de la app en la configuración de seguridad de cada plataforma.'],
-      ['¿Cómo borro mis datos?', 'Borra clips y videos dentro de la app, o desinstálala y elimina su carpeta. Para datos enviados a Soporte, escríbenos y los borramos en un máximo de 15 días.'],
+      ['¿Cómo borro mis datos?', 'Borra clips y videos dentro de la app, o desinstálala y elimina su carpeta. Borra la cuenta en Mi cuenta. Para datos enviados a Soporte, escríbenos y los borramos en un máximo de 15 días.'],
       ['¿Puedo clipear a cualquier streamer?', 'Solo a creadores que te autorizaron. Un directo público no es una autorización. Consulta los Términos de Servicio.'],
     ],
   },

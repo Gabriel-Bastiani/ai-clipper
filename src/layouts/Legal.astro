@@ -1,15 +1,22 @@
 ---
+// Páginas legais: inglês primeiro (sumário), depois português e espanhol na mesma página (#pt e #es).
 import Layout from './Layout.astro'
-interface Props { title: string; heading: string; updated: string; toc: [string, string][]; ptTitle: string; description: string }
-const { title, heading, updated, toc, ptTitle, description } = Astro.props
+import { EMAIL, LEGAL_DATE } from '../data'
+interface Props { title: string; description: string; en: string; pt: string; es: string; ptTitle: string; esTitle: string }
+const { title, description, en, pt, es, ptTitle, esTitle } = Astro.props
+const date = (l: string) => new Date(`${LEGAL_DATE}T12:00:00Z`).toLocaleDateString(l, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const fill = (html: string) => html.replaceAll('%%EMAIL%%', EMAIL)
+const sub = (html: string, l: string) => fill(html).replaceAll('<h2 id="', `<h2 id="${l}-`).replaceAll('href="/privacy"', `href="/privacy#${l}"`)
+const toc = [...en.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
+const others = [['pt', 'pt-BR', ptTitle, 'Última atualização', pt], ['es', 'es', esTitle, 'Última actualización', es]]
 ---
 <Layout title={title} description={description} alts={false}>
   <div class="mx-auto max-w-6xl px-5 pt-14">
     <div class="flex items-center gap-4">
       <img src="/icon.png" alt="AI Clipper logo" width="56" height="56" class="rounded-xl" />
       <div>
-        <h1 class="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{heading}</h1>
-        <p class="mt-1 text-sm text-mute">Last updated: {updated} · <a class="text-accent underline underline-offset-4" href="#pt" hreflang="pt-BR">Português</a></p>
+        <h1 class="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{title}</h1>
+        <p class="mt-1 text-sm text-mute">Last updated: {date('en-US')} · <a class="text-accent underline underline-offset-4" href="#pt" hreflang="pt-BR" lang="pt-BR">Português</a> · <a class="text-accent underline underline-offset-4" href="#es" hreflang="es" lang="es">Español</a></p>
       </div>
     </div>
   </div>
@@ -20,12 +27,15 @@ const { title, heading, updated, toc, ptTitle, description } = Astro.props
         <ol class="space-y-1.5 text-mute">{toc.map(([id, t]) => <li><a class="hover:text-hi" href={`#${id}`}>{t}</a></li>)}</ol>
       </div>
     </nav>
-    <article class="legal max-w-3xl">
-      <slot />
-      <section id="pt" lang="pt-BR" class="mt-16 border-t border-line pt-10">
-        <h2 class="!mt-0 !text-2xl">{ptTitle}</h2>
-        <slot name="pt" />
-      </section>
+    <article class="legal min-w-0 max-w-3xl">
+      <Fragment set:html={fill(en)} />
+      {others.map(([id, l, t, upd, html]) => (
+        <section id={id} lang={l} class="mt-16 scroll-mt-20 border-t border-line pt-10">
+          <h2 class="!mt-0 !text-2xl">{t}</h2>
+          <p class="muted">{upd}: {date(l)}.</p>
+          <Fragment set:html={sub(html, id)} />
+        </section>
+      ))}
     </article>
   </div>
 </Layout>
