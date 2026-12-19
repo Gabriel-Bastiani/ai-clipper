@@ -32,11 +32,11 @@ const en = {
     shotAlt: 'AI Clipper Review screen with clips waiting for approval', shotCap: 'The Review screen: approve, reject or edit each clip before it is published. Creator names are blurred.',
     whyEyebrow: 'Why AI Clipper',
     points: [
-      { icon: 'shield-check', t: 'Private by design', d: 'Your videos and clips stay on your computer and never pass through our server, which only keeps your AI Clipper account and the connections you make without keys. No telemetry.' },
+      { icon: 'shield-check', t: 'Private by design', d: 'Your videos and clips stay on your computer and never pass through our server, which only keeps your account, your history as text and the connections you make without keys.' },
       { icon: 'cpu', t: 'AI that runs locally', d: 'Transcription and the clip judge run on your own GPU or CPU. No per-minute fees.' },
       { icon: 'user-check', t: 'You stay in control', d: 'Every post needs your approval, uses your own accounts and follows each platform’s rules.' },
     ] as Step[],
-    stats: [['5', 'platforms'], ['3', 'languages'], ['0', 'telemetry'], ['100%', 'on your PC']],
+    stats: [['5', 'platforms'], ['3', 'languages'], ['0', 'videos on our server'], ['100%', 'of editing on your PC']],
     readyT: 'Ready to clip?', readyD: 'Install AI Clipper, connect your accounts and let it work while you stream.', readyBtn: 'Download', helpBtn: 'Get help',
   },
   features: {
@@ -128,11 +128,11 @@ const pt: Dict = {
     shotAlt: 'Tela de Revisão do AI Clipper com clipes esperando aprovação', shotCap: 'A tela de Revisão: aprove, rejeite ou edite cada clipe antes de publicar. Nomes de criadores borrados.',
     whyEyebrow: 'Por que o AI Clipper',
     points: [
-      { icon: 'shield-check', t: 'Privado de verdade', d: 'Vídeos e clipes ficam no seu computador e nunca passam pelo nosso servidor, que só guarda a sua conta do AI Clipper e as conexões feitas sem chaves. Sem telemetria.' },
+      { icon: 'shield-check', t: 'Privado de verdade', d: 'Vídeos e clipes ficam no seu computador e nunca passam pelo nosso servidor, que só guarda a sua conta, o seu histórico em texto e as conexões feitas sem chaves.' },
       { icon: 'cpu', t: 'IA que roda no seu PC', d: 'A transcrição e o juiz dos clipes rodam na sua placa de vídeo ou processador. Sem custo por minuto.' },
       { icon: 'user-check', t: 'Você no controle', d: 'Todo post precisa da sua aprovação, usa as suas contas e segue as regras de cada plataforma.' },
     ],
-    stats: [['5', 'plataformas'], ['3', 'idiomas'], ['0', 'telemetria'], ['100%', 'no seu PC']],
+    stats: [['5', 'plataformas'], ['3', 'idiomas'], ['0', 'vídeos no nosso servidor'], ['100%', 'da edição no seu PC']],
     readyT: 'Bora clipar?', readyD: 'Instale o AI Clipper, conecte suas contas e deixe ele trabalhar enquanto você faz live.', readyBtn: 'Baixar', helpBtn: 'Pedir ajuda',
   },
   features: {
@@ -223,11 +223,11 @@ const es: Dict = {
     shotAlt: 'Pantalla de Revisión de AI Clipper con clips esperando aprobación', shotCap: 'La pantalla de Revisión: aprueba, rechaza o edita cada clip antes de publicarlo. Nombres de creadores difuminados.',
     whyEyebrow: 'Por qué AI Clipper',
     points: [
-      { icon: 'shield-check', t: 'Privado por diseño', d: 'Tus videos y clips se quedan en tu computadora y nunca pasan por nuestro servidor, que solo guarda tu cuenta de AI Clipper y las conexiones hechas sin claves. Sin telemetría.' },
+      { icon: 'shield-check', t: 'Privado por diseño', d: 'Tus videos y clips se quedan en tu computadora y nunca pasan por nuestro servidor, que solo guarda tu cuenta, tu historial en texto y las conexiones hechas sin claves.' },
       { icon: 'cpu', t: 'IA que corre en tu PC', d: 'La transcripción y el juez de clips corren en tu tarjeta gráfica o procesador. Sin costo por minuto.' },
       { icon: 'user-check', t: 'Tú tienes el control', d: 'Cada post necesita tu aprobación, usa tus cuentas y sigue las reglas de cada plataforma.' },
     ],
-    stats: [['5', 'plataformas'], ['3', 'idiomas'], ['0', 'telemetría'], ['100%', 'en tu PC']],
+    stats: [['5', 'plataformas'], ['3', 'idiomas'], ['0', 'videos en nuestro servidor'], ['100%', 'de la edición en tu PC']],
     readyT: '¿Listo para clipear?', readyD: 'Instala AI Clipper, conecta tus cuentas y deja que trabaje mientras haces directo.', readyBtn: 'Descargar', helpBtn: 'Pedir ayuda',
   },
   features: {

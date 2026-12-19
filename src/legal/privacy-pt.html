@@ -3,7 +3,7 @@
 <h2 id="controller">1. Quem é responsável pelos dados</h2>
 <ul>
 <li><strong>Conta, registros de acesso, vínculos feitos pelo app do AI Clipper, conhecimento compartilhado, Suporte e este site:</strong> o autor do AI Clipper é o controlador. Contato, inclusive como encarregado (DPO): <a href="mailto:%%EMAIL%%">%%EMAIL%%</a>.</li>
-<li><strong>O que fica no seu computador</strong> (vídeos, clipes, banco de dados, criadores que você cadastrar, chaves próprias): você é o controlador e responde por esse tratamento. O autor não tem acesso a esses dados.</li>
+<li><strong>O que fica no seu computador</strong> (vídeos, clipes, transcrições, arquivos de prova da autorização dos criadores, chaves próprias): você é o controlador e responde por esse tratamento. O autor não tem acesso a esses dados.</li>
 </ul>
 <h2 id="account">2. Dados da conta</h2>
 <p>Guardados no servidor do AI Clipper:</p>
@@ -18,14 +18,24 @@
 </ul>
 <p>Na criação da conta, o Turnstile da Cloudflare confere se você não é um robô, e os 5 primeiros caracteres de um código da senha (não a senha) são enviados ao serviço Have I Been Pwned para recusar senhas que já vazaram.</p>
 <p><strong>Para quê:</strong> criar e manter a sua conta, deixar você entrar, proteger contra invasão e abuso e cumprir a lei. <strong>Base legal:</strong> execução do contrato (art. 7º, V) e legítimo interesse para a segurança da conta e do serviço (art. 7º, IX).</p>
+<h3>O que a conta guarda do seu uso</h3>
+<p>Para você usar o AI Clipper em outro computador sem perder nada, a sua conta guarda, em texto:</p>
+<ul>
+<li>configurações, criadores (com o registro por escrito da autorização), plataformas, nichos e hashtags que você cadastrar;</li>
+<li>histórico de processamentos e de publicações (título, conta, data e link), virais salvos com a análise e pedidos de suporte;</li>
+<li>informações dos clipes em revisão, aprovados e publicados (título, descrição e sugestões da IA);</li>
+<li>o que a sua IA aprendeu com as suas decisões.</li>
+</ul>
+<p><strong>Quando sai:</strong> ao recusar ou apagar um clipe, as informações dele saem do servidor; da recusa fica só o motivo, sem o título. Ao apagar a conta, tudo sai. <strong>Base legal:</strong> execução do contrato (art. 7º, V).</p>
+<p><strong>Métricas e dicas:</strong> só com o seu consentimento (art. 7º, I), usamos esse histórico e essas preferências para mostrar métricas e sugerir melhorias para você. O app pergunta uma vez, e você muda de ideia quando quiser em Minha conta. Quem diz não continua com tudo salvo. Esses dados não são vendidos nem mostrados a outros usuários.</p>
 <h2 id="logs">3. Registros de acesso</h2>
 <p>Os registros de acesso (data, hora, endereço IP embaralhado com uma chave secreta, país e tipo de navegador ou app) ficam guardados por <strong>6 meses</strong>, como pede o art. 15 do Marco Civil da Internet, e depois são apagados automaticamente. Só são entregues a terceiros por ordem judicial.</p>
 <h2 id="knowledge">4. Conhecimento compartilhado sobre criadores públicos</h2>
 <p>Para a IA de todo mundo acertar mais, o app envia ao servidor, de tempos em tempos, <strong>fatos públicos sobre os canais que você clipa</strong>: jogos e conteúdos, estilo, bordões, quadros e temas, o que costuma virar bom clipe, o que evitar, o nicho e como é o chat. Esse envio faz parte do funcionamento do AI Clipper e <strong>não tem opção de desligar</strong>.</p>
 <ul>
 <li><strong>Não guardamos quem mandou:</strong> nem nome, nem e-mail, nem a lista dos canais que você usa. No lugar, fica um código embaralhado com uma chave secreta, que só serve para saber se pessoas diferentes viram o mesmo.</li>
-<li>Um fato só vale para todos quando pelo menos 3 pessoas diferentes observam o mesmo, ou quando a equipe aprova. Links, @, e-mails, telefones e convites são recusados.</li>
-<li>Também vão sugestões de lições gerais para a IA, tiradas do que costuma ser aprovado ou rejeitado na revisão (por exemplo, “susto em jogo de terror vira bom clipe”). Só valem depois que a equipe aprova. Métricas do YouTube, do TikTok e das outras plataformas não entram nesse envio.</li>
+<li>Um <strong>filtro automático com inteligência artificial</strong>, que roda na Cloudflare, confere cada fato antes de ele chegar aos outros. O que mais pessoas observam ganha peso, e a equipe pode desfazer. Links, @, e-mails, telefones e convites são recusados.</li>
+<li>Também vão lições gerais para a IA, tiradas do que costuma ser aprovado ou rejeitado na revisão (por exemplo, “susto em jogo de terror vira bom clipe”), e o que os vídeos virais ensinam em cada nicho. Passam pelo mesmo filtro. As suas notas, os títulos dos seus clipes e as métricas do YouTube, do TikTok e das outras plataformas não entram nesse envio.</li>
 <li><strong>Base legal:</strong> legítimo interesse (art. 7º, IX), avaliado num teste de balanceamento interno, usando só informações que os próprios criadores tornaram públicas e respeitando a finalidade com que foram publicadas (art. 7º, §§ 3º e 4º).</li>
 <li><strong>Criador que quer corrigir ou remover:</strong> escreva para <a href="mailto:%%EMAIL%%">%%EMAIL%%</a> com o link do canal. Apagamos tudo o que existe sobre o canal e passamos a recusar dados novos dele.</li>
 <li>Fatos pendentes que não se confirmam em 90 dias são apagados.</li>
@@ -53,16 +63,17 @@
 <p>O AI Clipper usa os Serviços de API do YouTube para enviar os clipes que você aprovou e ler as métricas deles, e o Google Drive para guardar os seus backups (só enxerga os arquivos que ele mesmo criou). O uso e a transferência, para qualquer outro app, de informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de Dados do Usuário dos Serviços de API do Google</a>, inclusive os requisitos de Uso Limitado (“Limited Use”).</p>
 <p>Esses dados não são vendidos nem usados para anúncios, e ninguém da equipe os lê, fora o necessário para segurança, para cumprir a lei ou com o seu pedido. As métricas ficam no seu computador, onde também ajudam a sua IA local a escolher os próximos clipes. Ao usar o YouTube pelo AI Clipper, você concorda com os <a href="https://www.youtube.com/t/terms" rel="noopener">Termos de Serviço do YouTube</a>. A <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a> explica como o Google trata os seus dados.</p>
 <h2 id="local">8. O que continua só no seu computador</h2>
-<p>Vídeos, transcrições, clipes, banco de dados, os criadores que você cadastrar (com a prova de autorização), chaves e tokens do seu próprio app, estatísticas e comentários dos seus vídeos. A inteligência artificial roda localmente. O app não envia estatísticas de uso (telemetria). Vídeos antigos são apagados automaticamente nos prazos que você escolher em Configurar.</p>
+<p>Vídeos, clipes, músicas, transcrições, arquivos de prova da autorização dos criadores, chaves e tokens do seu próprio app, estatísticas e comentários dos seus vídeos. A inteligência artificial que faz os cortes roda localmente. Vídeos antigos são apagados automaticamente nos prazos que você escolher em Configurar.</p>
 <h2 id="other">9. Outros serviços</h2>
 <p>Vão direto do seu computador, sem passar pelo servidor do AI Clipper, só quando você usa: as plataformas em que publica, um trecho curto de áudio ao Shazam para reconhecer músicas protegidas, pesquisas (DuckDuckGo, Brave Search, X) e downloads de programas, modelos e atualizações (como GitHub e Hugging Face).</p>
 <p><strong>Suporte (opcional):</strong> o que você escrever e anexar em um ticket, o nome informado e, se você vincular, o seu perfil do Discord chegam à equipe pela Cloudflare e pelo Discord, para atender você. Você pode pedir a exclusão por e-mail.</p>
 <h2 id="transfers">10. Onde os dados ficam (transferência internacional)</h2>
 <p>O servidor do AI Clipper roda na <strong>Cloudflare</strong>, que pode processar e guardar os dados em outros países. Os e-mails da conta são enviados pela Resend. Essa transferência é feita para executar o contrato com você e com empresas que oferecem garantias de proteção (art. 33 da LGPD). Nenhum dado é vendido.</p>
+<p>O servidor tem <strong>cópias de segurança diárias</strong>, criptografadas, guardadas pelo autor do AI Clipper no computador dele e no Google Drive dele. São no máximo 30: o que você apagou some delas quando as mais novas tomam o lugar.</p>
 <h2 id="rights">11. Seus direitos e como apagar a conta</h2>
 <p>Pelo art. 18 da LGPD você pode pedir confirmação, acesso, correção, portabilidade, anonimização, eliminação, informação sobre compartilhamento e revogação do consentimento.</p>
 <ul>
-<li><strong>No app, em Minha conta:</strong> ver e corrigir nome, nick e gênero, ver a data de nascimento, ver os aparelhos conectados e sair de todos, trocar a senha, ligar e desligar a verificação em dois passos e <strong>apagar a conta</strong>.</li>
+<li><strong>No app, em Minha conta:</strong> ver e corrigir nome, nick e gênero, ver a data de nascimento, ver os aparelhos conectados e sair de todos, trocar a senha, <strong>baixar os seus dados</strong>, mudar a resposta sobre métricas e dicas, ligar e desligar a verificação em dois passos e <strong>apagar a conta</strong>.</li>
 <li>Ao apagar, você sai de todos os aparelhos e os vínculos com as plataformas são removidos na hora. A conta fica <strong>30 dias</strong> desativada, para o caso de você desistir, e depois é apagada de vez. Os registros de acesso seguem o prazo do item 3. Fica também um registro interno de segurança, ligado só a um código da conta apagada, sem nome nem e-mail.</li>
 <li>Fatos sobre criadores públicos que já foram confirmados continuam, porque não guardam quem mandou.</li>
 <li>Pedidos por e-mail: <a href="mailto:%%EMAIL%%">%%EMAIL%%</a>. Respondemos em até 15 dias. Você também pode reclamar à ANPD (Autoridade Nacional de Proteção de Dados).</li>
