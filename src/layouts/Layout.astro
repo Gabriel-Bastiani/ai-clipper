@@ -11,7 +11,7 @@ const nav = [
   { href: href(lang, '/download'), label: t.nav.download, k: 'download' },
   { href: href(lang, '/support'), label: t.nav.support, k: 'support' },
 ]
-const legal = lang === 'pt' ? '#pt' : ''
+const legal = lang === 'en' ? '' : `#${lang}`
 // o endereço sem idioma mostra o inglês, mas o oficial dessa página é o de /en
 const url = new URL(alts ? href(lang, path) : Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
 const year = new Date().getFullYear()

@@ -1,0 +1,78 @@
+<p>AI Clipper (“AI Clipper”, “we”, “us”) is a free desktop application for Windows (the “App”) that each person installs on their own computer to turn streams and videos into short clips and publish them to their own accounts. Using it requires an AI Clipper account. This policy explains what stays on your computer, what goes to the AI Clipper server and why. We follow Brazil’s General Data Protection Law (Lei 13.709/2018, “LGPD”), Brazil’s Internet Civil Framework (Lei 12.965/2014) and, where applicable, other privacy laws such as the GDPR and US state privacy laws.</p>
+<p><strong>The key point:</strong> your videos and clips stay on your computer and go straight to the platforms. They <strong>never pass through the AI Clipper server</strong>.</p>
+<h2 id="controller">1. Who is responsible for your data</h2>
+<ul>
+<li><strong>Account, access logs, connections made through the AI Clipper app, shared knowledge, Support and this website:</strong> the author of AI Clipper is the controller. Contact, including for our data protection officer: <a href="mailto:%%EMAIL%%">%%EMAIL%%</a>.</li>
+<li><strong>What stays on your computer</strong> (videos, clips, database, creators you add, your own keys): you are the controller and are responsible for that processing. The author has no access to this data.</li>
+</ul>
+<h2 id="account">2. Account data</h2>
+<p>Stored on the AI Clipper server:</p>
+<ul>
+<li>email, first and last name, nickname, profile photo, banner, note and look (frame and effects; only if you upload or choose them; only you and our team, which removes offensive images, see them), language, and the date and version of the Terms you accepted; your <strong>date of birth</strong>, to confirm that you are 18 or older and to offer birthday promotions inside the App; and your <strong>gender</strong>, used only in overall numbers about who uses AI Clipper (you can choose “Prefer not to say”);</li>
+<li>a recovery email, only if you add one;</li>
+<li>if you sign in with Google or Discord, the identifier and email of your account there (never the password of those accounts);</li>
+<li>phone number, only if you provide it (once SMS confirmation exists);</li>
+<li>your password <strong>never</strong> reaches the server: your device turns it into a scrambled code (Argon2id), and the server scrambles that code again with a secret key;</li>
+<li>two-step verification, stored encrypted, and recovery codes, stored scrambled;</li>
+<li>sessions and connected devices (device name, country and last use).</li>
+</ul>
+<p>When you create an account, Cloudflare Turnstile checks that you are not a robot, and the first 5 characters of a code derived from your password (not the password) are sent to the Have I Been Pwned service to refuse leaked passwords.</p>
+<p><strong>Purpose:</strong> to create and maintain your account, let you sign in, protect against intrusion and abuse, and comply with the law. <strong>Legal basis:</strong> performance of a contract (LGPD art. 7, V) and legitimate interest in the security of the account and the service (art. 7, IX).</p>
+<h2 id="logs">3. Access logs</h2>
+<p>Access logs (date, time, IP address scrambled with a secret key, country and type of browser or app) are kept for <strong>6 months</strong>, as required by art. 15 of Brazil’s Internet Civil Framework, and then deleted automatically. They are only handed to third parties under a court order.</p>
+<h2 id="knowledge">4. Shared knowledge about public creators</h2>
+<p>To make everyone’s AI more accurate, the App periodically sends the server <strong>public facts about the channels you clip</strong>: games and content, style, catchphrases, segments and themes, what usually makes a good clip, what to avoid, the niche and what the chat is like. This is part of how AI Clipper works and <strong>cannot be turned off</strong>.</p>
+<ul>
+<li><strong>We do not store who sent it:</strong> no name, no email, no list of the channels you use. Instead we keep a code scrambled with a secret key, used only to tell whether different people saw the same thing.</li>
+<li>A fact only counts for everyone when at least 3 different people observe the same thing, or when the team approves it. Links, @ mentions, emails, phone numbers and invites are refused.</li>
+<li>The App also sends suggestions of general lessons for the AI, based on what is usually approved or rejected in review (for example, “a jump scare in a horror game makes a good clip”). They only count after the team approves them. Metrics from YouTube, TikTok and other platforms are not part of this.</li>
+<li><strong>Legal basis:</strong> legitimate interest (art. 7, IX), assessed in an internal balancing test, using only information that creators themselves made public and respecting the purpose for which it was published (art. 7, §§ 3 and 4).</li>
+<li><strong>Creators who want a correction or removal:</strong> write to <a href="mailto:%%EMAIL%%">%%EMAIL%%</a> with the channel link. We delete everything about the channel and refuse new data about it.</li>
+<li>Pending facts that are not confirmed within 90 days are deleted.</li>
+</ul>
+<h2 id="platforms">5. Connected platforms</h2>
+<p>You can connect TikTok, YouTube and Google Drive in two ways:</p>
+<ul>
+<li><strong>Through the AI Clipper app (no keys):</strong> the platform gives the AI Clipper server a refresh token, which is stored <strong>encrypted</strong>. Your computer only receives short-lived access tokens and sends the videos straight to the platform. The server also stores the identifier of the connected account (for example, the channel id) and how many YouTube uploads you made each day, for up to 1 year, to follow the use of the quota, which everyone shares.</li>
+<li><strong>Through your own developer app</strong> (your keys): everything stays on your computer.</li>
+</ul>
+<p>Instagram and Facebook (Meta), X, Twitch and Telegram only work with your own keys or sign-in, directly from your computer. The App only publishes a clip after you approve it.</p>
+<p><strong>How to revoke:</strong> in Dashboard → Platforms → Disconnect (the server deletes the token and tells the platform), or at any time in each platform’s security settings: Google at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a> and TikTok in Settings → Security &amp; permissions → Apps and services.</p>
+<h2 id="tiktok">6. TikTok data</h2>
+<table>
+<thead><tr><th>Permission</th><th>Data accessed</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>user.info.basic</td><td>Open ID, display name and avatar</td><td>Identify which account is connected and show it in the App.</td></tr>
+<tr><td>video.upload, video.publish</td><td>Clips you approved, with their caption and posting settings</td><td>Upload or publish the clip to your TikTok account at your request.</td></tr>
+<tr><td>video.list</td><td>Your public videos and their basic statistics</td><td>Show the performance of clips you published in Metrics.</td></tr>
+<tr><td>user.info.stats (optional)</td><td>Follower, like and video counts</td><td>Show account growth in Metrics, only if you enable it.</td></tr>
+</tbody>
+</table>
+<p>The server only stores the Open ID, the permissions granted and the encrypted refresh token, and only if you connect through the AI Clipper app. Everything else stays on your computer. TikTok data is not sold or used for advertising. Use of TikTok is also subject to the <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en" rel="noopener">TikTok Terms of Service</a> and <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" rel="noopener">TikTok Privacy Policy</a>.</p>
+<h2 id="google">7. YouTube and Google data</h2>
+<p>AI Clipper uses YouTube API Services to upload the clips you approved and read their metrics, and Google Drive to store your backups (it only sees files it created). AI Clipper’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>This data is not sold or used for advertising, and nobody on the team reads it, except as needed for security, to comply with the law or at your request. Metrics stay on your computer, where they also help your local AI choose the next clips. By using YouTube through AI Clipper, you agree to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>. The <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> explains how Google handles your data.</p>
+<h2 id="local">8. What stays only on your computer</h2>
+<p>Videos, transcripts, clips, database, the creators you add (with proof of authorization), keys and tokens of your own developer app, and statistics and comments of your videos. The AI runs locally. The App does not send usage analytics (telemetry). Old videos are deleted automatically according to the periods you choose in Configure.</p>
+<h2 id="other">9. Other services</h2>
+<p>Sent directly from your computer, without passing through the AI Clipper server, only when you use them: the platforms you publish to, a short audio sample to Shazam to recognize protected music, searches (DuckDuckGo, Brave Search, X), and downloads of programs, models and updates (such as GitHub and Hugging Face).</p>
+<p><strong>Support (optional):</strong> what you write and attach in a ticket, the name you provide and, if you link it, your Discord profile reach the team through Cloudflare and Discord, so we can help you. You can ask for deletion by email.</p>
+<h2 id="transfers">10. Where data is stored (international transfers)</h2>
+<p>The AI Clipper server runs on <strong>Cloudflare</strong>, which may process and store data in other countries. Account emails are sent by Resend. This transfer is made to perform our contract with you and with companies that offer data protection safeguards (LGPD art. 33). No data is sold.</p>
+<h2 id="rights">11. Your rights and how to delete your account</h2>
+<p>You may ask for confirmation of processing, access, correction, portability, anonymization, deletion, information about sharing and withdrawal of consent (LGPD art. 18).</p>
+<ul>
+<li><strong>In the App, under My account:</strong> see and correct your name, nickname and gender, see your date of birth, see connected devices and sign out of all of them, change your password, turn two-step verification on or off and <strong>delete your account</strong>.</li>
+<li>When you delete it, you are signed out everywhere and platform connections are removed immediately. The account stays deactivated for <strong>30 days</strong>, in case you change your mind, and is then permanently deleted. Access logs follow the period in section 3. An internal security record also remains, linked only to a code of the deleted account, with no name or email.</li>
+<li>Facts about public creators that were already confirmed remain, because they do not record who sent them.</li>
+<li>Requests by email: <a href="mailto:%%EMAIL%%">%%EMAIL%%</a>. We answer within 15 days. You may also complain to Brazil’s data protection authority (ANPD) or your local authority.</li>
+</ul>
+<h2 id="age">12. Minimum age</h2>
+<p>AI Clipper accounts are only for people aged <strong>18 or older</strong>. If we learn that an account belongs to someone under 18, we delete it.</p>
+<h2 id="security">13. Security and incidents</h2>
+<p>We use encrypted connections (HTTPS), passwords scrambled on the device and on the server, encrypted tokens, two-step verification, attempt limits and a record of what the team does in the admin panel. The team can only enter the panel with two-step verification. No system is 100% secure: protect your computer too.</p>
+<p>If a security incident may cause you significant risk or harm, we notify you and the ANPD within the period set by the ANPD (currently 3 business days, Resolution CD/ANPD No. 15/2024), saying what happened, which data was affected and what to do.</p>
+<h2 id="website">14. Visitors to this website</h2>
+<p>This website has no cookies, forms or tracking. It is hosted by Vercel, which may log technical access data such as your IP address.</p>
+<h2 id="changes">15. Changes</h2>
+<p>This policy may change. Important changes appear in the App and ask you to accept again; the date at the top shows the version in force.</p>
