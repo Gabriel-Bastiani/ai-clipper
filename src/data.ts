@@ -15,3 +15,11 @@ export async function latest(): Promise<{ version: string; exe: string; date: st
     return { version: '', date: '', exe: `${REPO}/releases/latest` }
   }
 }
+
+/** Cadastros pausados até o lançamento oficial (chave signup_open do servidor de contas). Ao abrir, troque para false. */
+export const SIGNUP_PAUSED = true
+/** A conta só é exigida da 1.16.0 em diante: antes disso, o aviso de cadastros não aparece. */
+export function needsAccount(version: string) {
+  const [a, b] = version.split('.').map(Number)
+  return a > 1 || (a === 1 && b >= 16)
+}
