@@ -1,0 +1,20 @@
+---
+// O mascote em camadas (as mesmas peças do app), para bater a claquete e cortar com a tesoura.
+interface Props { alt: string; class?: string }
+const { alt, class: cls } = Astro.props
+const p = (n: string) => `/maestro/${n}.webp`
+---
+<div class:list={['maestro', cls]} role="img" aria-label={alt}>
+  <img src={p('c-claquete')} alt="" class="claquete" /><img src={p('c-corpo')} alt="" />
+  <span class="mao"><img src={p('c-lamina1')} alt="" class="lamina1" /><img src={p('c-lamina2')} alt="" class="lamina2" /><img src={p('c-tesoura')} alt="" /></span>
+  <img src={p('claquete')} alt="" class="claquete" /><img src={p('corpo')} alt="" />
+  <span class="mao"><img src={p('lamina1')} alt="" class="lamina1" /><img src={p('lamina2')} alt="" class="lamina2" /><img src={p('tesoura')} alt="" /></span>
+</div>
+<script>
+  // corta uma vez ao abrir a página e de novo quando alguém toca nele
+  document.querySelectorAll<HTMLElement>('.maestro').forEach((m) => {
+    const corta = () => { m.classList.remove('corta'); void m.offsetWidth; m.classList.add('corta') }
+    window.setTimeout(corta, 700)
+    m.addEventListener('click', corta)
+  })
+</script>

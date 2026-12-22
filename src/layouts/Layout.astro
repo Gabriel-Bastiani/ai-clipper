@@ -1,16 +1,22 @@
 ---
 import '../styles.css'
 import Icon from '../components/Icon.astro'
+import { COMMUNITY_URL, DISCORD, EMAIL, LOGIN_URL } from '../data'
 import { T, LANGS, href, type Lang } from '../i18n'
 interface Props { title: string; description?: string; page?: string; lang?: Lang; path?: string; alts?: boolean }
 const { title, page = '', lang = 'en', path = '/', alts = true } = Astro.props
 const t = T[lang]
 const description = Astro.props.description ?? t.meta
+/** Endereço completo fica como está; caminho interno ganha o idioma. */
+function to(u: string) { return u.startsWith('http') ? u : href(lang, u) }
 const nav = [
   { href: href(lang, '/features'), label: t.nav.features, k: 'features' },
   { href: href(lang, '/download'), label: t.nav.download, k: 'download' },
   { href: href(lang, '/support'), label: t.nav.support, k: 'support' },
+  // só aparece quando a Comunidade existir (COMMUNITY_URL em data.ts)
+  ...(COMMUNITY_URL ? [{ href: to(COMMUNITY_URL), label: t.nav.community, k: 'community' }] : []),
 ]
+const conta = LOGIN_URL && to(LOGIN_URL)
 const legal = lang === 'en' ? '' : `#${lang}`
 // o endereço sem idioma mostra o inglês, mas o oficial dessa página é o de /en
 const url = new URL(alts ? href(lang, path) : Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
@@ -24,7 +30,7 @@ const cur = LANGS.find((l) => l.k === lang)!
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#5733ee" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -36,67 +42,64 @@ const cur = LANGS.find((l) => l.k === lang)!
   <meta property="og:site_name" content="AI Clipper" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL('/app-icon-1024.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:type" content="website" />
-  </head>
-<body class="min-h-screen">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-panel focus:px-3 focus:py-2">{t.nav.skip}</a>
-  <header class="sticky top-0 z-40 border-b border-line/70 bg-bg/70 backdrop-blur-xl">
-    <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5">
-      <a href={href(lang)} class="flex items-center gap-2.5 font-semibold text-hi" aria-label={t.nav.home}>
-        <img src="/icon.png" alt="" width="32" height="32" class="rounded-lg" />
-        <span class="text-[1.05rem] tracking-tight">AI Clipper</span>
+  <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima')</script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-ink">{t.nav.skip}</a>
+  <header class="top sticky top-0 z-40">
+    <div class="wrap flex h-[4.5rem] items-center gap-3 md:gap-4 lg:gap-6">
+      <a href={href(lang)} class="mr-auto flex items-center gap-3 text-[1.15rem] font-bold !no-underline" aria-label={t.nav.home}>
+        <img src="/icon.png" alt="" width="38" height="38" class="rounded-[10px]" />
+        <span class="whitespace-nowrap max-[359px]:hidden">AI Clipper</span>
       </a>
-      <nav aria-label="Main" class="ml-auto hidden items-center gap-1 md:flex">
-        {nav.map((n) => (
-          <a href={n.href} aria-current={page === n.k ? 'page' : undefined}
-             class:list={['rounded-lg px-3 py-2 text-sm transition hover:text-hi', page === n.k ? 'text-hi bg-white/5' : 'text-mute']}>{n.label}</a>
-        ))}
+      <nav aria-label={t.nav.main} class="hidden gap-4 md:flex lg:gap-6">
+        {nav.map((n) => <a href={n.href} aria-current={page === n.k ? 'page' : undefined} class="py-2.5">{n.label}</a>)}
       </nav>
-      <details class="lang relative ml-auto md:ml-1">
-        <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-mute hover:text-hi" aria-label={t.nav.lang}>
-          <Icon name="globe" class="h-3.5 w-3.5" />{cur.label}<Icon name="chevron-down" class="h-3 w-3" />
+      <details class="lang relative">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 font-semibold " aria-label={`${t.nav.lang}: ${cur.name}`}>
+          <Icon name="globe" class="h-4 w-4" />{cur.label}<Icon name="chevron-down" class="h-4 w-4" />
         </summary>
-        <ul class="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-line bg-panel p-1 shadow-2xl">
+        <ul class="menu absolute right-0 mt-2 w-44 rounded-xl bg-white p-1.5 text-ink shadow-xl">
           {LANGS.map((l) => (
-            <li><a href={href(l.k, path)} hreflang={T[l.k].htmlLang}
-              class:list={['flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-white/5', l.k === lang ? 'text-hi' : 'text-mute']}>
-              {l.name}<span class="text-[10px] font-semibold tracking-wider text-mute">{l.label}</span></a></li>
+            <li><a href={href(l.k, path)} hreflang={T[l.k].htmlLang} lang={T[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}
+              class:list={['flex min-h-11 items-center rounded-lg px-3 !no-underline hover:bg-lilac', l.k === lang && 'font-bold']}>{l.name}</a></li>
           ))}
         </ul>
       </details>
-      <a href={href(lang, '/download')} aria-label={t.nav.cta} class="btn btn-primary !px-3.5 !py-2 text-sm"><Icon name="download" class="h-4 w-4" /><span class="hidden sm:inline">{t.nav.cta}</span></a>
+      {conta && <a href={conta} class="whitespace-nowrap py-2.5 font-semibold">{t.nav.login}</a>}
+      <a href={href(lang, '/download')} aria-label={t.nav.cta} class="btn !min-h-11 !px-3 !text-base sm:!px-4"><Icon name="download" class="h-5 w-5" /><span class="hidden lg:inline">{t.nav.cta}</span></a>
     </div>
-    <nav aria-label="Main mobile" class="flex justify-center gap-1 border-t border-line/60 py-1.5 md:hidden">
-      {nav.map((n) => <a href={n.href} class:list={['rounded-lg px-3 py-1.5 text-sm', page === n.k ? 'text-hi bg-white/5' : 'text-mute']}>{n.label}</a>)}
+    <nav aria-label={t.nav.main} class="wrap flex flex-wrap justify-between gap-x-4 pb-2 md:hidden">
+      {nav.map((n) => <a href={n.href} aria-current={page === n.k ? 'page' : undefined} class="py-2.5">{n.label}</a>)}
     </nav>
   </header>
 
   <main id="main"><slot /></main>
 
-  <footer class="mt-16 border-t border-line sm:mt-24">
-    <div class="mx-auto grid max-w-6xl grid-cols-3 gap-x-4 gap-y-6 px-5 py-8 sm:grid-cols-[1.4fr_1fr_1fr_1fr] sm:gap-10 sm:py-12">
-      <div class="col-span-3 sm:col-span-1">
-        <a href={href(lang)} class="flex items-center gap-2.5 font-semibold text-hi"><img src="/icon.png" alt="AI Clipper logo" width="28" height="28" class="rounded-lg" />AI Clipper</a>
-        <p class="mt-2 max-w-xs text-sm text-mute sm:mt-3">{t.footer.tagline}</p>
+  <footer class="foot bg-ink text-lilac">
+    <div class="wrap grid grid-cols-2 gap-x-6 gap-y-9 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div class="col-span-2 md:col-span-1">
+        <a href={href(lang)} class="inline-flex items-center gap-3 font-bold text-white !no-underline"><img src="/icon.png" alt="" width="32" height="32" class="rounded-lg" />AI Clipper</a>
+        <p class="mt-3 max-w-xs">{t.footer.tagline}</p>
       </div>
-      <div><h2 class="eyebrow">{t.footer.product}</h2>
-        <ul class="mt-2 space-y-1.5 text-sm text-mute sm:mt-3 sm:space-y-2"><li><a class="hover:text-hi" href={href(lang, '/features')}>{t.nav.features}</a></li><li><a class="hover:text-hi" href={href(lang, '/download')}>{t.nav.download}</a></li><li><a class="hover:text-hi" href={href(lang, '/features') + '#platforms'}>{t.footer.platforms}</a></li></ul></div>
-      <div><h2 class="eyebrow">{t.footer.help}</h2>
-        <ul class="mt-2 space-y-1.5 text-sm text-mute sm:mt-3 sm:space-y-2"><li><a class="hover:text-hi" href={href(lang, '/support')}>{t.nav.support}</a></li><li><a class="hover:text-hi" href="https://discord.gg/NE6Q4MVpvD" rel="noopener">Discord</a></li><li><a class="hover:text-hi" href="mailto:contatogabrielvalverde@gmail.com">{t.footer.email}</a></li></ul></div>
-      <div><h2 class="eyebrow">{t.footer.legal}</h2>
-        <ul class="mt-2 space-y-1.5 text-sm text-mute sm:mt-3 sm:space-y-2"><li><a class="hover:text-hi" href={'/privacy' + legal}>{t.footer.privacy}</a></li><li><a class="hover:text-hi" href={'/terms' + legal}>{t.footer.terms}</a></li></ul></div>
+      <div><h2 class="font-bold text-white">{t.footer.product}</h2>
+        <ul class="mt-2"><li><a href={href(lang, '/features')}>{t.nav.features}</a></li><li><a href={href(lang, '/features') + '#platforms'}>{t.footer.platforms}</a></li><li><a href={href(lang, '/download')}>{t.nav.download}</a></li>{conta && <li><a href={conta}>{t.nav.login}</a></li>}</ul></div>
+      <div><h2 class="font-bold text-white">{t.footer.help}</h2>
+        <ul class="mt-2"><li><a href={href(lang, '/support')}>{t.nav.support}</a></li><li><a href={DISCORD} rel="noopener">Discord</a></li><li><a href={`mailto:${EMAIL}`}>{t.footer.email}</a></li>{COMMUNITY_URL && <li><a href={to(COMMUNITY_URL)}>{t.nav.community}</a></li>}</ul></div>
+      <div><h2 class="font-bold text-white">{t.footer.legal}</h2>
+        <ul class="mt-2"><li><a href={'/privacy' + legal}>{t.footer.privacy}</a></li><li><a href={'/terms' + legal}>{t.footer.terms}</a></li></ul></div>
     </div>
-    <div class="border-t border-line/60">
-      <p class="mx-auto max-w-6xl px-5 py-4 text-[11px] leading-relaxed text-mute sm:py-5 sm:text-xs">© {year} AI Clipper. {t.footer.rights}</p>
-    </div>
+    <p class="wrap pb-10 text-sm leading-relaxed text-dim">© {year} AI Clipper. {t.footer.rights}</p>
   </footer>
+  <script>import '../anima'</script>
   <script is:inline>
-    (() => {
-      document.querySelectorAll('.spot').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', `${e.clientX - r.left}px`); c.style.setProperty('--y', `${e.clientY - r.top}px`) }))
-      document.addEventListener('click', (e) => { document.querySelectorAll('details.lang[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false }) })
-    })()
+    document.addEventListener('click', (e) => { document.querySelectorAll('details.lang[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false }) })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus() }) })
   </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 **Corta lives e vídeos em clipes verticais com IA, direto no seu computador.** Você revisa e aprova; ele publica nas suas contas do YouTube, TikTok, Instagram e Facebook. *(English and Español below.)*
 
-**Site:** https://ai-clipper-app.vercel.app · **[⬇ Baixar para Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)** · **[Discord](https://discord.gg/NE6Q4MVpvD)**
+**Site:** https://www.aiclipper.com.br · **[⬇ Baixar para Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)** · **[Discord](https://discord.gg/NE6Q4MVpvD)**
 
 Este repositório guarda o site público do AI Clipper (páginas, Política de Privacidade e Termos de Uso). O programa é instalado pelo [repositório de download](https://github.com/Gabriel-Bastiani/ai-clipper-download); o código-fonte do programa é privado.
 
@@ -28,8 +28,8 @@ Prints da versão 1.15, com os nomes dos criadores borrados.
 
 ## Políticas
 
-- [Política de Privacidade](https://ai-clipper-app.vercel.app/privacy) (inglês e português)
-- [Termos de Uso](https://ai-clipper-app.vercel.app/terms) (inglês e português)
+- [Política de Privacidade](https://www.aiclipper.com.br/privacy) (inglês e português)
+- [Termos de Uso](https://www.aiclipper.com.br/terms) (inglês e português)
 - [Licença de uso do programa (EULA)](https://github.com/Gabriel-Bastiani/ai-clipper-download/blob/main/LICENSE.txt)
 - [Segurança: como relatar um problema](SECURITY.md)
 - Contato: contatogabrielvalverde@gmail.com
@@ -54,8 +54,8 @@ O AI Clipper é um produto independente, sem vínculo, apoio ou patrocínio do T
 
 ### English
 
-AI Clipper cuts live streams and videos into vertical clips with AI, entirely on your computer. You review and approve; it publishes to your own YouTube, TikTok, Instagram and Facebook accounts. This repository holds the public website: https://ai-clipper-app.vercel.app. **[Download for Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)**. Policies: [Privacy Policy](https://ai-clipper-app.vercel.app/privacy), [Terms of Service](https://ai-clipper-app.vercel.app/terms), [Security](SECURITY.md). All rights reserved: see [LICENSE.txt](LICENSE.txt).
+AI Clipper cuts live streams and videos into vertical clips with AI, entirely on your computer. You review and approve; it publishes to your own YouTube, TikTok, Instagram and Facebook accounts. This repository holds the public website: https://www.aiclipper.com.br. **[Download for Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)**. Policies: [Privacy Policy](https://www.aiclipper.com.br/privacy), [Terms of Service](https://www.aiclipper.com.br/terms), [Security](SECURITY.md). All rights reserved: see [LICENSE.txt](LICENSE.txt).
 
 ### Español
 
-AI Clipper corta directos y vídeos en clips verticales con IA, todo en tu ordenador. Tú revisas y apruebas; publica en tus propias cuentas de YouTube, TikTok, Instagram y Facebook. Este repositorio guarda el sitio público: https://ai-clipper-app.vercel.app/es/. **[Descargar para Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)**. Políticas: [Privacidad](https://ai-clipper-app.vercel.app/privacy), [Términos](https://ai-clipper-app.vercel.app/terms), [Seguridad](SECURITY.md). Todos los derechos reservados: mira [LICENSE.txt](LICENSE.txt).
+AI Clipper corta directos y vídeos en clips verticales con IA, todo en tu ordenador. Tú revisas y apruebas; publica en tus propias cuentas de YouTube, TikTok, Instagram y Facebook. Este repositorio guarda el sitio público: https://www.aiclipper.com.br/es/. **[Descargar para Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)**. Políticas: [Privacidad](https://www.aiclipper.com.br/privacy), [Términos](https://www.aiclipper.com.br/terms), [Seguridad](SECURITY.md). Todos los derechos reservados: mira [LICENSE.txt](LICENSE.txt).
