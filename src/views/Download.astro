@@ -31,16 +31,16 @@ const sfx = lang === 'en' ? '' : `#${lang}`
   <div class="stripe" aria-hidden="true"></div>
 
   <section class="wrap band">
-    <h2 class="h2">{t.startT}</h2>
-    <ol class="mt-10 grid gap-x-7 gap-y-9 md:grid-cols-3">
+    <h2 class="h2" data-r="titulo">{t.startT}</h2>
+    <ol data-cascata="lado" class="mt-10 grid gap-x-7 gap-y-9 md:grid-cols-3">
       {t.steps.map(([s, d], i) => <li class="border-t-[5px] border-ink pt-4"><h3 class="h3">{i + 1}. {s}</h3><p class="mt-2.5 text-[1.06rem] leading-normal text-text">{d}</p></li>)}
     </ol>
   </section>
 
   <section class="bg-lilac">
     <div class="wrap band">
-      <h2 class="h2">{t.reqT}</h2>
-      <dl class="mt-9">
+      <h2 class="h2" data-r="titulo">{t.reqT}</h2>
+      <dl data-cascata="sobe" class="mt-9">
         {t.req.map(([k, d]) => <div class="grid gap-x-10 gap-y-1 border-t border-rule py-4 text-lg leading-snug sm:grid-cols-[1fr_2.5fr]"><dt class="font-bold">{k}</dt><dd>{d}</dd></div>)}
       </dl>
       <p class="mt-6 text-[1.06rem]">{t.agreeA} <a class="link" href={'/terms' + sfx}>{f.terms}</a> {t.and} <a class="link" href={'/privacy' + sfx}>{f.privacy}</a>.</p>

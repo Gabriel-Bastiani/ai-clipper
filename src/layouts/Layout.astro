@@ -47,10 +47,11 @@ const cur = LANGS.find((l) => l.k === lang)!
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:type" content="website" />
-  </head>
+  <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima')</script>
+</head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-ink">{t.nav.skip}</a>
-  <header class="top sticky top-0 z-40 bg-violet text-white">
+  <header class="top sticky top-0 z-40">
     <div class="wrap flex h-[4.5rem] items-center gap-3 md:gap-4 lg:gap-6">
       <a href={href(lang)} class="mr-auto flex items-center gap-3 text-[1.15rem] font-bold !no-underline" aria-label={t.nav.home}>
         <img src="/icon.png" alt="" width="38" height="38" class="rounded-[10px]" />
@@ -60,7 +61,7 @@ const cur = LANGS.find((l) => l.k === lang)!
         {nav.map((n) => <a href={n.href} aria-current={page === n.k ? 'page' : undefined} class="py-2.5">{n.label}</a>)}
       </nav>
       <details class="lang relative">
-        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 font-semibold hover:bg-white/15" aria-label={`${t.nav.lang}: ${cur.name}`}>
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 font-semibold " aria-label={`${t.nav.lang}: ${cur.name}`}>
           <Icon name="globe" class="h-4 w-4" />{cur.label}<Icon name="chevron-down" class="h-4 w-4" />
         </summary>
         <ul class="menu absolute right-0 mt-2 w-44 rounded-xl bg-white p-1.5 text-ink shadow-xl">
@@ -71,7 +72,7 @@ const cur = LANGS.find((l) => l.k === lang)!
         </ul>
       </details>
       {conta && <a href={conta} class="whitespace-nowrap py-2.5 font-semibold">{t.nav.login}</a>}
-      <a href={href(lang, '/download')} aria-label={t.nav.cta} class="btn btn-white !min-h-11 !px-3 !text-base sm:!px-4"><Icon name="download" class="h-5 w-5" /><span class="hidden lg:inline">{t.nav.cta}</span></a>
+      <a href={href(lang, '/download')} aria-label={t.nav.cta} class="btn !min-h-11 !px-3 !text-base sm:!px-4"><Icon name="download" class="h-5 w-5" /><span class="hidden lg:inline">{t.nav.cta}</span></a>
     </div>
     <nav aria-label={t.nav.main} class="wrap flex flex-wrap justify-between gap-x-4 pb-2 md:hidden">
       {nav.map((n) => <a href={n.href} aria-current={page === n.k ? 'page' : undefined} class="py-2.5">{n.label}</a>)}
@@ -95,6 +96,7 @@ const cur = LANGS.find((l) => l.k === lang)!
     </div>
     <p class="wrap pb-10 text-sm leading-relaxed text-dim">© {year} AI Clipper. {t.footer.rights}</p>
   </footer>
+  <script>import '../anima'</script>
   <script is:inline>
     document.addEventListener('click', (e) => { document.querySelectorAll('details.lang[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false }) })
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus() }) })

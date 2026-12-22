@@ -18,19 +18,19 @@ const terms = '/terms' + (lang === 'en' ? '' : `#${lang}`)
   <div class="wrap band grid gap-y-16 lg:gap-y-24">
     {t.blocks.map((b, i) => (
       <section class:list={['grid items-center gap-x-14 gap-y-7', i % 2 ? 'lg:grid-cols-[1.35fr_1fr]' : 'lg:grid-cols-[1fr_1.35fr]']}>
-        <div class:list={[i % 2 && 'lg:order-2']}>
+        <div data-r="sobe" class:list={[i % 2 && 'lg:order-2']}>
           <h2 class="h3 !text-[clamp(1.7rem,3vw,2.5rem)] !leading-[1.05]">{b.t}</h2>
           <p class="mt-4 max-w-[34em] text-lg leading-normal text-text">{b.d}</p>
         </div>
-        <img src={`/shots/${b.img}.jpg`} alt={`AI Clipper ${b.alt} (${t.blurred})`} width="1440" height="900" loading={i ? 'lazy' : undefined} class={`h-auto w-full rounded-[14px] ${i % 2 ? 'lg:order-1' : ''}`} />
+        <img src={`/shots/${b.img}.jpg`} alt={`AI Clipper ${b.alt} (${t.blurred})`} width="1440" height="900" loading={i ? 'lazy' : undefined} data-r={i % 2 ? 'lado' : 'volta'} class={`h-auto w-full rounded-[14px] ${i % 2 ? 'lg:order-1' : ''}`} />
       </section>
     ))}
   </div>
 
   <section class="bg-ink text-white" aria-labelledby="ai">
     <div class="wrap band">
-      <h2 id="ai" class="h2">{t.aiT}</h2>
-      <div class="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 id="ai" class="h2" data-r="titulo">{t.aiT}</h2>
+      <div data-cascata="sobe" class="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
         {t.ai.map((a) => (
           <div><h3 class="h3">{a.t}</h3><p class="mt-2 max-w-[26em] text-[1.06rem] leading-normal text-lilac">{a.d}</p></div>
         ))}
@@ -40,10 +40,10 @@ const terms = '/terms' + (lang === 'en' ? '' : `#${lang}`)
 
   <section id="platforms" class="bg-lilac" aria-labelledby="pl">
     <div class="wrap band">
-      <h2 id="pl" class="h2">{t.plT}</h2>
+      <h2 id="pl" class="h2" data-r="titulo">{t.plT}</h2>
       <p class="lead mt-5">{t.plD}</p>
       <dl class="mt-9">
-        {t.platforms.map((p) => <div class="grid gap-x-10 gap-y-2 border-t border-rule py-6 md:grid-cols-[1fr_2fr]"><dt class="h3">{p.n}</dt><dd class="max-w-[42em] text-lg leading-normal">{p.d}</dd></div>)}
+        {t.platforms.map((p) => <div data-r="sobe" class="grid gap-x-10 gap-y-2 border-t border-rule py-6 md:grid-cols-[1fr_2fr]"><dt class="h3">{p.n}</dt><dd class="max-w-[42em] text-lg leading-normal">{p.d}</dd></div>)}
       </dl>
       <p class="border-t border-rule pt-6 text-lg font-semibold">{t.authA} <a class="link" href={terms}>{t.authB}</a>.</p>
     </div>

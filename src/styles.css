@@ -42,8 +42,15 @@ button { cursor: pointer; }
 .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .link:hover { text-decoration-thickness: 3px; }
 
-/* A listra da claquete separa a abertura do conteúdo */
-.stripe { height: 34px; background: repeating-linear-gradient(-58deg, var(--color-ink) 0 44px, #fff 44px 88px); }
+/* A listra da claquete separa a abertura do conteúdo e corre de lado conforme a página rola (103,77px = uma volta do desenho) */
+.stripe { height: 34px; overflow: hidden; position: relative; }
+.stripe::before { content: ""; position: absolute; inset: 0 -110px; background: repeating-linear-gradient(-58deg, var(--color-ink) 0 44px, #fff 44px 88px); transform: translateX(calc(mod(var(--y, 0) * .45px, 103.77px) - 103.77px + 51.9px)); }
+
+/* O topo usa a cor da parte que está embaixo dele (src/anima.ts) */
+.top { background: var(--topo, var(--color-violet)); color: var(--topo-letra, #fff); transition: background-color .35s, color .35s; }
+.top .btn { background: var(--topo-letra, #fff); color: var(--topo, var(--color-violet)); transition: background-color .35s, color .35s; }
+.top .btn:hover { opacity: .88; }
+.top .lang summary:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 
 .top a:hover, .foot a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .top a[aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 3px; }
@@ -81,9 +88,15 @@ button { cursor: pointer; }
 @keyframes entra { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes carimba { from { transform: rotate(-3deg) scale(1.5); opacity: 0; } to { transform: rotate(-3deg) scale(1); opacity: 1; } }
 
-/* Telas do app */
-.strip { scrollbar-width: thin; scrollbar-color: var(--color-violet) transparent; }
-.shot { display: block; width: 100%; overflow: hidden; border-radius: 14px; background: var(--color-ink); cursor: zoom-in; }
+/* Telas do app: sem JavaScript a fila rola normal; com ele, gira (src/gira.ts) */
+#tira { overflow-x: auto; padding-inline: max(clamp(18px, 4vw, 40px), calc((100% - 1240px) / 2 + 40px)); padding-bottom: 6px; }
+#tira.gira { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+#tira.gira ul { width: max-content; will-change: transform; }
+#tira.puxando, #tira.puxando .shot { cursor: grabbing; }
+.seta { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 2px solid var(--color-ink); border-radius: 12px; }
+.seta:hover { background: var(--color-lilac); }
+#pausa[data-parada="false"] .icon:last-child, #pausa[data-parada="true"] .icon:first-child, #pausa:not([data-parada]) { display: none; }
+.shot { display: block; width: 100%; overflow: hidden; border-radius: 14px; background: var(--color-ink); cursor: inherit; }
 .shot img { display: block; width: 100%; height: auto; }
 .zoom { max-width: 96vw; max-height: 94vh; margin: auto; padding: 0; border: 0; background: transparent; }
 .zoom::backdrop { background: rgb(19 12 38 / .92); }
@@ -113,5 +126,24 @@ button { cursor: pointer; }
 @keyframes corta2 { 0%, 34%, 67%, 100% { transform: rotate(0); } 17%, 50%, 84% { transform: rotate(-15deg); } }
 @keyframes mao { 20%, 80% { transform: rotate(-4deg); } }
 .foot li a { display: inline-block; padding: .4rem 0; }
-/* a faixa de telas começa alinhada com o texto e corre até a borda */
-#tira { padding-inline: max(clamp(18px, 4vw, 40px), calc((100% - 1240px) / 2 + 40px)); scroll-padding-inline: max(clamp(18px, 4vw, 40px), calc((100% - 1240px) / 2 + 40px)); }
+
+/* Entradas ao rolar (src/anima.ts). Cada tipo combina com o que a parte mostra: as barras crescem, o clipe entra girando,
+   as marcas carimbam, o que sai do computador vem de dentro da caixa. Só com .anima no <html>. */
+.anima [data-r], .anima [data-cascata] > * { transition: opacity .55s ease-out, transform .8s cubic-bezier(.2, .9, .25, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+.anima [data-r]:not(.visto), .anima [data-cascata]:not(.visto) > * { opacity: 0; }
+.anima [data-r="sobe"]:not(.visto), .anima [data-cascata="sobe"]:not(.visto) > * { transform: translateY(36px); }
+.anima [data-r="lado"]:not(.visto), .anima [data-cascata="lado"]:not(.visto) > * { transform: translateX(-56px); }
+.anima [data-r="volta"]:not(.visto), .anima [data-cascata="volta"]:not(.visto) > * { transform: translateX(72px); }
+.anima [data-r="cresce"]:not(.visto) { transform: scale(.86); }
+.anima [data-r="gira"]:not(.visto) { transform: translateY(70px) rotate(7deg) scale(.9); }
+.anima [data-r="faixa"]:not(.visto) { transform: translateX(22vw); }
+.anima [data-r="titulo"] { transition: none; }
+.anima [data-r="titulo"].visto { animation: abre .85s cubic-bezier(.2, .9, .25, 1) both; }  /* o recorte só entra na animação: fora dela, esconderia o título de quem observa a rolagem */
+.anima [data-cascata="carimba"]:not(.visto) > * { transform: scale(2) rotate(-14deg); }
+.anima [data-cascata="carimba"] > * { --espera: 5; transition-duration: .3s, .4s; transition-delay: calc((var(--espera) + var(--i, 0)) * 90ms); }
+.anima [data-r="barras"]:not(.visto) { opacity: 1; }
+.anima [data-r="barras"] i { transform-origin: bottom; transition: background .2s, transform .6s cubic-bezier(.2, .9, .3, 1.25); transition-delay: 0s, calc(var(--k) * 9ms); }
+.anima [data-r="barras"]:not(.visto) i { transform: scaleY(0); }
+[data-cascata] > :nth-child(2) { --i: 1; } [data-cascata] > :nth-child(3) { --i: 2; } [data-cascata] > :nth-child(4) { --i: 3; } [data-cascata] > :nth-child(5) { --i: 4; } [data-cascata] > :nth-child(6) { --i: 5; } [data-cascata] > :nth-child(n + 7) { --i: 6; }
+.anima .abre-maestro { transform: translateY(calc(var(--y, 0) * .16px)) rotate(calc(var(--y, 0) * -.012deg)); }
+@keyframes abre { from { clip-path: inset(0 0 105% 0); transform: translateY(.55em); } to { clip-path: inset(-15% -5% -25% -5%); transform: none; } }

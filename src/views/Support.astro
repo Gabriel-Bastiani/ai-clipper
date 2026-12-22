@@ -16,7 +16,7 @@ const t = T[lang].support
   </section>
   <div class="stripe" aria-hidden="true"></div>
 
-  <section class="wrap band grid items-start gap-x-16 gap-y-11 lg:grid-cols-[1.2fr_1fr]">
+  <section data-cascata="sobe" class="wrap band grid items-start gap-x-16 gap-y-11 lg:grid-cols-[1.2fr_1fr]">
     <div><h2 class="h2">{t.discordT}</h2><p class="lead mt-5 text-text">{t.discordD}</p><a href={DISCORD} rel="noopener" class="btn btn-ink mt-7">{t.discordBtn}</a></div>
     <div class="grid gap-9">
       <div><h2 class="h3">{t.ticketT}</h2><p class="mt-2 text-[1.06rem] leading-normal text-text">{t.ticketD}</p></div>
@@ -26,8 +26,8 @@ const t = T[lang].support
 
   <section class="bg-lilac" aria-labelledby="faq">
     <div class="wrap band grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.7fr]">
-      <h2 id="faq" class="h2 !text-[clamp(1.95rem,3.4vw,3rem)]">{t.faqT}</h2>
-      <div class="faq border-b border-rule">
+      <h2 id="faq" data-r="titulo" class="h2 !text-[clamp(1.95rem,3.4vw,3rem)]">{t.faqT}</h2>
+      <div data-cascata="sobe" class="faq border-b border-rule">
         {t.faq.map(([q, a]) => (
           <details class="group border-t border-rule">
             <summary class="flex min-h-[4rem] cursor-pointer items-center justify-between gap-4 py-4 text-lg font-bold">{q}<Icon name="chevron-down" class="h-6 w-6 transition group-open:rotate-180" /></summary>
