@@ -145,5 +145,9 @@ button { cursor: pointer; }
 .anima [data-r="barras"] i { transform-origin: bottom; transition: background .2s, transform .6s cubic-bezier(.2, .9, .3, 1.25); transition-delay: 0s, calc(var(--k) * 9ms); }
 .anima [data-r="barras"]:not(.visto) i { transform: scaleY(0); }
 [data-cascata] > :nth-child(2) { --i: 1; } [data-cascata] > :nth-child(3) { --i: 2; } [data-cascata] > :nth-child(4) { --i: 3; } [data-cascata] > :nth-child(5) { --i: 4; } [data-cascata] > :nth-child(6) { --i: 5; } [data-cascata] > :nth-child(n + 7) { --i: 6; }
-.anima .abre-maestro { transform: translateY(calc(var(--y, 0) * .16px)) rotate(calc(var(--y, 0) * -.012deg)); }
+/* Na tela larga o Maestro desce devagar ao lado do texto; na estreita ele fica logo acima da listra, então só inclina */
+.anima .abre-maestro { transform: rotate(calc(var(--y, 0) * -.012deg)); }
+@media (min-width: 1024px) { .anima .abre-maestro { transform: translateY(calc(var(--y, 0) * .16px)) rotate(calc(var(--y, 0) * -.012deg)); } }
+/* e nunca passa para a parte de baixo */
+.abertura { overflow: clip; }
 @keyframes abre { from { clip-path: inset(0 0 105% 0); transform: translateY(.55em); } to { clip-path: inset(-15% -5% -25% -5%); transform: none; } }
