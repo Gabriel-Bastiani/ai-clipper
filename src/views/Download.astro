@@ -1,13 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Icon from '../components/Icon.astro'
-import { latest, REPO } from '../data'
+import { DISCORD, latest, needsAccount, REPO, SIGNUP_PAUSED } from '../data'
 import { T, type Lang } from '../i18n'
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = T[lang].download
 const f = T[lang].footer
 const v = await latest()
+const paused = SIGNUP_PAUSED && needsAccount(v.version)
 const sfx = lang === 'pt' ? '#pt' : ''
 ---
 <Layout title={t.title} description={t.meta} page="download" lang={lang} path="/download">
@@ -17,6 +18,7 @@ const sfx = lang === 'pt' ? '#pt' : ''
       <img src="/icon.png" alt="AI Clipper logo" width="96" height="96" class="mx-auto rounded-2xl shadow-[0_20px_80px_-10px] shadow-brand/60" data-reveal />
       <h1 class="mt-6 text-4xl font-extrabold tracking-[-0.03em] text-hi sm:text-6xl" data-reveal style="--d:80ms">{t.h1}</h1>
       <p class="mt-4 text-lg text-mute" data-reveal style="--d:140ms">{t.lead}</p>
+      {paused && <p class="mx-auto mt-8 max-w-xl rounded-xl border border-line bg-panel px-5 py-4 text-left text-sm text-ink"><b class="text-hi">{t.pausedT}</b> {t.paused} <a class="text-accent underline underline-offset-4" href={DISCORD} rel="noopener">Discord</a>.</p>}
       <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--d:200ms">
         <a href={v.exe} class="btn btn-primary text-base"><Icon name="download" class="h-5 w-5" />{t.btn}{v.version && ` (${v.version})`}</a>
         <a href={`${REPO}/releases`} class="btn btn-ghost" rel="noopener">{t.notes}</a>
