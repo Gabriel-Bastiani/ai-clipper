@@ -23,3 +23,8 @@ export function needsAccount(version: string) {
   const [a, b] = version.split('.').map(Number)
   return a > 1 || (a === 1 && b >= 16)
 }
+
+/** Lugar da conta e da Comunidade no topo, no menu do celular e no rodapé. Vazio = não aparece.
+ *  Quando existirem, coloque o caminho sem idioma ('/conta', '/comunidade') ou um endereço completo (https://...). */
+export const LOGIN_URL: string = ''
+export const COMMUNITY_URL: string = ''
