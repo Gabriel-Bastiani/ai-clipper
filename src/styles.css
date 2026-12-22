@@ -26,8 +26,8 @@ button { cursor: pointer; }
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
 .band { padding-block: clamp(44px, 6vw, 92px); }
 .h1, .h2, .h3 { font-family: var(--font-display); text-wrap: balance; }
-.h1 { font-weight: 900; font-stretch: 122%; font-size: clamp(2.45rem, 6vw, 5.25rem); line-height: .96; letter-spacing: -.035em; }
-.h1.sub { font-size: clamp(2.3rem, 5vw, 4.25rem); }
+.h1 { text-wrap: wrap; font-weight: 900; font-stretch: 122%; font-size: clamp(2.45rem, 5.6vw, 4.9rem); line-height: .96; letter-spacing: -.035em; }
+.h1.sub { text-wrap: balance; font-size: clamp(2.3rem, 5vw, 4.25rem); }
 .h2 { font-weight: 800; font-stretch: 118%; font-size: clamp(1.95rem, 4.4vw, 3.75rem); line-height: 1; letter-spacing: -.025em; }
 .h3 { font-weight: 800; font-stretch: 112%; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
 .lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; max-width: 33em; }
@@ -67,7 +67,9 @@ button { cursor: pointer; }
 /* Exemplo do corte: picos da live e o clipe */
 .bars i { flex: 1 1 0; min-width: 0; border-radius: 2px; background: #54457f; transition: background .2s; }
 .bars i[data-m] { background: #a891ff; }
-.bars i.on { background: var(--color-pink); }
+.bars.claro i { background: #b9abf0; }
+.bars.claro i[data-m] { background: #7a62e8; }
+.bars i.on, .bars.claro i.on { background: var(--color-pink); }
 .pick { border: 2px solid #6b5b9c; border-radius: 12px; }
 .pick:hover { border-color: #a891ff; }
 .pick[aria-pressed="true"] { background: var(--color-violet); border-color: #a891ff; }

@@ -16,10 +16,12 @@ const t = T[lang].support
   </section>
   <div class="stripe" aria-hidden="true"></div>
 
-  <section class="wrap band grid gap-x-7 gap-y-10 md:grid-cols-3">
-    <div class="border-t-[5px] border-ink pt-4"><h2 class="h3">{t.discordT}</h2><p class="mt-2.5 text-[1.06rem] leading-normal text-text">{t.discordD}</p><a href={DISCORD} rel="noopener" class="btn btn-ink mt-5">{t.discordBtn}</a></div>
-    <div class="border-t-[5px] border-ink pt-4"><h2 class="h3">{t.ticketT}</h2><p class="mt-2.5 text-[1.06rem] leading-normal text-text">{t.ticketD}</p></div>
-    <div class="min-w-0 border-t-[5px] border-ink pt-4"><h2 class="h3">{t.emailT}</h2><p class="mt-2.5 text-[1.06rem] leading-normal text-text">{t.emailD}</p><a href={`mailto:${EMAIL}`} class="link mt-4 inline-block break-all text-[1.06rem] font-semibold text-violet">{EMAIL}</a></div>
+  <section class="wrap band grid items-start gap-x-16 gap-y-11 lg:grid-cols-[1.2fr_1fr]">
+    <div><h2 class="h2">{t.discordT}</h2><p class="lead mt-5 text-text">{t.discordD}</p><a href={DISCORD} rel="noopener" class="btn btn-ink mt-7">{t.discordBtn}</a></div>
+    <div class="grid gap-9">
+      <div><h2 class="h3">{t.ticketT}</h2><p class="mt-2 text-[1.06rem] leading-normal text-text">{t.ticketD}</p></div>
+      <div class="min-w-0"><h2 class="h3">{t.emailT}</h2><p class="mt-2 text-[1.06rem] leading-normal text-text">{t.emailD}</p><a href={`mailto:${EMAIL}`} class="link mt-3 inline-block break-all text-[1.06rem] font-semibold text-violet">{EMAIL}</a></div>
+    </div>
   </section>
 
   <section class="bg-lilac" aria-labelledby="faq">

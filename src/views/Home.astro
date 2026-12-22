@@ -18,13 +18,12 @@ const bars = Array.from({ length: 90 }, (_, k) => {
   const chao = 12 + Math.abs(Math.sin(k * 2.7) * Math.cos(k * 0.9)) * 26
   return { m, h: m < 0 ? chao : Math.max(chao, 100 - Math.abs(k - centro[m]) * 13 - (k % 2) * 7) }
 })
-const lista = 'border-t border-rule py-3.5 text-lg leading-snug'
 ---
 <Layout title={t.title} page="home" lang={lang} path="/">
   <section class="bg-violet text-white">
     <div class="wrap grid items-center gap-x-10 gap-y-8 pb-[clamp(26px,4vw,52px)] pt-[clamp(18px,4vw,52px)] lg:grid-cols-[1.65fr_1fr]">
       <div>
-        <h1 class="h1">{t.h1}</h1>
+        <h1 class="h1">{t.h1.split(/(?<=\.) /).map((f) => <span class="block">{f} </span>)}</h1>
         <p class="lead mt-6 text-[#f1edff]">{t.lead}</p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href={href(lang, '/download')} class="btn btn-white">{t.cta1}</a>
@@ -71,8 +70,24 @@ const lista = 'border-t border-rule py-3.5 text-lg leading-snug'
 
   <section class="wrap band">
     <h2 class="h2">{t.stepsT}</h2>
-    <ol class="mt-10 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-      {t.steps.map(([a, b]) => <li class="border-t-[5px] border-ink pt-4"><h3 class="h3">{a}</h3><p class="mt-2.5 text-[1.06rem] leading-normal text-text">{b}</p></li>)}
+    <ol class="mt-10 grid gap-x-9 gap-y-11 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr]">
+      {t.steps.map(([a, b], i) => (
+        <li>
+          {/* a mesma live em quatro estados: inteira, com o pico aceso, em pé e com as contas marcadas */}
+          <div class:list={["flex items-end gap-3", i < 2 ? "h-[84px] lg:h-[132px]" : "h-[132px]"]} aria-hidden="true">
+            {i < 2 && <div class="bars claro flex h-[84px] w-full items-end gap-[2px]">
+              {bars.filter((_, k) => i === 0 || k % 2).map((b) => <i style={`height:${b.h.toFixed(1)}%`} data-m={i === 0 || b.m < 0 ? undefined : b.m} class={i === 1 && b.m === 0 ? 'on' : undefined}></i>)}
+            </div>}
+            {i > 1 && <div class="relative h-full w-[74px] shrink-0 overflow-hidden rounded-[10px]">
+              {[0, 1, 2].map((c) => <div class="clip absolute inset-0" data-i={c} hidden={c > 0}><Cena i={c} /></div>)}
+            </div>}
+            {i === 3 && <div class="grid h-full content-center gap-2.5">
+              {[true, true, false].map((on) => <span class:list={['flex h-7 w-7 items-center justify-center rounded-lg border-[3px]', on ? 'border-violet bg-violet text-white' : 'border-[#8f86a8]']}>{on && <Icon name="check" class="h-4 w-4" />}</span>)}
+            </div>}
+          </div>
+          <h3 class="h3 mt-5">{a}</h3><p class="mt-2 max-w-[24em] text-[1.06rem] leading-normal text-text">{b}</p>
+        </li>
+      ))}
     </ol>
   </section>
 
@@ -100,10 +115,13 @@ const lista = 'border-t border-rule py-3.5 text-lg leading-snug'
   <section class="bg-lilac">
     <div class="wrap band">
       <h2 class="h2">{t.pcT}</h2>
-      <div class="mt-9 grid gap-x-16 gap-y-9 md:grid-cols-2">
-        {[[t.pcA, t.pcAl], [t.pcB, t.pcBl]].map(([h, l]) => (
-          <div><h3 class="mb-3 text-[1.3rem] font-bold">{h}</h3><ul>{(l as string[]).map((x) => <li class={lista}>{x}</li>)}</ul></div>
-        ))}
+      {/* a caixa branca é o computador: o que está dentro fica, o que está fora usa a internet */}
+      <div class="mt-9 grid items-center gap-x-14 gap-y-9 md:grid-cols-[1.5fr_1fr]">
+        <div class="rounded-[20px] border-[5px] border-ink bg-white p-[clamp(20px,3.4vw,44px)]">
+          <h3 class="h3">{t.pcA}</h3>
+          <ul class="mt-5 grid gap-3 text-[clamp(1.15rem,1.7vw,1.4rem)] font-semibold leading-snug">{t.pcAl.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div><h3 class="mb-3 text-[1.3rem] font-bold">{t.pcB}</h3><ul>{t.pcBl.map((x) => <li class="border-t border-rule py-3.5 text-lg leading-snug">{x}</li>)}</ul></div>
       </div>
     </div>
   </section>
