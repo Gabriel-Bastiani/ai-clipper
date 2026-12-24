@@ -104,7 +104,7 @@ const en = {
     faqT: 'Frequently asked questions',
     faq: [
       ['Is AI Clipper free?', 'Yes. The app is free. Some platforms or AI providers you choose to connect may have their own limits or costs.'],
-      ['Does AI Clipper see my videos or accounts?', 'Your videos, no: they stay on your computer and go straight to the platforms. Our server keeps your AI Clipper account, the encrypted connections you make without keys and public facts about the channels you clip, without recording who sent them. Support sees what you send it. Details are in the Privacy Policy.'],
+      ['Does AI Clipper see my videos or accounts?', 'Your videos, no: they stay on your computer and go straight to the platforms. Our server keeps your AI Clipper account, the encrypted connections you make without keys and public facts about the channels you clip, without your name or email: in their place we keep only a scrambled code. Support sees what you send it. Details are in the Privacy Policy.'],
       ['How do I disconnect TikTok or another account?', 'Open Dashboard → Platforms in the app and click Disconnect. You can also remove the app’s access in the security settings of each platform.'],
       ['How do I delete my data?', 'Delete clips and videos inside the app, or uninstall it and remove its folder. Delete your account under My account. For data sent to Support, email us and we delete it within 15 days.'],
       ['Can I clip any streamer?', 'Only creators who authorized you. A public stream is not an authorization. See the Terms of Service.'],
@@ -209,7 +209,7 @@ const pt: Dict = {
     faqT: 'Perguntas frequentes',
     faq: [
       ['O AI Clipper é grátis?', 'Sim. O app é grátis. Algumas plataformas ou provedores de IA que você escolher conectar podem ter limites ou custos próprios.'],
-      ['O AI Clipper vê meus vídeos ou contas?', 'Seus vídeos, não: ficam no seu computador e vão direto para as plataformas. Nosso servidor guarda a sua conta do AI Clipper, as conexões feitas sem chaves (criptografadas) e fatos públicos sobre os canais que você clipa, sem registrar quem mandou. O Suporte vê o que você mandar para ele. Os detalhes estão na Política de Privacidade.'],
+      ['O AI Clipper vê meus vídeos ou contas?', 'Seus vídeos, não: ficam no seu computador e vão direto para as plataformas. Nosso servidor guarda a sua conta do AI Clipper, as conexões feitas sem chaves (criptografadas) e fatos públicos sobre os canais que você clipa, sem o seu nome nem o seu e-mail: no lugar fica só um código embaralhado. O Suporte vê o que você mandar para ele. Os detalhes estão na Política de Privacidade.'],
       ['Como desconecto o TikTok ou outra conta?', 'Abra Painel → Plataformas no app e clique em Desconectar. Você também pode tirar o acesso do app nas configurações de segurança de cada plataforma.'],
       ['Como apago meus dados?', 'Apague clipes e vídeos dentro do app, ou desinstale e remova a pasta. Apague a conta em Minha conta. Para dados enviados ao Suporte, mande um e-mail e apagamos em até 15 dias.'],
       ['Posso clipar qualquer streamer?', 'Só criadores que autorizaram você. Live pública não é autorização. Veja os Termos de Uso.'],
@@ -313,7 +313,7 @@ const es: Dict = {
     faqT: 'Preguntas frecuentes',
     faq: [
       ['¿AI Clipper es gratis?', 'Sí. La app es gratis. Algunas plataformas o proveedores de IA que elijas conectar pueden tener sus propios límites o costos.'],
-      ['¿AI Clipper ve mis videos o cuentas?', 'Tus videos, no: se quedan en tu computadora y van directo a las plataformas. Nuestro servidor guarda tu cuenta de AI Clipper, las conexiones hechas sin claves (cifradas) y hechos públicos sobre los canales de los que haces clips, sin registrar quién los envió. Soporte ve lo que le envías. Los detalles están en la Política de Privacidad.'],
+      ['¿AI Clipper ve mis videos o cuentas?', 'Tus videos, no: se quedan en tu computadora y van directo a las plataformas. Nuestro servidor guarda tu cuenta de AI Clipper, las conexiones hechas sin claves (cifradas) y hechos públicos sobre los canales de los que haces clips, sin tu nombre ni tu correo: en su lugar queda solo un código hecho con una clave secreta. Soporte ve lo que le envías. Los detalles están en la Política de Privacidad.'],
       ['¿Cómo desconecto TikTok u otra cuenta?', 'Abre Panel → Plataformas en la app y haz clic en Desconectar. También puedes quitar el acceso de la app en la configuración de seguridad de cada plataforma.'],
       ['¿Cómo borro mis datos?', 'Borra clips y videos dentro de la app, o desinstálala y elimina su carpeta. Borra la cuenta en Mi cuenta. Para datos enviados a Soporte, escríbenos y los borramos en un máximo de 15 días.'],
       ['¿Puedo clipear a cualquier streamer?', 'Solo a creadores que te autorizaron. Un directo público no es una autorización. Consulta los Términos de Servicio.'],
