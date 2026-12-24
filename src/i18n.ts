@@ -11,10 +11,10 @@ export const href = (lang: Lang, path = '/') => `/${lang}${path === '/' ? '' : p
 type Step = { icon: string; t: string; d: string }
 const en = {
   htmlLang: 'en',
-  meta: 'AI Clipper finds the best moments of your streams and videos on your own PC, makes captioned vertical clips and posts them after you approve. Free today, for Windows.',
+  meta: 'AI Clipper finds the best moments of your streams and videos on your own PC, makes captioned vertical clips and posts them after you approve. For Windows. Free today.',
   ogAlt: 'Maestro, the AI Clipper clapperboard mascot, holding scissors',
   nav: { main: 'Main', community: 'Community', login: 'Sign in', features: 'Features', download: 'Download', support: 'Support', cta: 'Get the app', skip: 'Skip to content', home: 'AI Clipper home', lang: 'Language' },
-  footer: { tagline: 'AI clips for creators, made on your own computer. Free today, for Windows.', product: 'Product', help: 'Help', legal: 'Legal', platforms: 'Platforms', email: 'Email', privacy: 'Privacy Policy', terms: 'Terms of Service',
+  footer: { tagline: 'AI clips for creators, made on your own computer. For Windows. Free today.', product: 'Product', help: 'Help', legal: 'Legal', platforms: 'Platforms', email: 'Email', privacy: 'Privacy Policy', terms: 'Terms of Service',
     rights: 'AI Clipper is an independent product and is not affiliated with, endorsed or sponsored by TikTok, YouTube, Google, Meta, Twitch, X, Telegram or Discord. All trademarks belong to their owners.' },
   home: {
     title: 'AI Clipper: turn streams and videos into clips with AI',
@@ -79,7 +79,7 @@ const en = {
   },
   download: {
     title: 'Download AI Clipper for Windows, free', meta: 'Download AI Clipper for Windows: free installer with automatic updates.',
-    h1: 'Download AI Clipper', lead: 'Free today, for Windows. Updates arrive automatically inside the app.', btn: 'Download for Windows', freeNote: 'Some features may become paid in the future, always with notice first.', freeMore: 'How it works', notes: 'Release notes',
+    h1: 'Download AI Clipper', lead: 'For Windows. Free today. Updates arrive automatically inside the app.', btn: 'Download for Windows', freeNote: 'Some features may become paid in the future, always with notice first.', freeMore: 'How it works', notes: 'Release notes',
     pausedT: 'Sign-ups are paused.', paused: 'AI Clipper needs an account to open, and new ones will only be available at the official launch. If you already have an account, download and sign in as usual. Follow the news on',
     small: 'Signed updates. The installer is about 3 MB and downloads the AI models during setup.',
     startT: 'Get started', reqT: 'Requirements',
@@ -116,10 +116,10 @@ export type Dict = typeof en
 
 const pt: Dict = {
   htmlLang: 'pt-BR',
-  meta: 'O AI Clipper acha os melhores momentos das suas lives e vídeos no seu PC, faz cortes verticais com legenda e publica depois que você aprova. Hoje é grátis, para Windows.',
+  meta: 'O AI Clipper acha os melhores momentos das suas lives e vídeos no seu PC, faz cortes verticais com legenda e publica depois que você aprova. Para Windows. Hoje é grátis.',
   ogAlt: 'Maestro, a claquete mascote do AI Clipper, com uma tesoura na mão',
   nav: { main: 'Principal', community: 'Comunidade', login: 'Entrar', features: 'Recursos', download: 'Download', support: 'Suporte', cta: 'Baixar o app', skip: 'Pular para o conteúdo', home: 'Início do AI Clipper', lang: 'Idioma' },
-  footer: { tagline: 'Clipes com IA para criadores, feitos no seu computador. Hoje é grátis, para Windows.', product: 'Produto', help: 'Ajuda', legal: 'Legal', platforms: 'Plataformas', email: 'E-mail', privacy: 'Política de Privacidade', terms: 'Termos de Uso',
+  footer: { tagline: 'Clipes com IA para criadores, feitos no seu computador. Para Windows. Hoje é grátis.', product: 'Produto', help: 'Ajuda', legal: 'Legal', platforms: 'Plataformas', email: 'E-mail', privacy: 'Política de Privacidade', terms: 'Termos de Uso',
     rights: 'O AI Clipper é um produto independente, sem vínculo, apoio ou patrocínio do TikTok, YouTube, Google, Meta, Twitch, X, Telegram ou Discord. As marcas pertencem aos seus donos.' },
   home: {
     title: 'AI Clipper: cortes de lives e vídeos com IA',
@@ -184,7 +184,7 @@ const pt: Dict = {
   },
   download: {
     title: 'Baixar o AI Clipper para Windows, grátis', meta: 'Baixe o AI Clipper para Windows: instalador grátis com atualização automática.',
-    h1: 'Baixe o AI Clipper', lead: 'Hoje é grátis, para Windows. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', freeNote: 'Alguns recursos podem virar pagos no futuro, sempre com aviso antes.', freeMore: 'Como funciona', notes: 'Novidades',
+    h1: 'Baixe o AI Clipper', lead: 'Para Windows. Hoje é grátis. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', freeNote: 'Alguns recursos podem virar pagos no futuro, sempre com aviso antes.', freeMore: 'Como funciona', notes: 'Novidades',
     pausedT: 'Os cadastros estão pausados.', paused: 'O AI Clipper pede uma conta para abrir, e novas contas só no lançamento oficial. Se você já tem conta, baixe e entre normalmente. Acompanhe as novidades no',
     small: 'Atualizações assinadas. O instalador tem uns 3 MB e baixa os modelos de IA durante a instalação.',
     startT: 'Primeiros passos', reqT: 'Requisitos',
@@ -220,10 +220,10 @@ const pt: Dict = {
 
 const es: Dict = {
   htmlLang: 'es',
-  meta: 'AI Clipper encuentra los mejores momentos de tus directos y videos en tu PC, hace clips verticales con subtítulos y los publica cuando apruebas. Hoy es gratis, para Windows.',
+  meta: 'AI Clipper encuentra los mejores momentos de tus directos y videos en tu PC, hace clips verticales con subtítulos y los publica cuando apruebas. Para Windows. Hoy es gratis.',
   ogAlt: 'Maestro, la claqueta mascota de AI Clipper, con unas tijeras en la mano',
   nav: { main: 'Principal', community: 'Comunidad', login: 'Entrar', features: 'Funciones', download: 'Descargar', support: 'Soporte', cta: 'Obtener la app', skip: 'Ir al contenido', home: 'Inicio de AI Clipper', lang: 'Idioma' },
-  footer: { tagline: 'Clips con IA para creadores, hechos en tu propia computadora. Hoy es gratis, para Windows.', product: 'Producto', help: 'Ayuda', legal: 'Legal', platforms: 'Plataformas', email: 'Correo', privacy: 'Política de Privacidad', terms: 'Términos de Servicio',
+  footer: { tagline: 'Clips con IA para creadores, hechos en tu propia computadora. Para Windows. Hoy es gratis.', product: 'Producto', help: 'Ayuda', legal: 'Legal', platforms: 'Plataformas', email: 'Correo', privacy: 'Política de Privacidad', terms: 'Términos de Servicio',
     rights: 'AI Clipper es un producto independiente, sin afiliación, respaldo ni patrocinio de TikTok, YouTube, Google, Meta, Twitch, X, Telegram o Discord. Las marcas pertenecen a sus dueños.' },
   home: {
     title: 'AI Clipper: clips de directos y videos con IA',
@@ -288,7 +288,7 @@ const es: Dict = {
   },
   download: {
     title: 'Descargar AI Clipper para Windows, gratis', meta: 'Descarga AI Clipper para Windows: instalador gratis con actualizaciones automáticas.',
-    h1: 'Descarga AI Clipper', lead: 'Hoy es gratis, para Windows. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', freeNote: 'Algunas funciones pueden pasar a ser de pago en el futuro, siempre con aviso previo.', freeMore: 'Cómo funciona', notes: 'Novedades',
+    h1: 'Descarga AI Clipper', lead: 'Para Windows. Hoy es gratis. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', freeNote: 'Algunas funciones pueden pasar a ser de pago en el futuro, siempre con aviso previo.', freeMore: 'Cómo funciona', notes: 'Novedades',
     pausedT: 'Los registros están en pausa.', paused: 'AI Clipper pide una cuenta para abrirse, y las cuentas nuevas llegarán con el lanzamiento oficial. Si ya tienes cuenta, descarga y entra como siempre. Sigue las novedades en',
     small: 'Actualizaciones firmadas. El instalador pesa unos 3 MB y descarga los modelos de IA durante la instalación.',
     startT: 'Primeros pasos', reqT: 'Requisitos',
