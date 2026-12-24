@@ -4,17 +4,19 @@ export type Lang = 'en' | 'pt' | 'es'
 export const LANGS: { k: Lang; label: string; name: string }[] = [
   { k: 'en', label: 'EN', name: 'English' }, { k: 'pt', label: 'PT', name: 'Português' }, { k: 'es', label: 'ES', name: 'Español' },
 ]
-export const href = (lang: Lang, path = '/') => `/${lang}${path}`
+/** A página inicial é /pt, sem barra no fim: um endereço só para cada página (canônico, mapa do site e links). */
+export const href = (lang: Lang, path = '/') => `/${lang}${path === '/' ? '' : path}`
 
 type Step = { icon: string; t: string; d: string }
 const en = {
   htmlLang: 'en',
-  meta: 'AI Clipper is a free desktop app for creators: it finds the best moments of your streams and videos with on-device AI, edits vertical clips and publishes them to your own accounts after you approve them.',
+  meta: 'AI Clipper finds the best moments of your streams and videos on your own PC, makes captioned vertical clips and posts them after you approve. Free for Windows.',
+  ogAlt: 'Maestro, the AI Clipper clapperboard mascot, holding scissors',
   nav: { main: 'Main', community: 'Community', login: 'Sign in', features: 'Features', download: 'Download', support: 'Support', cta: 'Get the app', skip: 'Skip to content', home: 'AI Clipper home', lang: 'Language' },
   footer: { tagline: 'AI clips for creators, made on your own computer. Free for Windows.', product: 'Product', help: 'Help', legal: 'Legal', platforms: 'Platforms', email: 'Email', privacy: 'Privacy Policy', terms: 'Terms of Service',
     rights: 'AI Clipper is an independent product and is not affiliated with, endorsed or sponsored by TikTok, YouTube, Google, Meta, Twitch, X, Telegram or Discord. All trademarks belong to their owners.' },
   home: {
-    title: 'AI Clipper: AI clips for creators',
+    title: 'AI Clipper: turn streams and videos into clips with AI',
     badge: (v: string) => (v ? `Version ${v} for Windows 10 and 11` : 'For Windows 10 and 11'),
     h1: 'Four hours live. Clips come out ready.',
     lead: 'AI Clipper watches your whole stream on your own computer, cuts the best moments and publishes them to your accounts after you approve.',
@@ -47,7 +49,7 @@ const en = {
     readyT: 'Leave your next stream to Maestro', readySmall: 'The app speaks English, Portuguese and Spanish.',
   },
   features: {
-    title: 'Features · AI Clipper', meta: 'What AI Clipper does: capture streams, find the best moments with on-device AI, edit vertical clips, review and publish to your own accounts.',
+    title: 'Features: record, clip, caption and publish · AI Clipper', meta: 'What AI Clipper does: capture streams, find the best moments with on-device AI, edit vertical clips, review and publish to your own accounts.',
     eyebrow: 'Features', h1: 'Everything between the stream and the post', lead: 'AI Clipper is a Windows app for streamers, clippers and small teams. It runs on your computer and uses your own accounts.',
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Capture from anywhere', d: 'Record Twitch and Kick lives as they happen (it can start by itself when an authorized creator goes live), process the last broadcast, the most watched Twitch clips, a link or a video from your computer.', alt: 'Capture screen' },
@@ -75,7 +77,7 @@ const en = {
     authA: 'Creators’ content may only be clipped with their authorization. See the', authB: 'Terms of Service',
   },
   download: {
-    title: 'Download · AI Clipper', meta: 'Download AI Clipper for Windows: free installer with automatic updates.',
+    title: 'Download AI Clipper for Windows, free', meta: 'Download AI Clipper for Windows: free installer with automatic updates.',
     h1: 'Download AI Clipper', lead: 'Free for Windows. Updates arrive automatically inside the app.', btn: 'Download for Windows', notes: 'Release notes',
     pausedT: 'Sign-ups are paused.', paused: 'AI Clipper needs an account to open, and new ones will only be available at the official launch. If you already have an account, download and sign in as usual. Follow the news on',
     small: 'Signed updates. The installer is about 3 MB and downloads the AI models during setup.',
@@ -94,7 +96,7 @@ const en = {
     agreeA: 'By installing you agree to the', and: 'and the',
   },
   support: {
-    title: 'Support · AI Clipper', meta: 'Get help with AI Clipper: Discord community, in-app tickets and email.',
+    title: 'Support and common questions · AI Clipper', meta: 'Get help with AI Clipper: Discord community, in-app tickets and email.',
     h1: 'How can we help?', lead: 'Talk to the team and other creators, open a ticket from the app, or write to us.',
     discordT: 'Discord community', discordD: 'Questions, bug reports and ideas, with the team and other users.', discordBtn: 'Join the server',
     ticketT: 'Tickets in the app', ticketD: 'Open the Support menu inside AI Clipper to send a private ticket with screenshots. Replies arrive in the app.',
@@ -113,12 +115,13 @@ export type Dict = typeof en
 
 const pt: Dict = {
   htmlLang: 'pt-BR',
-  meta: 'AI Clipper é um programa gratuito para criadores: acha os melhores momentos das suas lives e vídeos com IA no seu computador, edita clipes verticais e publica nas suas contas depois da sua aprovação.',
+  meta: 'O AI Clipper acha os melhores momentos das suas lives e vídeos no seu PC, faz cortes verticais com legenda e publica depois que você aprova. Grátis para Windows.',
+  ogAlt: 'Maestro, a claquete mascote do AI Clipper, com uma tesoura na mão',
   nav: { main: 'Principal', community: 'Comunidade', login: 'Entrar', features: 'Recursos', download: 'Download', support: 'Suporte', cta: 'Baixar o app', skip: 'Pular para o conteúdo', home: 'Início do AI Clipper', lang: 'Idioma' },
   footer: { tagline: 'Clipes com IA para criadores, feitos no seu computador. Grátis para Windows.', product: 'Produto', help: 'Ajuda', legal: 'Legal', platforms: 'Plataformas', email: 'E-mail', privacy: 'Política de Privacidade', terms: 'Termos de Uso',
     rights: 'O AI Clipper é um produto independente, sem vínculo, apoio ou patrocínio do TikTok, YouTube, Google, Meta, Twitch, X, Telegram ou Discord. As marcas pertencem aos seus donos.' },
   home: {
-    title: 'AI Clipper: clipes com IA para criadores',
+    title: 'AI Clipper: cortes de lives e vídeos com IA',
     badge: (v: string) => (v ? `Versão ${v} para Windows 10 e 11` : 'Para Windows 10 e 11'),
     h1: 'Quatro horas de live. Os clipes saem prontos.',
     lead: 'O AI Clipper assiste à live inteira no seu computador, corta os melhores momentos e publica nas suas contas depois que você aprova.',
@@ -151,7 +154,7 @@ const pt: Dict = {
     readyT: 'Deixe a próxima live com o Maestro', readySmall: 'Programa em português, inglês e espanhol.',
   },
   features: {
-    title: 'Recursos · AI Clipper', meta: 'O que o AI Clipper faz: grava lives, acha os melhores momentos com IA no seu PC, edita clipes verticais, revisa e publica nas suas contas.',
+    title: 'Recursos: grava, corta, legenda e publica · AI Clipper', meta: 'O que o AI Clipper faz: grava lives, acha os melhores momentos com IA no seu PC, edita clipes verticais, revisa e publica nas suas contas.',
     eyebrow: 'Recursos', h1: 'Tudo entre a live e o post', lead: 'O AI Clipper é um programa para Windows feito para streamers, clipadores e pequenas equipes. Roda no seu computador e usa as suas contas.',
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Capture de qualquer lugar', d: 'Grave lives da Twitch e da Kick na hora (pode começar sozinho quando um criador autorizado entra ao vivo), processe a última transmissão, os clipes mais vistos da Twitch, um link ou um vídeo do computador.', alt: 'tela Capturar' },
@@ -179,7 +182,7 @@ const pt: Dict = {
     authA: 'Só dá para clipar criadores com autorização deles. Veja os', authB: 'Termos de Uso',
   },
   download: {
-    title: 'Download · AI Clipper', meta: 'Baixe o AI Clipper para Windows: instalador grátis com atualização automática.',
+    title: 'Baixar o AI Clipper para Windows, grátis', meta: 'Baixe o AI Clipper para Windows: instalador grátis com atualização automática.',
     h1: 'Baixe o AI Clipper', lead: 'Grátis para Windows. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', notes: 'Novidades',
     pausedT: 'Os cadastros estão pausados.', paused: 'O AI Clipper pede uma conta para abrir, e novas contas só no lançamento oficial. Se você já tem conta, baixe e entre normalmente. Acompanhe as novidades no',
     small: 'Atualizações assinadas. O instalador tem uns 3 MB e baixa os modelos de IA durante a instalação.',
@@ -198,7 +201,7 @@ const pt: Dict = {
     agreeA: 'Ao instalar você concorda com os', and: 'e com a',
   },
   support: {
-    title: 'Suporte · AI Clipper', meta: 'Ajuda com o AI Clipper: comunidade no Discord, tickets no app e e-mail.',
+    title: 'Suporte e perguntas frequentes · AI Clipper', meta: 'Ajuda com o AI Clipper: comunidade no Discord, tickets no app e e-mail.',
     h1: 'Como podemos ajudar?', lead: 'Fale com a equipe e com outros criadores, abra um ticket pelo app ou escreva para nós.',
     discordT: 'Comunidade no Discord', discordD: 'Dúvidas, bugs e ideias, com a equipe e outros usuários.', discordBtn: 'Entrar no servidor',
     ticketT: 'Tickets no app', ticketD: 'Abra o menu Suporte dentro do AI Clipper para mandar um ticket privado com prints. A resposta chega no app.',
@@ -216,12 +219,13 @@ const pt: Dict = {
 
 const es: Dict = {
   htmlLang: 'es',
-  meta: 'AI Clipper es un programa gratuito para creadores: encuentra los mejores momentos de tus directos y videos con IA en tu computadora, edita clips verticales y los publica en tus cuentas después de que los apruebes.',
+  meta: 'AI Clipper encuentra los mejores momentos de tus directos y videos en tu PC, hace clips verticales con subtítulos y los publica cuando apruebas. Gratis para Windows.',
+  ogAlt: 'Maestro, la claqueta mascota de AI Clipper, con unas tijeras en la mano',
   nav: { main: 'Principal', community: 'Comunidad', login: 'Entrar', features: 'Funciones', download: 'Descargar', support: 'Soporte', cta: 'Obtener la app', skip: 'Ir al contenido', home: 'Inicio de AI Clipper', lang: 'Idioma' },
   footer: { tagline: 'Clips con IA para creadores, hechos en tu propia computadora. Gratis para Windows.', product: 'Producto', help: 'Ayuda', legal: 'Legal', platforms: 'Plataformas', email: 'Correo', privacy: 'Política de Privacidad', terms: 'Términos de Servicio',
     rights: 'AI Clipper es un producto independiente, sin afiliación, respaldo ni patrocinio de TikTok, YouTube, Google, Meta, Twitch, X, Telegram o Discord. Las marcas pertenecen a sus dueños.' },
   home: {
-    title: 'AI Clipper: clips con IA para creadores',
+    title: 'AI Clipper: clips de directos y videos con IA',
     badge: (v: string) => (v ? `Versión ${v} para Windows 10 y 11` : 'Para Windows 10 y 11'),
     h1: 'Cuatro horas de directo. Los clips salen listos.',
     lead: 'AI Clipper mira el directo completo en tu computadora, corta los mejores momentos y los publica en tus cuentas después de que los apruebes.',
@@ -254,7 +258,7 @@ const es: Dict = {
     readyT: 'Deja el próximo directo con Maestro', readySmall: 'Programa en español, inglés y portugués.',
   },
   features: {
-    title: 'Funciones · AI Clipper', meta: 'Lo que hace AI Clipper: graba directos, encuentra los mejores momentos con IA en tu PC, edita clips verticales, revisa y publica en tus cuentas.',
+    title: 'Funciones: graba, recorta, subtitula y publica · AI Clipper', meta: 'Lo que hace AI Clipper: graba directos, encuentra los mejores momentos con IA en tu PC, edita clips verticales, revisa y publica en tus cuentas.',
     eyebrow: 'Funciones', h1: 'Todo entre el directo y el post', lead: 'AI Clipper es una app para Windows hecha para streamers, clipeadores y equipos pequeños. Corre en tu computadora y usa tus cuentas.',
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Captura desde cualquier lugar', d: 'Graba directos de Twitch y Kick al momento (puede empezar solo cuando un creador autorizado sale en vivo), procesa la última transmisión, los clips más vistos de Twitch, un enlace o un video de tu computadora.', alt: 'pantalla Capturar' },
@@ -282,7 +286,7 @@ const es: Dict = {
     authA: 'Solo se puede clipear a creadores que lo autorizaron. Consulta los', authB: 'Términos de Servicio',
   },
   download: {
-    title: 'Descargar · AI Clipper', meta: 'Descarga AI Clipper para Windows: instalador gratis con actualizaciones automáticas.',
+    title: 'Descargar AI Clipper para Windows, gratis', meta: 'Descarga AI Clipper para Windows: instalador gratis con actualizaciones automáticas.',
     h1: 'Descarga AI Clipper', lead: 'Gratis para Windows. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', notes: 'Novedades',
     pausedT: 'Los registros están en pausa.', paused: 'AI Clipper pide una cuenta para abrirse, y las cuentas nuevas llegarán con el lanzamiento oficial. Si ya tienes cuenta, descarga y entra como siempre. Sigue las novedades en',
     small: 'Actualizaciones firmadas. El instalador pesa unos 3 MB y descarga los modelos de IA durante la instalación.',
@@ -301,7 +305,7 @@ const es: Dict = {
     agreeA: 'Al instalar aceptas los', and: 'y la',
   },
   support: {
-    title: 'Soporte · AI Clipper', meta: 'Ayuda con AI Clipper: comunidad en Discord, tickets en la app y correo.',
+    title: 'Soporte y preguntas frecuentes · AI Clipper', meta: 'Ayuda con AI Clipper: comunidad en Discord, tickets en la app y correo.',
     h1: '¿Cómo podemos ayudarte?', lead: 'Habla con el equipo y con otros creadores, abre un ticket desde la app o escríbenos.',
     discordT: 'Comunidad en Discord', discordD: 'Dudas, errores e ideas, con el equipo y otros usuarios.', discordBtn: 'Unirse al servidor',
     ticketT: 'Tickets en la app', ticketD: 'Abre el menú Soporte dentro de AI Clipper para enviar un ticket privado con capturas. La respuesta llega a la app.',
