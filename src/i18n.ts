@@ -67,7 +67,7 @@ const en = {
       { icon: 'bot', t: 'Maestro assistant', d: 'Ask by voice or text what is going on, or open any screen.' },
       { icon: 'languages', t: 'Three languages', d: 'The app speaks English, Portuguese and Spanish.' },
     ] as Step[],
-    plT: 'Platforms', plD: 'Each person connects their own accounts. TikTok, Twitch and Kick need no keys. YouTube without keys is waiting for Google’s approval; until then, use your own Google key or post by hand. Instagram and Facebook use an app you create at Meta, for free. Content goes straight from their computer to the platform.',
+    plT: 'Platforms', plD: 'Each person connects their own accounts. TikTok, Twitch and Kick need no keys. YouTube without keys is waiting for Google’s approval; until then, use your own Google key or post by hand. Instagram and Facebook use an app you create at Meta, for free. Content goes straight from your computer to the platform.',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publishes approved clips with the title, description and tags you chose, and reads views for Metrics.' },
       { n: 'TikTok', d: 'You sign in with your own TikTok account (Login Kit). The app shows your account name and avatar, and uploads a clip through the Content Posting API only after you approve it. You can disconnect at any time.' },
@@ -172,7 +172,7 @@ const pt: Dict = {
       { icon: 'bot', t: 'Maestro', d: 'Pergunte por voz ou texto o que está acontecendo, ou abra qualquer tela.' },
       { icon: 'languages', t: 'Três idiomas', d: 'O app fala português, inglês e espanhol.' },
     ],
-    plT: 'Plataformas', plD: 'Cada pessoa conecta as próprias contas. TikTok, Twitch e Kick não pedem chaves. O YouTube sem chaves espera a aprovação do Google; até lá, use a sua própria chave do Google ou poste à mão. Instagram e Facebook usam um app que você cria na Meta, de graça. O conteúdo vai direto do computador dela para a plataforma.',
+    plT: 'Plataformas', plD: 'Cada pessoa conecta as próprias contas. TikTok, Twitch e Kick não pedem chaves. O YouTube sem chaves espera a aprovação do Google; até lá, use a sua própria chave do Google ou poste à mão. Instagram e Facebook usam um app que você cria na Meta, de graça. O conteúdo vai direto do seu computador para a plataforma.',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publica os clipes aprovados com o título, a descrição e as tags que você escolheu, e lê as visualizações para Métricas.' },
       { n: 'TikTok', d: 'Você entra com a sua conta do TikTok (Login Kit). O app mostra o nome e a foto da conta e só envia um clipe pela Content Posting API depois da sua aprovação. Dá para desconectar quando quiser.' },
@@ -276,7 +276,7 @@ const es: Dict = {
       { icon: 'bot', t: 'Maestro', d: 'Pregunta por voz o texto qué está pasando, o abre cualquier pantalla.' },
       { icon: 'languages', t: 'Tres idiomas', d: 'La app habla español, inglés y portugués.' },
     ],
-    plT: 'Plataformas', plD: 'Cada persona conecta sus propias cuentas. TikTok, Twitch y Kick no piden claves. YouTube sin claves espera la aprobación de Google; hasta entonces, usa tu propia clave de Google o publica a mano. Instagram y Facebook usan una app que creas en Meta, gratis. El contenido va directo de su computadora a la plataforma.',
+    plT: 'Plataformas', plD: 'Cada persona conecta sus propias cuentas. TikTok, Twitch y Kick no piden claves. YouTube sin claves espera la aprobación de Google; hasta entonces, usa tu propia clave de Google o publica a mano. Instagram y Facebook usan una app que creas en Meta, gratis. El contenido va directo de tu computadora a la plataforma.',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publica los clips aprobados con el título, la descripción y las etiquetas que elegiste, y lee las vistas para Métricas.' },
       { n: 'TikTok', d: 'Inicias sesión con tu cuenta de TikTok (Login Kit). La app muestra el nombre y la foto de la cuenta y solo sube un clip con la Content Posting API después de que lo apruebes. Puedes desconectarla cuando quieras.' },
