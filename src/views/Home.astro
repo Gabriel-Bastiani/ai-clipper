@@ -20,7 +20,7 @@ const bars = Array.from({ length: 90 }, (_, k) => {
 })
 ---
 <Layout title={t.title} page="home" lang={lang} path="/">
-  <section class="bg-violet text-white">
+  <section class="abertura bg-violet text-white">
     <div class="wrap grid items-center gap-x-10 gap-y-8 pb-[clamp(26px,4vw,52px)] pt-[clamp(18px,4vw,52px)] lg:grid-cols-[1.65fr_1fr]">
       <div>
         <h1 class="h1">{t.h1.split(/(?<=\.) /).map((f) => <span class="block">{f} </span>)}</h1>
