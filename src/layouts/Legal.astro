@@ -1,11 +1,11 @@
 ---
 // Páginas legais: inglês primeiro (sumário), depois português e espanhol na mesma página (#pt e #es).
 import Layout from './Layout.astro'
-import { EMAIL, LEGAL_DATE } from '../data'
+import { EMAIL, LEGAL_DATE, PAID_NOTICE_DAYS } from '../data'
 interface Props { title: string; description: string; en: string; pt: string; es: string; ptTitle: string; esTitle: string }
 const { title, description, en, pt, es, ptTitle, esTitle } = Astro.props
 const date = (l: string) => new Date(`${LEGAL_DATE}T12:00:00Z`).toLocaleDateString(l, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-const fill = (html: string) => html.replaceAll('%%EMAIL%%', EMAIL)
+const fill = (html: string) => html.replaceAll('%%EMAIL%%', EMAIL).replaceAll('%%DAYS%%', String(PAID_NOTICE_DAYS))
 const sub = (html: string, l: string) => fill(html).replaceAll('<h2 id="', `<h2 id="${l}-`).replaceAll('href="/privacy"', `href="/privacy#${l}"`)
 const toc = [...en.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
 const others = [['pt', 'pt-BR', ptTitle, 'Última atualização', pt], ['es', 'es', esTitle, 'Última actualización', es]]

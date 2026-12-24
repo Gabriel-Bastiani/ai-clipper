@@ -29,7 +29,7 @@ const bars = Array.from({ length: 90 }, (_, k) => {
           <a href={href(lang, '/download')} class="btn btn-white">{t.cta1}</a>
           <a href="#corte" class="btn btn-line">{t.cta2}</a>
         </div>
-        <p class="mt-4 text-[#f1edff]">{t.badge(v.version)}</p>
+        <p class="mt-4 text-[#f1edff]">{t.badge(v.version)}. {T[lang].download.freeNote}</p>
       </div>
       <Maestro alt={mascote} class="abre-maestro mx-auto w-full max-w-[440px]" />
     </div>

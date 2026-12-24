@@ -17,7 +17,7 @@ Este repositório guarda o site público do AI Clipper (páginas, Política de P
 - Gera clipes 9:16 com legenda, texto chamativo, título, descrição e hashtags. Detecta e tira música protegida.
 - Nada é publicado sem a sua aprovação, no site local ou pelo Telegram.
 - Métricas dos clipes publicados voltam para o app, e o juiz de IA aprende com elas.
-- **Privado de verdade:** vídeos e clipes ficam no seu computador e nunca passam pelo servidor do AI Clipper, que só guarda a conta e as conexões feitas sem chaves. Sem telemetria.
+- **Privado de verdade:** vídeos e clipes ficam no seu computador e nunca passam pelo servidor do AI Clipper, que guarda a conta, os seus registros em texto e as conexões feitas sem chaves. O que vai para ele está na Política de Privacidade.
 - Português, English e Español.
 
 | Painel | Métricas |
