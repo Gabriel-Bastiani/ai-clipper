@@ -104,6 +104,12 @@ button { cursor: pointer; }
 .zoom button { position: fixed; top: 14px; right: 14px; min-height: 48px; padding: 0 18px; border-radius: 12px; background: #fff; color: var(--color-ink); font-weight: 700; }
 @media (max-width: 640px) { .zoom[open] { overflow: auto; } .zoom img { max-width: none; width: 200vw; max-height: none; } }
 
+/* Apresentação: o vídeo fica num celular de borda clara, com uma luz branca fraca atrás que respira devagar */
+.palco video { box-shadow: 0 0 0 7px #0a0616, 0 0 0 9px rgb(255 255 255 / .5), 0 0 34px 6px rgb(255 255 255 / .2); }
+.palco::before { content: ""; position: absolute; inset: -26% -62%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / .2), rgb(168 145 255 / .13) 52%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .palco::before { animation: respira 6s ease-in-out infinite alternate; } }
+@keyframes respira { from { opacity: .65; } to { opacity: 1; } }
+
 /* Perguntas */
 .faq summary { list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }

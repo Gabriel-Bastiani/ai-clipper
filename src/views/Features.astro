@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { T, type Lang } from '../i18n'
+import { T, href, type Lang } from '../i18n'
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = T[lang].features
-const terms = '/terms' + (lang === 'en' ? '' : `#${lang}`)
+const terms = href(lang, '/terms')
 ---
 <Layout title={t.title} description={t.meta} page="features" lang={lang} path="/features">
   <section class="bg-violet text-white">

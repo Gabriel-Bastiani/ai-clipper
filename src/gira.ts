@@ -6,18 +6,23 @@ const pausa = document.querySelector<HTMLButtonElement>('#pausa')!
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
 const PASSO = 30  // pixels por segundo quando anda sozinha
 
-const n = fila.children.length
-for (const li of [...fila.children]) {  // uma cópia da fila, só para o olho: a volta nunca mostra o fim
-  const c = li.cloneNode(true) as HTMLElement
+// cópias da fila, só para o olho: uma antes da verdadeira e quantas a largura pedir depois. Assim há tela dos dois lados em qualquer ponto da volta.
+const telas = [...fila.children] as HTMLElement[], n = telas.length
+const copia = () => telas.map((t) => {
+  const c = t.cloneNode(true) as HTMLElement
   c.setAttribute('aria-hidden', 'true')
   c.querySelector('button')!.tabIndex = -1
-  fila.append(c)
-}
+  return c
+})
+fila.prepend(...copia())
+fila.append(...copia())
 caixa.classList.add('gira')
-const li = (i: number) => fila.children[i] as HTMLElement
 let volta = 0, x = 0, vel = 0, alvo: number | null = null, antes = 0, visivel = false, parada = calmo, foco = false
 let puxa: { id: number; x: number; t: number; andou: number } | null = null
-const mede = () => { volta = li(n).offsetLeft - li(0).offsetLeft }
+const mede = () => {
+  volta = telas[0].offsetLeft - (fila.children[0] as HTMLElement).offsetLeft
+  while (volta && fila.scrollWidth < volta * 2 + caixa.clientWidth) fila.append(...copia())
+}
 mede(); addEventListener('resize', mede)
 
 function quadro(t: number) {
@@ -33,10 +38,14 @@ function quadro(t: number) {
   }
   const k = Math.floor(-x / volta) * volta  // passou da volta: recomeça no mesmo desenho
   if (k) { x += k; if (alvo !== null) alvo += k }
-  fila.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`
+  fila.style.transform = `translate3d(${(x - volta).toFixed(2)}px,0,0)`
   if (visivel) requestAnimationFrame(quadro)
 }
 new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (v && !visivel) { visivel = v; antes = performance.now(); requestAnimationFrame(quadro) } visivel = v }).observe(caixa)
+
+// carrega todas as telas um pouco antes de a fila aparecer: nenhuma entra em branco pela borda
+const cedo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cedo.disconnect(); fila.querySelectorAll('img').forEach((i) => { i.loading = 'eager' }) } }, { rootMargin: '800px 0px' })
+cedo.observe(caixa)
 
 caixa.addEventListener('pointerdown', (e) => {
   if (e.button) return
@@ -75,11 +84,11 @@ dlg.addEventListener('click', (e) => { if (e.target !== dlg.querySelector('img')
 fila.addEventListener('focusin', (e) => {
   const b = e.target as HTMLElement
   if (!b.matches(':focus-visible')) return
-  foco = true; vel = 0; alvo = -(b.closest('li')!.offsetLeft - li(0).offsetLeft); caixa.scrollLeft = 0
+  foco = true; vel = 0; alvo = -(b.closest('li')!.offsetLeft - telas[0].offsetLeft); caixa.scrollLeft = 0
 })
 fila.addEventListener('focusout', () => { foco = false })
 document.querySelectorAll<HTMLElement>('.vai').forEach((b) => b.addEventListener('click', () => {
-  const w = li(1).offsetLeft - li(0).offsetLeft
+  const w = telas[1].offsetLeft - telas[0].offsetLeft
   vel = 0; alvo = (Math.round((alvo ?? x) / w) - Number(b.dataset.d)) * w
 }))
 const mostra = () => { pausa.setAttribute('aria-label', parada ? pausa.dataset.toca! : pausa.dataset.para!); pausa.dataset.parada = String(parada) }

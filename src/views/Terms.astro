@@ -1,0 +1,15 @@
+---
+import Legal from '../layouts/Legal.astro'
+import en from '../legal/terms-en.html?raw'
+import pt from '../legal/terms-pt.html?raw'
+import es from '../legal/terms-es.html?raw'
+import type { Lang } from '../i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = {
+  en: { title: 'AI Clipper Terms of Service', description: 'AI Clipper Terms of Service: the rules for using the AI Clipper desktop app, account and website.' },
+  pt: { title: 'Termos de Uso do AI Clipper', description: 'Termos de Uso do AI Clipper: as regras para usar o programa, a conta e o site do AI Clipper.' },
+  es: { title: 'Términos de Servicio de AI Clipper', description: 'Términos de Servicio de AI Clipper: las reglas para usar el programa, la cuenta y el sitio de AI Clipper.' },
+}[lang]
+---
+<Legal lang={lang} path="/terms" {...t} html={{ en, pt, es }[lang]} />

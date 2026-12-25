@@ -1,8 +1,4 @@
 ---
-import Legal from '../layouts/Legal.astro'
-import en from '../legal/privacy-en.html?raw'
-import pt from '../legal/privacy-pt.html?raw'
-import es from '../legal/privacy-es.html?raw'
+import V from '../views/Privacy.astro'
 ---
-<Legal title="AI Clipper Privacy Policy" {en} {pt} {es} ptTitle="Política de Privacidade do AI Clipper (português)" esTitle="Política de Privacidad de AI Clipper (español)"
-  description="AI Clipper Privacy Policy: what stays on your computer, what the AI Clipper account server stores, data from TikTok, YouTube and other connected platforms, and your rights." />
+<V lang="en" />
