@@ -15,9 +15,14 @@ const texto = html.replaceAll('%%EMAIL%%', EMAIL).replace(/href="(\/[^"]*)"/g, (
 const toc = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
 ---
 <Layout title={title} description={description} lang={lang} path={path}>
-  {/* endereços antigos, que o app e os e-mails ainda usam: /terms#pt e /privacy#es-rights vão para a página do idioma */}
+  {/* /privacy e /terms abrem sem desvio do servidor (Google e TikTok conferem esses endereços); quem lê em português ou espanhol segue para a página
+      do seu idioma. O app e os e-mails ainda usam /terms#pt e /privacy#es-rights: o idioma do endereço vale mais que o do navegador. */}
   <script is:inline define:vars={{ path }}>
-    const vai = () => { const m = /^#(en|pt|es)(?:-(.+))?$/.exec(location.hash); if (m) location.replace('/' + m[1] + path + (m[2] ? '#' + m[2] : '')) }
+    const vai = () => {
+      const m = /^#(en|pt|es)(?:-(.+))?$/.exec(location.hash), nav = navigator.language.slice(0, 2)
+      if (m) location.replace('/' + m[1] + path + (m[2] ? '#' + m[2] : ''))
+      else if (location.pathname === path && (nav === 'pt' || nav === 'es')) location.replace('/' + nav + path + location.hash)
+    }
     vai(); addEventListener('hashchange', vai)
   </script>
   <div class="bg-violet text-white">
