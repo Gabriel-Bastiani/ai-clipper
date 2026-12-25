@@ -105,8 +105,8 @@ button { cursor: pointer; }
 @media (max-width: 640px) { .zoom[open] { overflow: auto; } .zoom img { max-width: none; width: 200vw; max-height: none; } }
 
 /* Apresentação: o vídeo fica num celular de borda clara, com uma luz branca fraca atrás que respira devagar */
-.palco video { box-shadow: 0 0 0 7px #0a0616, 0 0 0 9px rgb(255 255 255 / .5), 0 0 34px 6px rgb(255 255 255 / .2); }
-.palco::before { content: ""; position: absolute; inset: -26% -62%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / .2), rgb(168 145 255 / .13) 52%, transparent); }
+.palco video { box-shadow: 0 0 0 7px #0a0616, 0 0 0 9px rgb(255 255 255 / .5), 0 0 22px 2px rgb(255 255 255 / .1); }
+.palco::before { content: ""; position: absolute; inset: -14% -34%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / .08), rgb(168 145 255 / .06) 55%, transparent); }
 @media (prefers-reduced-motion: no-preference) { .palco::before { animation: respira 6s ease-in-out infinite alternate; } }
 @keyframes respira { from { opacity: .65; } to { opacity: 1; } }
 
