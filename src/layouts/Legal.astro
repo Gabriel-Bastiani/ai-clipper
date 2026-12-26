@@ -1,38 +1,43 @@
 ---
-// Páginas legais: inglês primeiro (sumário), depois português e espanhol na mesma página (#pt e #es).
+// Páginas legais: uma por idioma (/en, /pt e /es), como o resto do site. /privacy e /terms, os endereços dados ao Google e ao TikTok, mostram o inglês.
 import Layout from './Layout.astro'
 import { EMAIL, LEGAL_DATE, PAID_NOTICE_DAYS } from '../data'
-interface Props { title: string; description: string; en: string; pt: string; es: string; ptTitle: string; esTitle: string }
-const { title, description, en, pt, es, ptTitle, esTitle } = Astro.props
-const date = (l: string) => new Date(`${LEGAL_DATE}T12:00:00Z`).toLocaleDateString(l, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-const fill = (html: string) => html.replaceAll('%%EMAIL%%', EMAIL).replaceAll('%%DAYS%%', String(PAID_NOTICE_DAYS))
-const sub = (html: string, l: string) => fill(html).replaceAll('<h2 id="', `<h2 id="${l}-`).replaceAll('href="/privacy"', `href="/privacy#${l}"`)
-const toc = [...en.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
-const others = [['pt', 'pt-BR', ptTitle, 'Última atualização', pt], ['es', 'es', esTitle, 'Última actualización', es]]
+import { T, href, type Lang } from '../i18n'
+interface Props { lang: Lang; path: string; title: string; description: string; html: string }
+const { lang, path, title, description, html } = Astro.props
+const date = new Date(`${LEGAL_DATE}T12:00:00Z`).toLocaleDateString(T[lang].htmlLang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const { updated, here } = {
+  en: { updated: 'Last updated', here: 'On this page' },
+  pt: { updated: 'Última atualização', here: 'Nesta página' },
+  es: { updated: 'Última actualización', here: 'En esta página' },
+}[lang]
+const texto = html.replaceAll('%%EMAIL%%', EMAIL).replaceAll('%%DAYS%%', String(PAID_NOTICE_DAYS)).replace(/href="(\/[^"]*)"/g, (_, p) => `href="${href(lang, p)}"`)
+const toc = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
 ---
-<Layout title={title} description={description} alts={false}>
+<Layout title={title} description={description} lang={lang} path={path}>
+  {/* /privacy e /terms abrem sem desvio do servidor (Google e TikTok conferem esses endereços); quem lê em português ou espanhol segue para a página
+      do seu idioma. O app e os e-mails ainda usam /terms#pt e /privacy#es-rights: o idioma do endereço vale mais que o do navegador. */}
+  <script is:inline define:vars={{ path }}>
+    const vai = () => {
+      const m = /^#(en|pt|es)(?:-(.+))?$/.exec(location.hash), nav = navigator.language.slice(0, 2)
+      if (m) location.replace('/' + m[1] + path + (m[2] ? '#' + m[2] : ''))
+      else if (location.pathname === path && (nav === 'pt' || nav === 'es')) location.replace('/' + nav + path + location.hash)
+    }
+    vai(); addEventListener('hashchange', vai)
+  </script>
   <div class="bg-violet text-white">
     <div class="wrap pb-10 pt-6 sm:pt-10">
       <h1 class="h1 sub !text-[clamp(2rem,4vw,3.25rem)]">{title}</h1>
-      <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[1.06rem]"><span>Last updated: {date('en-US')}</span><a class="link" href="#pt" hreflang="pt-BR" lang="pt-BR">Português</a><a class="link" href="#es" hreflang="es" lang="es">Español</a></p>
+      <p class="mt-4 text-[1.06rem]">{updated}: {date}</p>
     </div>
   </div>
   <div class="wrap grid gap-x-14 pb-20 pt-10 lg:grid-cols-[16rem_1fr]">
-    <nav aria-label="On this page" class="hidden lg:block">
+    <nav aria-label={here} class="hidden lg:block">
       <div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto">
-        <p class="mb-3 font-bold">On this page</p>
+        <p class="mb-3 font-bold">{here}</p>
         <ol class="space-y-2 text-text">{toc.map(([id, t]) => <li><a class="hover:underline" href={`#${id}`}>{t}</a></li>)}</ol>
       </div>
     </nav>
-    <article class="legal min-w-0 max-w-[46em]">
-      <Fragment set:html={fill(en)} />
-      {others.map(([id, l, t, upd, html]) => (
-        <section id={id} lang={l} class="mt-20 scroll-mt-24 border-t-[5px] border-ink pt-6">
-          <h2 class="!mt-0 !text-[2rem]">{t}</h2>
-          <p>{upd}: {date(l)}.</p>
-          <Fragment set:html={sub(html, id)} />
-        </section>
-      ))}
-    </article>
+    <article class="legal min-w-0 max-w-[46em]"><Fragment set:html={texto} /></article>
   </div>
 </Layout>

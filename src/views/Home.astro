@@ -146,12 +146,12 @@ const bars = Array.from({ length: 90 }, (_, k) => {
     <dialog class="zoom" aria-label={t.zoom}><button type="button">{t.close}</button><img alt="" /></dialog>
   </section>
 
-  <section class="bg-ink text-white">
-    <div class="wrap band grid items-center gap-x-16 gap-y-9 md:grid-cols-[1.3fr_1fr]">
+  <section class="overflow-clip bg-ink text-white">
+    <div class="wrap band grid items-center gap-x-16 gap-y-12 md:grid-cols-[1.3fr_1fr]">
       <div><h2 class="h2" data-r="titulo">{t.videoT}</h2><p class="lead mt-5 text-lilac" data-r="sobe">{t.videoD}</p></div>
-      <div data-r="gira" class="relative mx-auto w-full max-w-[320px]">
-        <video id="pitch" class="aspect-[9/16] w-full rounded-[20px] bg-black object-contain" preload="none" poster="/media/pitch-poster.jpg" playsinline><source src="/media/ai-clipper.mp4" type="video/mp4" /></video>
-        <button id="play" type="button" class="absolute inset-0 flex items-center justify-center rounded-[20px]"><span class="btn btn-white shadow-xl"><Icon name="play" />{t.watch}</span></button>
+      <div data-r="gira" class="palco relative mx-auto w-full max-w-[320px]">
+        <video id="pitch" class="relative aspect-[9/16] w-full rounded-[26px] bg-black object-contain" preload="none" poster="/media/pitch-poster.jpg" playsinline><source src="/media/ai-clipper.mp4" type="video/mp4" /></video>
+        <button id="play" type="button" class="absolute inset-0 flex items-center justify-center rounded-[26px]"><span class="btn btn-white shadow-xl"><Icon name="play" />{t.watch}</span></button>
       </div>
     </div>
   </section>
