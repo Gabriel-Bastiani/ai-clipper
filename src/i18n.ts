@@ -1,3 +1,4 @@
+import { PAID_NOTICE_DAYS } from './data'
 // Textos do site em inglês (/en), português (/pt) e espanhol (/es). Os endereços sem idioma (/, /features, /download e
 // /support) levam para o idioma de quem abre (redirects do vercel.json); sem pt nem es, mostram o inglês ali mesmo.
 export type Lang = 'en' | 'pt' | 'es'
@@ -10,10 +11,10 @@ export const href = (lang: Lang, path = '/') => `/${lang}${path === '/' ? '' : p
 type Step = { icon: string; t: string; d: string }
 const en = {
   htmlLang: 'en',
-  meta: 'AI Clipper finds the best moments of your streams and videos on your own PC, makes captioned vertical clips and posts them after you approve. Free for Windows.',
+  meta: 'AI Clipper finds the best moments of your streams and videos on your own PC, makes captioned vertical clips and posts them after you approve. For Windows. Free today.',
   ogAlt: 'Maestro, the AI Clipper clapperboard mascot, holding scissors',
   nav: { main: 'Main', community: 'Community', login: 'Sign in', features: 'Features', download: 'Download', support: 'Support', cta: 'Get the app', skip: 'Skip to content', home: 'AI Clipper home', lang: 'Language' },
-  footer: { tagline: 'AI clips for creators, made on your own computer. Free for Windows.', product: 'Product', help: 'Help', legal: 'Legal', platforms: 'Platforms', email: 'Email', privacy: 'Privacy Policy', terms: 'Terms of Service',
+  footer: { tagline: 'AI clips for creators, made on your own computer. For Windows. Free today.', product: 'Product', help: 'Help', legal: 'Legal', platforms: 'Platforms', email: 'Email', privacy: 'Privacy Policy', terms: 'Terms of Service',
     rights: 'AI Clipper is an independent product and is not affiliated with, endorsed or sponsored by TikTok, YouTube, Google, Meta, Twitch, X, Telegram or Discord. All trademarks belong to their owners.' },
   home: {
     title: 'AI Clipper: turn streams and videos into clips with AI',
@@ -34,8 +35,8 @@ const en = {
       ['Builds the vertical', 'Frames it in 9:16, adds subtitles and on-screen text and checks for protected music.'],
       ['Waits for you', 'Nothing goes out before your yes. You adjust the title and choose the accounts.'],
     ],
-    screensT: 'See it from the inside', screensD: 'Drag to spin, click a screen to enlarge it. Creator names are blurred.', pause: 'Stop spinning', play: 'Spin again', zoom: 'Enlarge', close: 'Close', prev: 'Previous screens', next: 'Next screens',
-    screens: [['painel', 'Dashboard: what is happening now'], ['capturar', 'Capture: streams and videos'], ['jobs', 'Processing: each step, live'], ['revisao', 'Review: approve, reject or edit'], ['foco', 'Focus mode: one clip at a time'], ['publicacoes', 'Posts: what went out and where'], ['metricas', 'Metrics: views, likes and followers per clip'], ['configurar', 'Settings: connect each platform step by step'], ['primeiros-passos', 'First steps: picks the right AI for your computer']],
+    screensT: 'See it from the inside', screensD: 'Drag to spin, click a screen to enlarge it. Names and numbers are made up.', pause: 'Stop spinning', play: 'Spin again', zoom: 'Enlarge', close: 'Close', prev: 'Previous screens', next: 'Next screens',
+    screens: [['painel', 'Dashboard: what is happening now'], ['capturar', 'Capture: streams and videos'], ['jobs', 'Processing: each step, live'], ['revisao', 'Review: approve, reject or edit, one at a time'], ['enquadramento', 'Framing: how each clip fits the phone'], ['capa', 'Cover: automatic or the moment you pick'], ['foco', 'Focus mode: the clip up close'], ['criadores', 'Creators: what each one allowed'], ['publicacoes', 'Posts: what went out and where'], ['metricas', 'Metrics: views, likes and followers per clip'], ['configurar', 'Settings: connect each platform step by step'], ['status', 'Status: what is running and what needs attention'], ['primeiros-passos', 'First steps: picks the right AI for your computer']],
     okT: 'You are the one who hits publish', okD: 'Before each post you see the list of accounts. The clip goes only to the ones you tick. You can approve on the computer or on Telegram.',
     okHandle: '@yourchannel', okLabel: 'Try it: accounts for this clip', okBtn: ['Approve without posting', 'Approve and send to 1 account', 'Approve and send to {n} accounts'],
     okDone: ['In the app, the clip would be approved and kept for you to post by hand.', 'In the app, the clip would go now to 1 account. Here it is only a demo.', 'In the app, the clip would go now to {n} accounts. Here it is only a demo.'],
@@ -44,7 +45,7 @@ const en = {
     pcBl: ['Your AI Clipper account and your history as text', 'The connections to the platforms, stored encrypted', 'Sending the approved clip, straight to the platform'],
     videoT: 'AI Clipper in one minute', videoD: 'The presentation shows the path from the stream to the finished post. Audio in Portuguese.', watch: 'Watch the presentation',
     from: 'Records from', to: 'Publishes to', tell: 'Alerts and approvals on',
-    fromL: ['Twitch streams', 'Kick streams', 'Videos on your PC'], toL: ['YouTube Shorts', 'TikTok, private only', 'Instagram Reels', 'Facebook Reels', 'X, posted by hand'], tellL: ['Telegram', 'Discord for support'],
+    fromL: ['Twitch streams', 'Kick streams', 'Videos on your PC'], toL: ['YouTube Shorts', 'TikTok, private or by hand', 'Instagram Reels', 'Facebook Reels', 'X, posted by hand'], tellL: ['Telegram', 'Discord for support'],
     platMore: 'How each platform works',
     readyT: 'Leave your next stream to Maestro', readySmall: 'The app speaks English, Portuguese and Spanish.',
   },
@@ -53,11 +54,14 @@ const en = {
     eyebrow: 'Features', h1: 'Everything between the stream and the post', lead: 'AI Clipper is a Windows app for streamers, clippers and small teams. It runs on your computer and uses your own accounts.',
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Capture from anywhere', d: 'Record Twitch and Kick lives as they happen (it can start by itself when an authorized creator goes live), process the last broadcast, the most watched Twitch clips, a link or a video from your computer.', alt: 'Capture screen' },
-      { img: 'revisao', icon: 'circle-check', t: 'Review before anything is posted', d: 'Each clip arrives with a score, a suggested title, description and hashtags. Approve, reject, edit the text, choose which accounts receive it, or do the same from Telegram. Bulk actions handle many clips at once.', alt: 'Review screen' },
+      { img: 'criadores-clipes', icon: 'users', t: 'Set it up for each creator', d: 'Choose how many clips you want from each channel and where they go. Write down the nicknames and game names captions usually miss, and the next transcriptions get them right more often.', alt: 'Creators screen' },
+      { img: 'revisao', icon: 'circle-check', t: 'Review before anything is posted', d: 'Each clip arrives with a score, a suggested title, description and hashtags. Approve, reject, edit the text, choose which accounts receive it, or do the same from Telegram. Before you approve, the app shows how the video will go out on each account. Bulk actions handle many clips at once.', alt: 'Review screen' },
+      { img: 'enquadramento', icon: 'layout', t: 'Framed for the phone', d: 'Choose the framing of each new clip before you approve it: the whole game in the center, zoomed in, camera on top with the full game below, or with the game cropped to fill the screen. The app rebuilds the video from the original footage.', alt: 'Framing options in Review' },
+      { img: 'capa', icon: 'image', t: 'The cover you want', d: 'The app picks a sharp frame, or you choose the moment for each account. You can also save your own image as a fixed cover: YouTube and Facebook use it, and on Instagram, if you turn it on, it appears for an instant at the end of the video. On TikTok, the cover is always a moment of the clip.', alt: 'Cover menu in Review' },
       { img: 'metricas', icon: 'chart-column', t: 'Learn what works', d: 'Views, likes and comments of your published clips come back to Metrics. The AI judge learns from your decisions and from real results to suggest better clips over time.', alt: 'Metrics screen' },
-      { img: 'painel', icon: 'layout-dashboard', t: 'Always know what is happening', d: 'The dashboard shows what is recording, processing and waiting for you, plus your connected accounts and disk space. A Status screen checks every service.', alt: 'Dashboard screen' },
+      { img: 'painel', icon: 'layout-dashboard', t: 'Always know what is happening', d: 'The dashboard shows what is recording, processing and waiting for you, plus your connected accounts and disk space. The Status screen checks every service and shows what is running on your computer, with the memory each part uses.', alt: 'Dashboard screen' },
     ],
-    blurred: 'creator names blurred',
+    blurred: 'made-up names and numbers',
     aiT: 'The AI under the hood',
     ai: [
       { icon: 'mic', t: 'Speech to text', d: 'Whisper transcribes what was said, on your GPU or CPU.' },
@@ -71,7 +75,7 @@ const en = {
     plReady: 'Built-in connection', plKey: 'Your own key',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publishes approved clips with the title, description and tags you chose, and reads views for Metrics.', ready: 'Waiting for Google’s approval. Until then, use your own key or post by hand.', key: 'Works today, with your own free Google Cloud project, and the video can go out public. When you sign in, Google warns that the app is not verified: that is expected, because the project is yours. While the project is in testing mode, the sign-in expires every 7 days; once you publish it, it doesn’t.' },
-      { n: 'TikTok', d: 'You sign in with your own TikTok account (Login Kit). The app shows your account name and avatar, and uploads a clip through the Content Posting API only after you approve it. You can disconnect at any time.', ready: 'Works, no key needed. For now, videos only go out private: until TikTok audits the app, it requires the video and the account to be private, for up to 5 people a day in total.', key: 'Optional, with an app of yours on TikTok for Developers. The rule is the same: private only, until TikTok audits your app.' },
+      { n: 'TikTok', d: 'You sign in with your own TikTok account (Login Kit). The app shows your account name and avatar, and uploads a clip through the Content Posting API only after you approve it. You can disconnect at any time.', ready: 'Works, no key needed. For now, videos only go out private: until TikTok audits the app, it requires the video and the account to be private, for up to 5 people a day in total. For a public video, post by hand: the app downloads the video, copies the text and opens TikTok.', key: 'Optional, with an app of yours on TikTok for Developers. The rule is the same: private only, until TikTok audits your app.' },
       { n: 'Instagram and Facebook', d: 'Reels published to your own professional account and Page, with views, likes and comments in Metrics.', ready: 'Not available yet. You can post by hand: the app downloads the video, copies the text and opens Meta.', key: 'Works today, with a free app you create at Meta. Your Instagram must be a professional account linked to a Page. Put your Meta app in Live mode: in development mode, only people with a role in it can see the posts. On Facebook, a Reel runs from 3 to 90 seconds.' },
       { n: 'Twitch and Kick', d: 'Captures streams and clips from the creators who authorized you.', ready: 'Works, no key needed: just add the channel link.', key: 'Not needed. On Twitch, you can use yours if you prefer.' },
       { n: 'X', d: 'Post by hand with one click, for free.', ready: '', key: 'Optional and paid: to have the app post for you, X charges you directly for each post.' },
@@ -81,7 +85,7 @@ const en = {
   },
   download: {
     title: 'Download AI Clipper for Windows, free', meta: 'Download AI Clipper for Windows: free installer with automatic updates.',
-    h1: 'Download AI Clipper', lead: 'Free for Windows. Updates arrive automatically inside the app.', btn: 'Download for Windows', notes: 'Release notes',
+    h1: 'Download AI Clipper', lead: 'For Windows. Free today. Updates arrive automatically inside the app.', btn: 'Download for Windows', freeNote: 'Some features may become paid in the future, always with notice first.', freeMore: 'How it works', notes: 'Release notes',
     pausedT: 'Sign-ups are paused.', paused: 'AI Clipper needs an account to open, and new ones will only be available at the official launch. If you already have an account, download and sign in as usual. Follow the news on',
     small: 'Signed updates. The installer is about 3 MB and downloads the AI models during setup.',
     startT: 'Get started', reqT: 'Requirements',
@@ -106,7 +110,9 @@ const en = {
     emailT: 'Email', emailD: 'Privacy requests and anything else. We answer within 15 days.',
     faqT: 'Frequently asked questions',
     faq: [
-      ['Is AI Clipper free?', 'Yes. The app is free. Some platforms or AI providers you choose to connect may have their own limits or costs.'],
+      ['Is AI Clipper free?', `Today, yes: we charge nothing. Because of the cost of keeping the service running, some features may become paid in the future. If that happens, we give at least ${PAID_NOTICE_DAYS} days’ notice, nothing is charged unless you choose to pay, and what you already created remains yours. Platforms and AI providers you connect may have their own costs.`],
+      ['Do I need an account?', 'Yes, from version 1.16 on. You sign in with email, Google or Discord, and you must be 18 or older. The account keeps your lists, settings and history as text, so they come with you to a new computer. Your videos stay on your PC, and the app keeps working without internet.'],
+      ['I closed the window and it is still running. Is that normal?', 'Yes. The X only hides the window next to the clock, so recording and processing don’t stop. To turn everything off, use the power button at the bottom of the app’s menu. In Status, the What is running list explains each open program.'],
       ['Does AI Clipper see my videos or accounts?', 'Your videos, no: they stay on your computer and go straight to the platforms. Our server keeps your AI Clipper account, the encrypted connections you make without keys and public facts about the channels you clip, without your name or email: in their place we keep only a scrambled code. Support sees what you send it. Details are in the Privacy Policy.'],
       ['How do I disconnect TikTok or another account?', 'Open Dashboard → Platforms in the app and click Disconnect. You can also remove the app’s access in the security settings of each platform.'],
       ['How do I delete my data?', 'Delete clips and videos inside the app, or uninstall it and remove its folder. Delete your account under My account. For data sent to Support, email us and we delete it within 15 days.'],
@@ -118,10 +124,10 @@ export type Dict = typeof en
 
 const pt: Dict = {
   htmlLang: 'pt-BR',
-  meta: 'O AI Clipper acha os melhores momentos das suas lives e vídeos no seu PC, faz cortes verticais com legenda e publica depois que você aprova. Grátis para Windows.',
+  meta: 'O AI Clipper acha os melhores momentos das suas lives e vídeos no seu PC, faz cortes verticais com legenda e publica depois que você aprova. Para Windows. Hoje é grátis.',
   ogAlt: 'Maestro, a claquete mascote do AI Clipper, com uma tesoura na mão',
   nav: { main: 'Principal', community: 'Comunidade', login: 'Entrar', features: 'Recursos', download: 'Download', support: 'Suporte', cta: 'Baixar o app', skip: 'Pular para o conteúdo', home: 'Início do AI Clipper', lang: 'Idioma' },
-  footer: { tagline: 'Clipes com IA para criadores, feitos no seu computador. Grátis para Windows.', product: 'Produto', help: 'Ajuda', legal: 'Legal', platforms: 'Plataformas', email: 'E-mail', privacy: 'Política de Privacidade', terms: 'Termos de Uso',
+  footer: { tagline: 'Clipes com IA para criadores, feitos no seu computador. Para Windows. Hoje é grátis.', product: 'Produto', help: 'Ajuda', legal: 'Legal', platforms: 'Plataformas', email: 'E-mail', privacy: 'Política de Privacidade', terms: 'Termos de Uso',
     rights: 'O AI Clipper é um produto independente, sem vínculo, apoio ou patrocínio do TikTok, YouTube, Google, Meta, Twitch, X, Telegram ou Discord. As marcas pertencem aos seus donos.' },
   home: {
     title: 'AI Clipper: cortes de lives e vídeos com IA',
@@ -142,8 +148,8 @@ const pt: Dict = {
       ['Monta o vertical', 'Enquadra em 9:16, põe legenda e texto na tela e confere se tem música protegida.'],
       ['Espera por você', 'Nada sai antes do seu sim. Você ajusta o título e marca as contas.'],
     ],
-    screensT: 'Veja por dentro', screensD: 'Arraste para girar e clique numa tela para ampliar. Os nomes dos criadores estão borrados.', pause: 'Parar de girar', play: 'Voltar a girar', zoom: 'Ampliar', close: 'Fechar', prev: 'Telas anteriores', next: 'Próximas telas',
-    screens: [['painel', 'Painel: o que está acontecendo agora'], ['capturar', 'Capturar: lives e vídeos'], ['jobs', 'Processamentos: cada etapa, ao vivo'], ['revisao', 'Revisão: aprove, rejeite ou edite'], ['foco', 'Modo foco: um clipe por vez'], ['publicacoes', 'Publicações: o que saiu e para onde'], ['metricas', 'Métricas: visualizações, curtidas e seguidores por clipe'], ['configurar', 'Configurar: conecte cada plataforma passo a passo'], ['primeiros-passos', 'Primeiros passos: escolhe a IA certa para o seu computador']],
+    screensT: 'Veja por dentro', screensD: 'Arraste para girar e clique numa tela para ampliar. Nomes e números são de exemplo.', pause: 'Parar de girar', play: 'Voltar a girar', zoom: 'Ampliar', close: 'Fechar', prev: 'Telas anteriores', next: 'Próximas telas',
+    screens: [['painel', 'Painel: o que está acontecendo agora'], ['capturar', 'Capturar: lives e vídeos'], ['jobs', 'Processamentos: cada etapa, ao vivo'], ['revisao', 'Revisão: aprove, rejeite ou edite, um por vez'], ['enquadramento', 'Enquadramento: como cada clipe entra na tela do celular'], ['capa', 'Capa: automática ou o momento que você escolher'], ['foco', 'Modo foco: o clipe de perto'], ['criadores', 'Criadores: o que cada um autorizou'], ['publicacoes', 'Publicações: o que saiu e para onde'], ['metricas', 'Métricas: visualizações, curtidas e seguidores por clipe'], ['configurar', 'Configurar: conecte cada plataforma passo a passo'], ['status', 'Status: o que está rodando e o que precisa de atenção'], ['primeiros-passos', 'Primeiros passos: escolhe a IA certa para o seu computador']],
     okT: 'Quem aperta publicar é você', okD: 'Antes de cada envio aparece a lista de contas. O clipe vai só para as que estiverem marcadas. Dá para aprovar pelo computador ou pelo Telegram.',
     okHandle: '@seucanal', okLabel: 'Experimente: contas deste clipe', okBtn: ['Aprovar sem enviar', 'Aprovar e enviar para 1 conta', 'Aprovar e enviar para {n} contas'],
     okDone: ['No app, o clipe ficaria aprovado para você postar à mão.', 'No app, o clipe iria agora para 1 conta. Aqui é só uma demonstração.', 'No app, o clipe iria agora para {n} contas. Aqui é só uma demonstração.'],
@@ -152,7 +158,7 @@ const pt: Dict = {
     pcBl: ['A sua conta do AI Clipper e o histórico em texto', 'As conexões com as plataformas, guardadas com criptografia', 'O envio do clipe aprovado, direto para a plataforma'],
     videoT: 'O AI Clipper em um minuto', videoD: 'A apresentação mostra o caminho da live até o post pronto.', watch: 'Assista à apresentação',
     from: 'Grava de', to: 'Publica em', tell: 'Avisa e aprova por',
-    fromL: ['Lives da Twitch', 'Lives da Kick', 'Vídeos do seu PC'], toL: ['YouTube Shorts', 'TikTok, só privado', 'Instagram Reels', 'Facebook Reels', 'X, postando à mão'], tellL: ['Telegram', 'Discord para suporte'],
+    fromL: ['Lives da Twitch', 'Lives da Kick', 'Vídeos do seu PC'], toL: ['YouTube Shorts', 'TikTok, privado ou à mão', 'Instagram Reels', 'Facebook Reels', 'X, postando à mão'], tellL: ['Telegram', 'Discord para suporte'],
     platMore: 'Como cada plataforma funciona',
     readyT: 'Deixe a próxima live com o Maestro', readySmall: 'Programa em português, inglês e espanhol.',
   },
@@ -161,11 +167,14 @@ const pt: Dict = {
     eyebrow: 'Recursos', h1: 'Tudo entre a live e o post', lead: 'O AI Clipper é um programa para Windows feito para streamers, clipadores e pequenas equipes. Roda no seu computador e usa as suas contas.',
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Capture de qualquer lugar', d: 'Grave lives da Twitch e da Kick na hora (pode começar sozinho quando um criador autorizado entra ao vivo), processe a última transmissão, os clipes mais vistos da Twitch, um link ou um vídeo do computador.', alt: 'tela Capturar' },
-      { img: 'revisao', icon: 'circle-check', t: 'Revise antes de qualquer post', d: 'Cada clipe chega com nota, título, descrição e hashtags sugeridos. Aprove, rejeite, edite o texto, escolha as contas que recebem, ou faça tudo pelo Telegram. Ações em lote resolvem vários de uma vez.', alt: 'tela Revisão' },
+      { img: 'criadores-clipes', icon: 'users', t: 'Do jeito de cada criador', d: 'Escolha quantos clipes quer de cada canal e para onde eles vão. Anote os apelidos e nomes de jogos que a legenda costuma errar, e as próximas transcrições acertam mais.', alt: 'tela Criadores' },
+      { img: 'revisao', icon: 'circle-check', t: 'Revise antes de qualquer post', d: 'Cada clipe chega com nota, título, descrição e hashtags sugeridos. Aprove, rejeite, edite o texto, escolha as contas que recebem, ou faça tudo pelo Telegram. Antes de aprovar, o app mostra como o vídeo vai sair em cada conta. Ações em lote resolvem vários de uma vez.', alt: 'tela Revisão' },
+      { img: 'enquadramento', icon: 'layout', t: 'O enquadramento certo no celular', d: 'Escolha como cada clipe novo entra na tela, antes de aprovar: o jogo inteiro no centro, ampliado, com a câmera em cima e o jogo inteiro embaixo, ou com o jogo cortado para ocupar a tela toda. O app refaz o vídeo a partir do trecho original.', alt: 'opções de Enquadramento na Revisão' },
+      { img: 'capa', icon: 'image', t: 'A capa que você quer', d: 'O app escolhe um quadro nítido, ou você marca o momento em cada conta. Também dá para guardar uma imagem sua como capa fixa: o YouTube e o Facebook usam essa imagem e, no Instagram, se você ligar, ela aparece por um instante no fim do vídeo. No TikTok, a capa é sempre um momento do clipe.', alt: 'menu Capa na Revisão' },
       { img: 'metricas', icon: 'chart-column', t: 'Aprenda o que funciona', d: 'Visualizações, curtidas e comentários dos clipes publicados voltam para Métricas. O juiz de IA aprende com as suas decisões e com os resultados reais.', alt: 'tela Métricas' },
-      { img: 'painel', icon: 'layout-dashboard', t: 'Saiba sempre o que está acontecendo', d: 'O painel mostra o que está gravando, processando e esperando você, além das contas conectadas e do espaço em disco. A tela Status confere cada serviço.', alt: 'Painel' },
+      { img: 'painel', icon: 'layout-dashboard', t: 'Saiba sempre o que está acontecendo', d: 'O painel mostra o que está gravando, processando e esperando você, além das contas conectadas e do espaço em disco. A tela Status confere cada serviço e mostra o que está rodando no seu computador, com a memória de cada parte.', alt: 'Painel' },
     ],
-    blurred: 'nomes de criadores borrados',
+    blurred: 'nomes e números de exemplo',
     aiT: 'A IA por trás',
     ai: [
       { icon: 'mic', t: 'Fala em texto', d: 'O Whisper transcreve o que foi dito, na sua placa ou processador.' },
@@ -179,7 +188,7 @@ const pt: Dict = {
     plReady: 'Conexão pronta', plKey: 'Chave própria',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publica os clipes aprovados com o título, a descrição e as tags que você escolheu, e lê as visualizações para Métricas.', ready: 'Espera a aprovação do Google. Até lá, use a sua chave ou poste à mão.', key: 'Funciona hoje, com um projeto grátis seu no Google Cloud, e o vídeo pode sair público. No login, o Google avisa que o app não foi verificado: é esperado, porque o projeto é seu. Com o projeto em modo de teste, o login vence a cada 7 dias; depois de publicar o projeto, não vence mais assim.' },
-      { n: 'TikTok', d: 'Você entra com a sua conta do TikTok (Login Kit). O app mostra o nome e a foto da conta e só envia um clipe pela Content Posting API depois da sua aprovação. Dá para desconectar quando quiser.', ready: 'Funciona, sem chave. Por enquanto, o vídeo só sai privado: até o TikTok fazer a auditoria do app, ele exige vídeo privado e perfil privado, e aceita até 5 pessoas por dia no total.', key: 'Opcional, com um app seu no TikTok for Developers. A regra é a mesma: só privado, até o TikTok fazer a auditoria do seu app.' },
+      { n: 'TikTok', d: 'Você entra com a sua conta do TikTok (Login Kit). O app mostra o nome e a foto da conta e só envia um clipe pela Content Posting API depois da sua aprovação. Dá para desconectar quando quiser.', ready: 'Funciona, sem chave. Por enquanto, o vídeo só sai privado: até o TikTok fazer a auditoria do app, ele exige vídeo privado e perfil privado, e aceita até 5 pessoas por dia no total. Para sair público, poste à mão: o app baixa o vídeo, copia o texto e abre o TikTok.', key: 'Opcional, com um app seu no TikTok for Developers. A regra é a mesma: só privado, até o TikTok fazer a auditoria do seu app.' },
       { n: 'Instagram e Facebook', d: 'Reels publicados na sua conta profissional e na sua Página, com visualizações, curtidas e comentários em Métricas.', ready: 'Ainda não existe. Dá para postar à mão: o app baixa o vídeo, copia o texto e abre a Meta.', key: 'Funciona hoje, com um app grátis que você cria na Meta. O Instagram precisa ser conta profissional e estar ligado a uma Página. Deixe o seu app da Meta no modo Ao vivo: em desenvolvimento, só quem tem função nele vê os posts. No Facebook, o Reel vai de 3 a 90 segundos.' },
       { n: 'Twitch e Kick', d: 'Grava lives e clipes dos criadores que autorizaram você.', ready: 'Funciona, sem chave: basta o link do canal.', key: 'Não precisa. Na Twitch, dá para usar a sua se preferir.' },
       { n: 'X', d: 'Poste à mão com um clique, de graça.', ready: '', key: 'Opcional e paga: para o app postar por você, o X cobra cada post direto de você.' },
@@ -189,7 +198,7 @@ const pt: Dict = {
   },
   download: {
     title: 'Baixar o AI Clipper para Windows, grátis', meta: 'Baixe o AI Clipper para Windows: instalador grátis com atualização automática.',
-    h1: 'Baixe o AI Clipper', lead: 'Grátis para Windows. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', notes: 'Novidades',
+    h1: 'Baixe o AI Clipper', lead: 'Para Windows. Hoje é grátis. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', freeNote: 'Alguns recursos podem virar pagos no futuro, sempre com aviso antes.', freeMore: 'Como funciona', notes: 'Novidades',
     pausedT: 'Os cadastros estão pausados.', paused: 'O AI Clipper pede uma conta para abrir, e novas contas só no lançamento oficial. Se você já tem conta, baixe e entre normalmente. Acompanhe as novidades no',
     small: 'Atualizações assinadas. O instalador tem uns 3 MB e baixa os modelos de IA durante a instalação.',
     startT: 'Primeiros passos', reqT: 'Requisitos',
@@ -214,7 +223,9 @@ const pt: Dict = {
     emailT: 'E-mail', emailD: 'Pedidos de privacidade e qualquer outro assunto. Respondemos em até 15 dias.',
     faqT: 'Perguntas frequentes',
     faq: [
-      ['O AI Clipper é grátis?', 'Sim. O app é grátis. Algumas plataformas ou provedores de IA que você escolher conectar podem ter limites ou custos próprios.'],
+      ['O AI Clipper é grátis?', `Hoje, sim: não cobramos nada. Por causa do custo de manter o serviço, alguns recursos podem virar pagos no futuro. Se isso acontecer, avisamos com pelo menos ${PAID_NOTICE_DAYS} dias de antecedência, nada é cobrado sem você escolher pagar e o que você já criou continua seu. Plataformas e provedores de IA que você conectar podem ter custos próprios.`],
+      ['Preciso de uma conta?', 'Sim, a partir da versão 1.16. Você entra com e-mail, Google ou Discord e precisa ter 18 anos ou mais. A conta guarda suas listas, ajustes e histórico em texto, que vão com você para um computador novo. Os vídeos ficam no seu PC, e sem internet o app continua funcionando.'],
+      ['Fechei a janela e ele continua rodando. É normal?', 'Sim. O X só esconde a janela perto do relógio, para a gravação e o processamento não pararem. Para desligar tudo, use o botão de energia no pé do menu do app. Em Status, a lista O que está rodando explica cada programa aberto.'],
       ['O AI Clipper vê meus vídeos ou contas?', 'Seus vídeos, não: ficam no seu computador e vão direto para as plataformas. Nosso servidor guarda a sua conta do AI Clipper, as conexões feitas sem chaves (criptografadas) e fatos públicos sobre os canais que você clipa, sem o seu nome nem o seu e-mail: no lugar fica só um código embaralhado. O Suporte vê o que você mandar para ele. Os detalhes estão na Política de Privacidade.'],
       ['Como desconecto o TikTok ou outra conta?', 'Abra Painel → Plataformas no app e clique em Desconectar. Você também pode tirar o acesso do app nas configurações de segurança de cada plataforma.'],
       ['Como apago meus dados?', 'Apague clipes e vídeos dentro do app, ou desinstale e remova a pasta. Apague a conta em Minha conta. Para dados enviados ao Suporte, mande um e-mail e apagamos em até 15 dias.'],
@@ -225,10 +236,10 @@ const pt: Dict = {
 
 const es: Dict = {
   htmlLang: 'es',
-  meta: 'AI Clipper encuentra los mejores momentos de tus directos y videos en tu PC, hace clips verticales con subtítulos y los publica cuando apruebas. Gratis para Windows.',
+  meta: 'AI Clipper encuentra los mejores momentos de tus directos y videos en tu PC, hace clips verticales con subtítulos y los publica cuando apruebas. Para Windows. Hoy es gratis.',
   ogAlt: 'Maestro, la claqueta mascota de AI Clipper, con unas tijeras en la mano',
   nav: { main: 'Principal', community: 'Comunidad', login: 'Entrar', features: 'Funciones', download: 'Descargar', support: 'Soporte', cta: 'Obtener la app', skip: 'Ir al contenido', home: 'Inicio de AI Clipper', lang: 'Idioma' },
-  footer: { tagline: 'Clips con IA para creadores, hechos en tu propia computadora. Gratis para Windows.', product: 'Producto', help: 'Ayuda', legal: 'Legal', platforms: 'Plataformas', email: 'Correo', privacy: 'Política de Privacidad', terms: 'Términos de Servicio',
+  footer: { tagline: 'Clips con IA para creadores, hechos en tu propia computadora. Para Windows. Hoy es gratis.', product: 'Producto', help: 'Ayuda', legal: 'Legal', platforms: 'Plataformas', email: 'Correo', privacy: 'Política de Privacidad', terms: 'Términos de Servicio',
     rights: 'AI Clipper es un producto independiente, sin afiliación, respaldo ni patrocinio de TikTok, YouTube, Google, Meta, Twitch, X, Telegram o Discord. Las marcas pertenecen a sus dueños.' },
   home: {
     title: 'AI Clipper: clips de directos y videos con IA',
@@ -249,8 +260,8 @@ const es: Dict = {
       ['Arma el vertical', 'Encuadra en 9:16, pone subtítulos y texto en pantalla y revisa si hay música protegida.'],
       ['Te espera', 'Nada sale antes de tu sí. Tú ajustas el título y marcas las cuentas.'],
     ],
-    screensT: 'Míralo por dentro', screensD: 'Arrastra para girar y haz clic en una pantalla para ampliarla. Los nombres de los creadores están difuminados.', pause: 'Dejar de girar', play: 'Volver a girar', zoom: 'Ampliar', close: 'Cerrar', prev: 'Pantallas anteriores', next: 'Pantallas siguientes',
-    screens: [['painel', 'Panel: lo que está pasando ahora'], ['capturar', 'Capturar: directos y videos'], ['jobs', 'Procesos: cada etapa, en vivo'], ['revisao', 'Revisión: aprueba, rechaza o edita'], ['foco', 'Modo enfoque: un clip a la vez'], ['publicacoes', 'Publicaciones: qué salió y a dónde'], ['metricas', 'Métricas: vistas, me gusta y seguidores por clip'], ['configurar', 'Configurar: conecta cada plataforma paso a paso'], ['primeiros-passos', 'Primeros pasos: elige la IA adecuada para tu computadora']],
+    screensT: 'Míralo por dentro', screensD: 'Arrastra para girar y haz clic en una pantalla para ampliarla. Los nombres y los números son de ejemplo.', pause: 'Dejar de girar', play: 'Volver a girar', zoom: 'Ampliar', close: 'Cerrar', prev: 'Pantallas anteriores', next: 'Pantallas siguientes',
+    screens: [['painel', 'Panel: lo que está pasando ahora'], ['capturar', 'Capturar: directos y videos'], ['jobs', 'Procesos: cada etapa, en vivo'], ['revisao', 'Revisión: aprueba, rechaza o edita, uno por uno'], ['enquadramento', 'Encuadre: cómo entra cada clip en la pantalla del celular'], ['capa', 'Portada: automática o el momento que elijas'], ['foco', 'Modo enfoque: el clip de cerca'], ['criadores', 'Creadores: lo que cada uno autorizó'], ['publicacoes', 'Publicaciones: qué salió y a dónde'], ['metricas', 'Métricas: vistas, me gusta y seguidores por clip'], ['configurar', 'Configurar: conecta cada plataforma paso a paso'], ['status', 'Estado: qué se está ejecutando y qué necesita atención'], ['primeiros-passos', 'Primeros pasos: elige la IA adecuada para tu computadora']],
     okT: 'Quien aprieta publicar eres tú', okD: 'Antes de cada envío aparece la lista de cuentas. El clip va solo a las que estén marcadas. Puedes aprobar desde la computadora o desde Telegram.',
     okHandle: '@tucanal', okLabel: 'Pruébalo: cuentas de este clip', okBtn: ['Aprobar sin enviar', 'Aprobar y enviar a 1 cuenta', 'Aprobar y enviar a {n} cuentas'],
     okDone: ['En la app, el clip quedaría aprobado para que lo publiques a mano.', 'En la app, el clip iría ahora a 1 cuenta. Aquí es solo una demostración.', 'En la app, el clip iría ahora a {n} cuentas. Aquí es solo una demostración.'],
@@ -259,7 +270,7 @@ const es: Dict = {
     pcBl: ['Tu cuenta de AI Clipper y el historial en texto', 'Las conexiones con las plataformas, guardadas con cifrado', 'El envío del clip aprobado, directo a la plataforma'],
     videoT: 'AI Clipper en un minuto', videoD: 'La presentación muestra el camino del directo al post terminado. Audio en portugués.', watch: 'Mira la presentación',
     from: 'Graba de', to: 'Publica en', tell: 'Avisa y aprueba por',
-    fromL: ['Directos de Twitch', 'Directos de Kick', 'Videos de tu PC'], toL: ['YouTube Shorts', 'TikTok, solo privado', 'Instagram Reels', 'Facebook Reels', 'X, publicando a mano'], tellL: ['Telegram', 'Discord para soporte'],
+    fromL: ['Directos de Twitch', 'Directos de Kick', 'Videos de tu PC'], toL: ['YouTube Shorts', 'TikTok, privado o a mano', 'Instagram Reels', 'Facebook Reels', 'X, publicando a mano'], tellL: ['Telegram', 'Discord para soporte'],
     platMore: 'Cómo funciona cada plataforma',
     readyT: 'Deja el próximo directo con Maestro', readySmall: 'Programa en español, inglés y portugués.',
   },
@@ -268,11 +279,14 @@ const es: Dict = {
     eyebrow: 'Funciones', h1: 'Todo entre el directo y el post', lead: 'AI Clipper es una app para Windows hecha para streamers, clipeadores y equipos pequeños. Corre en tu computadora y usa tus cuentas.',
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Captura desde cualquier lugar', d: 'Graba directos de Twitch y Kick al momento (puede empezar solo cuando un creador autorizado sale en vivo), procesa la última transmisión, los clips más vistos de Twitch, un enlace o un video de tu computadora.', alt: 'pantalla Capturar' },
-      { img: 'revisao', icon: 'circle-check', t: 'Revisa antes de publicar', d: 'Cada clip llega con puntuación, título, descripción y hashtags sugeridos. Aprueba, rechaza, edita el texto, elige qué cuentas lo reciben o hazlo todo desde Telegram. Las acciones en lote resuelven muchos a la vez.', alt: 'pantalla Revisión' },
+      { img: 'criadores-clipes', icon: 'users', t: 'A la medida de cada creador', d: 'Elige cuántos clips quieres de cada canal y a dónde van. Anota los apodos y nombres de juegos que los subtítulos suelen fallar, y las próximas transcripciones aciertan más.', alt: 'pantalla Creadores' },
+      { img: 'revisao', icon: 'circle-check', t: 'Revisa antes de publicar', d: 'Cada clip llega con puntuación, título, descripción y hashtags sugeridos. Aprueba, rechaza, edita el texto, elige qué cuentas lo reciben o hazlo todo desde Telegram. Antes de aprobar, la app muestra cómo saldrá el video en cada cuenta. Las acciones en lote resuelven muchos a la vez.', alt: 'pantalla Revisión' },
+      { img: 'enquadramento', icon: 'layout', t: 'El encuadre justo para el celular', d: 'Elige cómo entra cada clip nuevo en la pantalla antes de aprobarlo: el juego entero en el centro, ampliado, con la cámara arriba y el juego entero abajo, o con el juego recortado para ocupar toda la pantalla. La app rehace el video a partir del fragmento original.', alt: 'opciones de Encuadre en Revisión' },
+      { img: 'capa', icon: 'image', t: 'La portada que quieres', d: 'La app elige un cuadro nítido, o tú marcas el momento en cada cuenta. También puedes guardar una imagen tuya como portada fija: YouTube y Facebook usan esa imagen y, en Instagram, si lo activas, aparece un instante al final del video. En TikTok, la portada siempre es un momento del clip.', alt: 'menú Portada en Revisión' },
       { img: 'metricas', icon: 'chart-column', t: 'Aprende qué funciona', d: 'Las vistas, likes y comentarios de tus clips publicados vuelven a Métricas. El juez de IA aprende de tus decisiones y de los resultados reales.', alt: 'pantalla Métricas' },
-      { img: 'painel', icon: 'layout-dashboard', t: 'Siempre sabes qué está pasando', d: 'El panel muestra lo que se está grabando, procesando y esperándote, además de tus cuentas conectadas y el espacio en disco. La pantalla Estado revisa cada servicio.', alt: 'Panel' },
+      { img: 'painel', icon: 'layout-dashboard', t: 'Siempre sabes qué está pasando', d: 'El panel muestra lo que se está grabando, procesando y esperándote, además de tus cuentas conectadas y el espacio en disco. La pantalla Estado revisa cada servicio y muestra qué se está ejecutando en tu computadora, con la memoria de cada parte.', alt: 'Panel' },
     ],
-    blurred: 'nombres de creadores difuminados',
+    blurred: 'nombres y números de ejemplo',
     aiT: 'La IA por dentro',
     ai: [
       { icon: 'mic', t: 'Voz a texto', d: 'Whisper transcribe lo que se dijo, en tu tarjeta gráfica o procesador.' },
@@ -286,7 +300,7 @@ const es: Dict = {
     plReady: 'Conexión lista', plKey: 'Clave propia',
     platforms: [
       { n: 'YouTube Shorts', d: 'Publica los clips aprobados con el título, la descripción y las etiquetas que elegiste, y lee las vistas para Métricas.', ready: 'Espera la aprobación de Google. Hasta entonces, usa tu clave o publica a mano.', key: 'Funciona hoy, con un proyecto gratis tuyo en Google Cloud, y el video puede salir público. Al iniciar sesión, Google avisa que la app no está verificada: es normal, porque el proyecto es tuyo. Con el proyecto en modo de prueba, la sesión vence cada 7 días; después de publicarlo, ya no vence así.' },
-      { n: 'TikTok', d: 'Inicias sesión con tu cuenta de TikTok (Login Kit). La app muestra el nombre y la foto de la cuenta y solo sube un clip con la Content Posting API después de que lo apruebes. Puedes desconectarla cuando quieras.', ready: 'Funciona, sin clave. Por ahora, el video solo sale privado: hasta que TikTok haga la auditoría de la app, exige video privado y cuenta privada, y acepta hasta 5 personas al día en total.', key: 'Opcional, con una app tuya en TikTok for Developers. La regla es la misma: solo privado, hasta que TikTok haga la auditoría de tu app.' },
+      { n: 'TikTok', d: 'Inicias sesión con tu cuenta de TikTok (Login Kit). La app muestra el nombre y la foto de la cuenta y solo sube un clip con la Content Posting API después de que lo apruebes. Puedes desconectarla cuando quieras.', ready: 'Funciona, sin clave. Por ahora, el video solo sale privado: hasta que TikTok haga la auditoría de la app, exige video privado y cuenta privada, y acepta hasta 5 personas al día en total. Para que salga público, publica a mano: la app descarga el video, copia el texto y abre TikTok.', key: 'Opcional, con una app tuya en TikTok for Developers. La regla es la misma: solo privado, hasta que TikTok haga la auditoría de tu app.' },
       { n: 'Instagram y Facebook', d: 'Reels publicados en tu cuenta profesional y tu Página, con vistas, likes y comentarios en Métricas.', ready: 'Todavía no existe. Puedes publicar a mano: la app descarga el video, copia el texto y abre Meta.', key: 'Funciona hoy, con una app gratis que creas en Meta. Tu Instagram debe ser una cuenta profesional y estar vinculado a una Página. Deja tu app de Meta en modo activo (Live): en desarrollo, solo quienes tienen un rol en ella ven las publicaciones. En Facebook, el Reel va de 3 a 90 segundos.' },
       { n: 'Twitch y Kick', d: 'Graba directos y clips de los creadores que te autorizaron.', ready: 'Funciona, sin clave: basta con el enlace del canal.', key: 'No hace falta. En Twitch, puedes usar la tuya si prefieres.' },
       { n: 'X', d: 'Publica a mano con un clic, gratis.', ready: '', key: 'Opcional y de pago: para que la app publique por ti, X te cobra cada publicación directamente.' },
@@ -296,7 +310,7 @@ const es: Dict = {
   },
   download: {
     title: 'Descargar AI Clipper para Windows, gratis', meta: 'Descarga AI Clipper para Windows: instalador gratis con actualizaciones automáticas.',
-    h1: 'Descarga AI Clipper', lead: 'Gratis para Windows. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', notes: 'Novedades',
+    h1: 'Descarga AI Clipper', lead: 'Para Windows. Hoy es gratis. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', freeNote: 'Algunas funciones pueden pasar a ser de pago en el futuro, siempre con aviso previo.', freeMore: 'Cómo funciona', notes: 'Novedades',
     pausedT: 'Los registros están en pausa.', paused: 'AI Clipper pide una cuenta para abrirse, y las cuentas nuevas llegarán con el lanzamiento oficial. Si ya tienes cuenta, descarga y entra como siempre. Sigue las novedades en',
     small: 'Actualizaciones firmadas. El instalador pesa unos 3 MB y descarga los modelos de IA durante la instalación.',
     startT: 'Primeros pasos', reqT: 'Requisitos',
@@ -321,7 +335,9 @@ const es: Dict = {
     emailT: 'Correo', emailD: 'Solicitudes de privacidad y cualquier otro tema. Respondemos en un máximo de 15 días.',
     faqT: 'Preguntas frecuentes',
     faq: [
-      ['¿AI Clipper es gratis?', 'Sí. La app es gratis. Algunas plataformas o proveedores de IA que elijas conectar pueden tener sus propios límites o costos.'],
+      ['¿AI Clipper es gratis?', `Hoy, sí: no cobramos nada. Por el costo de mantener el servicio, algunas funciones pueden pasar a ser de pago en el futuro. Si eso ocurre, avisamos con al menos ${PAID_NOTICE_DAYS} días de anticipación, no se cobra nada sin que elijas pagar y lo que ya creaste sigue siendo tuyo. Las plataformas y los proveedores de IA que conectes pueden tener costos propios.`],
+      ['¿Necesito una cuenta?', 'Sí, desde la versión 1.16. Entras con correo, Google o Discord y debes tener 18 años o más. La cuenta guarda tus listas, ajustes e historial en texto, que van contigo a una computadora nueva. Los videos se quedan en tu PC, y sin internet la app sigue funcionando.'],
+      ['Cerré la ventana y sigue funcionando. ¿Es normal?', 'Sí. La X solo oculta la ventana junto al reloj, para que la grabación y el procesamiento no se detengan. Para apagar todo, usa el botón de encendido al pie del menú de la app. En Estado, la lista Qué se está ejecutando explica cada programa abierto.'],
       ['¿AI Clipper ve mis videos o cuentas?', 'Tus videos, no: se quedan en tu computadora y van directo a las plataformas. Nuestro servidor guarda tu cuenta de AI Clipper, las conexiones hechas sin claves (cifradas) y hechos públicos sobre los canales de los que haces clips, sin tu nombre ni tu correo: en su lugar queda solo un código hecho con una clave secreta. Soporte ve lo que le envías. Los detalles están en la Política de Privacidad.'],
       ['¿Cómo desconecto TikTok u otra cuenta?', 'Abre Panel → Plataformas en la app y haz clic en Desconectar. También puedes quitar el acceso de la app en la configuración de seguridad de cada plataforma.'],
       ['¿Cómo borro mis datos?', 'Borra clips y videos dentro de la app, o desinstálala y elimina su carpeta. Borra la cuenta en Mi cuenta. Para datos enviados a Soporte, escríbenos y los borramos en un máximo de 15 días.'],
