@@ -3,14 +3,13 @@ import Layout from '../layouts/Layout.astro'
 import Icon from '../components/Icon.astro'
 import Maestro from '../components/Maestro.astro'
 import { DISCORD, latest, needsAccount, REPO, SIGNUP_PAUSED } from '../data'
-import { T, type Lang } from '../i18n'
+import { T, href, type Lang } from '../i18n'
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const t = T[lang].download
 const f = T[lang].footer
 const v = await latest()
 const paused = SIGNUP_PAUSED && needsAccount(v.version)
-const sfx = lang === 'en' ? '' : `#${lang}`
 ---
 <Layout title={t.title} description={t.meta} page="download" lang={lang} path="/download">
   <section class="bg-violet text-white">
@@ -43,7 +42,7 @@ const sfx = lang === 'en' ? '' : `#${lang}`
       <dl data-cascata="sobe" class="mt-9">
         {t.req.map(([k, d]) => <div class="grid gap-x-10 gap-y-1 border-t border-rule py-4 text-lg leading-snug sm:grid-cols-[1fr_2.5fr]"><dt class="font-bold">{k}</dt><dd>{d}</dd></div>)}
       </dl>
-      <p class="mt-6 text-[1.06rem]">{t.agreeA} <a class="link" href={'/terms' + sfx}>{f.terms}</a> {t.and} <a class="link" href={'/privacy' + sfx}>{f.privacy}</a>.</p>
+      <p class="mt-6 text-[1.06rem]">{t.agreeA} <a class="link" href={href(lang, '/terms')}>{f.terms}</a> {t.and} <a class="link" href={href(lang, '/privacy')}>{f.privacy}</a>.</p>
     </div>
   </section>
 </Layout>

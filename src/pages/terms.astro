@@ -1,8 +1,4 @@
 ---
-import Legal from '../layouts/Legal.astro'
-import en from '../legal/terms-en.html?raw'
-import pt from '../legal/terms-pt.html?raw'
-import es from '../legal/terms-es.html?raw'
+import V from '../views/Terms.astro'
 ---
-<Legal title="AI Clipper Terms of Service" {en} {pt} {es} ptTitle="Termos de Uso do AI Clipper (português)" esTitle="Términos de Servicio de AI Clipper (español)"
-  description="AI Clipper Terms of Service: the rules for using the AI Clipper desktop app, account and website." />
+<V lang="en" />
