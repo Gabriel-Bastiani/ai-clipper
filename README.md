@@ -15,6 +15,7 @@ Este repositório guarda o site público do AI Clipper (páginas, Política de P
 - Grava lives da Twitch e da Kick na hora, pega a última live, clipes da Twitch, links e vídeos do computador.
 - A IA roda no seu PC: transcreve a fala, lê o chat e os picos de áudio e escolhe os melhores momentos.
 - Gera clipes 9:16 com legenda, texto chamativo, título, descrição e hashtags. Detecta e tira música protegida.
+- Quatro enquadramentos, com escolha por clipe: jogo inteiro, ampliado ou com a câmera em cima.
 - Capa automática, no momento que você escolher ou com uma imagem fixa por conta (YouTube e Facebook).
 - Nada é publicado sem a sua aprovação, no app ou pelo Telegram.
 - Métricas dos clipes publicados voltam para o app, e o juiz de IA aprende com elas.
