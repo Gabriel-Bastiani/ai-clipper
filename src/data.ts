@@ -3,7 +3,9 @@ export const REPO = 'https://github.com/Gabriel-Bastiani/ai-clipper-download'
 export const DISCORD = 'https://discord.gg/NE6Q4MVpvD'
 export const EMAIL = 'contatogabrielvalverde@gmail.com'
 /** Data dos Termos e da Privacidade: tem que ser igual ao TERMS_VERSION do servidor de contas. */
-export const LEGAL_DATE = '2026-12-24'
+export const LEGAL_DATE = '2026-12-26'
+/** Dias de aviso antes de um recurso gratuito virar pago. Aparece nos Termos (item 9) e na pergunta "É grátis?", nos 3 idiomas. */
+export const PAID_NOTICE_DAYS = 30
 
 /** Versão atual, lida do feed público de atualizações na hora do build. */
 export async function latest(): Promise<{ version: string; exe: string; date: string }> {
@@ -16,8 +18,8 @@ export async function latest(): Promise<{ version: string; exe: string; date: st
   }
 }
 
-/** Cadastros pausados até o lançamento oficial (chave signup_open do servidor de contas). Ao abrir, troque para false. */
-export const SIGNUP_PAUSED = true
+/** Aviso de cadastros pausados na página de download. Desligado: o cadastro fica aberto na 1.16.0. Só ligar junto com a chave signup_open do servidor de contas. */
+export const SIGNUP_PAUSED: boolean = false
 /** A conta só é exigida da 1.16.0 em diante: antes disso, o aviso de cadastros não aparece. */
 export function needsAccount(version: string) {
   const [a, b] = version.split('.').map(Number)

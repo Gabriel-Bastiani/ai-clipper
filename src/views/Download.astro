@@ -22,7 +22,8 @@ const paused = SIGNUP_PAUSED && needsAccount(v.version)
           <a href={v.exe} class="btn btn-white"><Icon name="download" />{t.btn}{v.version && ` (${v.version})`}</a>
           <a href={`${REPO}/releases`} class="btn btn-line" rel="noopener">{t.notes}</a>
         </div>
-        <p class="mt-4 text-[#f1edff]">{t.small}</p>
+        <p class="mt-4 text-[#f1edff]">{t.freeNote} <a class="link" href={href(lang, '/terms') + '#pricing'}>{t.freeMore}</a></p>
+        <p class="mt-2 text-[#f1edff]">{t.small}</p>
       </div>
       <Maestro alt="Maestro" class="mx-auto hidden w-full max-w-[400px] lg:block" />
     </div>
