@@ -12,12 +12,13 @@ Este repositório guarda o site público do AI Clipper (páginas, Política de P
 
 ## O que o AI Clipper faz
 
-- Grava lives da Twitch e da Kick na hora, pega a última live, clipes da Twitch, links e vídeos do computador.
+- Grava lives da Twitch e da Kick na hora, pega a última live, os clipes mais vistos do canal, links e vídeos do computador.
 - A IA roda no seu PC: transcreve a fala, lê o chat e os picos de áudio e escolhe os melhores momentos.
 - Gera clipes 9:16 com legenda, texto chamativo, título, descrição e hashtags. Detecta e tira música protegida.
 - Quatro enquadramentos, com escolha por clipe: jogo inteiro, ampliado ou com a câmera em cima.
 - Capa automática, no momento que você escolher ou com uma imagem fixa por conta (YouTube e Facebook).
 - Nada é publicado sem a sua aprovação, no app ou pelo Telegram.
+- No TikTok, por enquanto o app só publica em privado; para sair público, ele prepara tudo e você posta à mão.
 - Métricas dos clipes publicados voltam para o app, e o juiz de IA aprende com elas.
 - **Privado de verdade:** vídeos e clipes ficam no seu computador e nunca passam pelo servidor do AI Clipper, que guarda a conta, os seus registros em texto e as conexões feitas sem chaves. O que vai para ele está na Política de Privacidade.
 - Português, English e Español.
