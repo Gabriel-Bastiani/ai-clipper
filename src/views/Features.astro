@@ -43,7 +43,8 @@ const terms = href(lang, '/terms')
       <h2 id="pl" class="h2" data-r="titulo">{t.plT}</h2>
       <p class="lead mt-5">{t.plD}</p>
       <dl class="mt-9">
-        {t.platforms.map((p) => <div data-r="sobe" class="grid gap-x-10 gap-y-2 border-t border-rule py-6 md:grid-cols-[1fr_2fr]"><dt class="h3">{p.n}</dt><dd class="max-w-[42em] text-lg leading-normal">{p.d}</dd></div>)}
+        {t.platforms.map((p) => <div data-r="sobe" class="grid gap-x-10 gap-y-2 border-t border-rule py-6 md:grid-cols-[1fr_2fr]"><dt class="h3">{p.n}</dt><dd class="max-w-[42em] text-lg leading-normal"><p>{p.d}</p>
+          {[[t.plReady, p.ready], [t.plKey, p.key]].filter(([, x]) => x).map(([h, x]) => <p class="mt-3 grid gap-x-4 sm:grid-cols-[9.5rem_1fr]"><strong class="font-bold">{h}</strong><span>{x}</span></p>)}</dd></div>)}
       </dl>
       <p class="border-t border-rule pt-6 text-lg font-semibold">{t.authA} <a class="link" href={terms}>{t.authB}</a>.</p>
     </div>
