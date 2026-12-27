@@ -27,7 +27,7 @@ const marca = alts && path === '/' && {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', name: 'AI Clipper', url: inicio, publisher: { '@id': `${inicio}#marca` } },
-    { '@type': 'Organization', '@id': `${inicio}#marca`, name: 'AI Clipper', url: inicio, logo: new URL('/icon.png', Astro.site).href, email: EMAIL, sameAs: [DISCORD, REPO] },
+    { '@type': 'Organization', '@id': `${inicio}#marca`, name: 'AI Clipper', url: inicio, logo: new URL('/app-icon-1024.png', Astro.site).href, email: EMAIL, sameAs: [DISCORD, REPO] },
   ],
 }
 const year = new Date().getFullYear()
