@@ -3,8 +3,8 @@ import '../styles.css'
 import Icon from '../components/Icon.astro'
 import { COMMUNITY_URL, DISCORD, EMAIL, LOGIN_URL, REPO } from '../data'
 import { T, LANGS, href, type Lang } from '../i18n'
-interface Props { title: string; description?: string; page?: string; lang?: Lang; path?: string; alts?: boolean }
-const { title, page = '', lang = 'en', path = '/', alts = true } = Astro.props
+interface Props { title: string; description?: string; page?: string; lang?: Lang; path?: string }
+const { title, page = '', lang = 'en', path = '/' } = Astro.props
 const t = T[lang]
 const description = Astro.props.description ?? t.meta
 /** Endereço completo fica como está; caminho interno ganha o idioma. */
@@ -17,13 +17,12 @@ const nav = [
   ...(COMMUNITY_URL ? [{ href: to(COMMUNITY_URL), label: t.nav.community, k: 'community' }] : []),
 ]
 const conta = LOGIN_URL && to(LOGIN_URL)
-const legal = lang === 'en' ? '' : `#${lang}`
 // o endereço sem idioma mostra o inglês, mas o oficial dessa página é o de /en
-const url = new URL(alts ? href(lang, path) : Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
+const url = new URL(href(lang, path), Astro.site)
 const LOCALE = { en: 'en_US', pt: 'pt_BR', es: 'es_ES' }
 const inicio = new URL('/', Astro.site).href
 // diz ao Google o nome do site e a marca; só na página inicial
-const marca = alts && path === '/' && {
+const marca = path === '/' && {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', name: 'AI Clipper', url: inicio, publisher: { '@id': `${inicio}#marca` } },
@@ -45,11 +44,11 @@ const cur = LANGS.find((l) => l.k === lang)!
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="canonical" href={url} />
-  {alts && LANGS.map((l) => <link rel="alternate" hreflang={T[l.k].htmlLang} href={new URL(href(l.k, path), Astro.site)} />)}
-  {alts && <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site)} />}
+  {LANGS.map((l) => <link rel="alternate" hreflang={T[l.k].htmlLang} href={new URL(href(l.k, path), Astro.site)} />)}
+  <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site)} />
   <meta property="og:url" content={url} />
   <meta property="og:locale" content={LOCALE[lang]} />
-  {alts && LANGS.filter((l) => l.k !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l.k]} />)}
+  {LANGS.filter((l) => l.k !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l.k]} />)}
   <meta property="og:site_name" content="AI Clipper" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -105,7 +104,7 @@ const cur = LANGS.find((l) => l.k === lang)!
       <div><h2 class="font-bold text-white">{t.footer.help}</h2>
         <ul class="mt-2"><li><a href={href(lang, '/support')}>{t.nav.support}</a></li><li><a href={DISCORD} rel="noopener">Discord</a></li><li><a href={`mailto:${EMAIL}`}>{t.footer.email}</a></li>{COMMUNITY_URL && <li><a href={to(COMMUNITY_URL)}>{t.nav.community}</a></li>}</ul></div>
       <div><h2 class="font-bold text-white">{t.footer.legal}</h2>
-        <ul class="mt-2"><li><a href={'/privacy' + legal}>{t.footer.privacy}</a></li><li><a href={'/terms' + legal}>{t.footer.terms}</a></li></ul></div>
+        <ul class="mt-2"><li><a href={href(lang, '/privacy')}>{t.footer.privacy}</a></li><li><a href={href(lang, '/terms')}>{t.footer.terms}</a></li></ul></div>
     </div>
     <p class="wrap pb-10 text-sm leading-relaxed text-dim">© {year} AI Clipper. {t.footer.rights}</p>
   </footer>

@@ -1,0 +1,15 @@
+---
+import Legal from '../layouts/Legal.astro'
+import en from '../legal/privacy-en.html?raw'
+import pt from '../legal/privacy-pt.html?raw'
+import es from '../legal/privacy-es.html?raw'
+import type { Lang } from '../i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const t = {
+  en: { title: 'AI Clipper Privacy Policy', description: 'AI Clipper Privacy Policy: what stays on your computer, what the AI Clipper account server stores, data from TikTok, YouTube and other connected platforms, and your rights.' },
+  pt: { title: 'Política de Privacidade do AI Clipper', description: 'Política de Privacidade do AI Clipper: o que fica no seu computador, o que o servidor da conta guarda, os dados do TikTok, do YouTube e das outras plataformas conectadas, e os seus direitos.' },
+  es: { title: 'Política de Privacidad de AI Clipper', description: 'Política de Privacidad de AI Clipper: qué se queda en tu computadora, qué guarda el servidor de la cuenta, los datos de TikTok, YouTube y las demás plataformas conectadas, y tus derechos.' },
+}[lang]
+---
+<Legal lang={lang} path="/privacy" {...t} html={{ en, pt, es }[lang]} />

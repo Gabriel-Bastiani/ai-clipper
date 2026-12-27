@@ -28,8 +28,8 @@ Prints da versão 1.15, com os nomes dos criadores borrados.
 
 ## Políticas
 
-- [Política de Privacidade](https://www.aiclipper.com.br/privacy) (inglês e português)
-- [Termos de Uso](https://www.aiclipper.com.br/terms) (inglês e português)
+- [Política de Privacidade](https://www.aiclipper.com.br/pt/privacy)
+- [Termos de Uso](https://www.aiclipper.com.br/pt/terms)
 - [Licença de uso do programa (EULA)](https://github.com/Gabriel-Bastiani/ai-clipper-download/blob/main/LICENSE.txt)
 - [Segurança: como relatar um problema](SECURITY.md)
 - Contato: contatogabrielvalverde@gmail.com
@@ -58,4 +58,4 @@ AI Clipper cuts live streams and videos into vertical clips with AI, entirely on
 
 ### Español
 
-AI Clipper corta directos y vídeos en clips verticales con IA, todo en tu ordenador. Tú revisas y apruebas; publica en tus propias cuentas de YouTube, TikTok, Instagram y Facebook. Este repositorio guarda el sitio público: https://www.aiclipper.com.br/es/. **[Descargar para Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)**. Políticas: [Privacidad](https://www.aiclipper.com.br/privacy), [Términos](https://www.aiclipper.com.br/terms), [Seguridad](SECURITY.md). Todos los derechos reservados: mira [LICENSE.txt](LICENSE.txt).
+AI Clipper corta directos y vídeos en clips verticales con IA, todo en tu ordenador. Tú revisas y apruebas; publica en tus propias cuentas de YouTube, TikTok, Instagram y Facebook. Este repositorio guarda el sitio público: https://www.aiclipper.com.br/es/. **[Descargar para Windows](https://github.com/Gabriel-Bastiani/ai-clipper-download/releases/latest)**. Políticas: [Privacidad](https://www.aiclipper.com.br/es/privacy), [Términos](https://www.aiclipper.com.br/es/terms), [Seguridad](SECURITY.md). Todos los derechos reservados: mira [LICENSE.txt](LICENSE.txt).
