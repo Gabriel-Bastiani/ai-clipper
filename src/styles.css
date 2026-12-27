@@ -157,3 +157,18 @@ button { cursor: pointer; }
 /* e nunca passa para a parte de baixo */
 .abertura { overflow: clip; }
 @keyframes abre { from { clip-path: inset(0 0 105% 0); transform: translateY(.55em); } to { clip-path: inset(-15% -5% -25% -5%); transform: none; } }
+
+/* Carinha do Maestro (logo): só pisca, mexe a boca e abre e fecha a claquete de vez em quando.
+   O alinhamento é pelo corpo da claquete (a barra aberta puxa o centro para cima). Parada com "reduzir movimento". */
+.rm{display:block;flex:none;height:2.5rem;width:auto;overflow:visible;transform:translateY(-20%)}
+.rm .rm-top,.rm .rm-olho,.rm .rm-boca{transform-box:view-box;transform-origin:0 0}
+.rm-anim .rm-top{animation:rm-clap 13.7s ease-in-out 2s infinite}
+.rm-anim .rm-e{animation:rm-pisca-e 5.3s ease-in-out 1s infinite}
+.rm-anim .rm-d{animation:rm-pisca-d 5.3s ease-in-out 1s infinite}
+.rm-anim .rm-boca{animation:rm-fala 9.1s ease-in-out 4s infinite}
+@keyframes rm-clap{0%,90%,100%{transform:translate(233px,442px) rotate(0) translate(-233px,-442px)}93%,95.5%{transform:translate(233px,442px) rotate(16.6deg) translate(-233px,-442px)}98%{transform:translate(233px,442px) rotate(-3deg) translate(-233px,-442px)}}
+@keyframes rm-pisca-e{0%,92%,100%{transform:translate(432px,795px) scaleY(1) translate(-432px,-795px)}95%{transform:translate(432px,795px) scaleY(.08) translate(-432px,-795px)}}
+@keyframes rm-pisca-d{0%,92%,100%{transform:translate(824px,795px) scaleY(1) translate(-824px,-795px)}95%{transform:translate(824px,795px) scaleY(.08) translate(-824px,-795px)}}
+@keyframes rm-fala{0%,58%,100%{transform:translate(626px,880px) scaleY(1) translate(-626px,-880px)}62%,70%{transform:translate(626px,880px) scaleY(.5) translate(-626px,-880px)}66%,74%{transform:translate(626px,880px) scaleY(1) translate(-626px,-880px)}}
+@media (prefers-reduced-motion:reduce){.rm-anim .rm-top,.rm-anim .rm-e,.rm-anim .rm-d,.rm-anim .rm-boca{animation:none!important}}
+.rm.rm-solto{transform:none}

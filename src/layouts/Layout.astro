@@ -1,6 +1,7 @@
 ---
 import '../styles.css'
 import Icon from '../components/Icon.astro'
+import Rosto from '../components/Rosto.astro'
 import { COMMUNITY_URL, DISCORD, EMAIL, LOGIN_URL, REPO } from '../data'
 import { T, LANGS, href, type Lang } from '../i18n'
 interface Props { title: string; description?: string; page?: string; lang?: Lang; path?: string }
@@ -66,7 +67,7 @@ const cur = LANGS.find((l) => l.k === lang)!
   <header class="top sticky top-0 z-40">
     <div class="wrap flex h-[4.5rem] items-center gap-3 md:gap-4 lg:gap-6">
       <a href={href(lang)} class="mr-auto flex items-center gap-3 text-[1.15rem] font-bold !no-underline" aria-label={t.nav.home}>
-        <img src="/icon.png" alt="" width="38" height="38" class="rounded-[10px]" />
+        <Rosto anima class="h-[2.4rem]" />
         <span class="whitespace-nowrap max-[359px]:hidden">AI Clipper</span>
       </a>
       <nav aria-label={t.nav.main} class="hidden gap-4 md:flex lg:gap-6">
@@ -96,7 +97,7 @@ const cur = LANGS.find((l) => l.k === lang)!
   <footer class="foot bg-ink text-lilac">
     <div class="wrap grid grid-cols-2 gap-x-6 gap-y-9 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
       <div class="col-span-2 md:col-span-1">
-        <a href={href(lang)} class="inline-flex items-center gap-3 font-bold text-white !no-underline"><img src="/icon.png" alt="" width="32" height="32" class="rounded-lg" />AI Clipper</a>
+        <a href={href(lang)} class="inline-flex items-center gap-3 font-bold text-white !no-underline"><Rosto class="!h-8" />AI Clipper</a>
         <p class="mt-3 max-w-xs">{t.footer.tagline}</p>
       </div>
       <div><h2 class="font-bold text-white">{t.footer.product}</h2>
