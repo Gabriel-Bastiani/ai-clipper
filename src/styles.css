@@ -106,11 +106,12 @@ button { cursor: pointer; }
 
 /* Apresentação: o vídeo fica num celular de borda clara, com uma luz branca fraca atrás que respira devagar */
 .palco video { box-shadow: 0 0 0 7px #0a0616, 0 0 0 9px rgb(255 255 255 / .5), 0 0 22px 2px rgb(255 255 255 / .1); }
-/* botão redondo: cabe no vão da capa, entre o texto e o clipe */
+/* botão redondo: no vão da capa deitada, entre o texto e o clipe; na capa em pé, abaixo do piloto, sem cobrir o rosto */
 .tocar { position: relative; display: grid; place-items: center; width: clamp(56px, 8vw, 92px); aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--color-ink); box-shadow: 0 10px 30px rgb(0 0 0 / .45); transition: transform .2s; }
 .tocar .icon { width: 44%; height: 44%; margin-left: 7%; }
 .tocar svg { width: 100%; height: 100%; fill: currentColor; }
 #play:hover .tocar { transform: scale(1.07); }
+@media (max-width: 639.98px) { .tocar { top: 19.5%; } }
 .palco::before { content: ""; position: absolute; inset: -14% -8%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / .08), rgb(168 145 255 / .06) 55%, transparent); }
 @media (prefers-reduced-motion: no-preference) { .palco::before { animation: respira 6s ease-in-out infinite alternate; } }
 @keyframes respira { from { opacity: .65; } to { opacity: 1; } }
