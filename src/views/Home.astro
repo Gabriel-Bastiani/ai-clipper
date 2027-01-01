@@ -147,11 +147,14 @@ const bars = Array.from({ length: 90 }, (_, k) => {
   </section>
 
   <section class="overflow-clip bg-ink text-white">
-    <div class="wrap band grid items-center gap-x-16 gap-y-12 md:grid-cols-[1.3fr_1fr]">
-      <div><h2 class="h2" data-r="titulo">{t.videoT}</h2><p class="lead mt-5 text-lilac" data-r="sobe">{t.videoD}</p></div>
-      <div data-r="gira" class="palco relative mx-auto w-full max-w-[320px]">
-        <video id="pitch" class="relative aspect-[9/16] w-full rounded-[26px] bg-black object-contain" preload="none" poster="/media/pitch-poster.jpg" playsinline><source src="/media/ai-clipper.mp4" type="video/mp4" /></video>
-        <button id="play" type="button" class="absolute inset-0 flex items-center justify-center rounded-[26px]"><span class="btn btn-white shadow-xl"><Icon name="play" />{t.watch}</span></button>
+    <div class="wrap band">
+      <div class="max-w-[46rem]"><h2 class="h2" data-r="titulo">{t.videoT}</h2><p class="lead mt-5 text-lilac" data-r="sobe">{t.videoD}</p></div>
+      <div data-r="cresce" class="palco relative mt-[clamp(28px,4vw,52px)] max-sm:mx-auto max-sm:max-w-[340px]">
+        <video id="pitch" class="relative aspect-video w-full rounded-[clamp(16px,2vw,26px)] bg-black object-contain max-sm:aspect-[9/16]" preload="none" playsinline data-deitado="/media/ai-clipper.mp4" data-em-pe="/media/ai-clipper-vertical.mp4"></video>
+        <button id="play" type="button" aria-label={t.watch} class="absolute inset-0 flex items-center justify-center overflow-hidden rounded-[clamp(16px,2vw,26px)]">
+          <picture class="absolute inset-0"><source media="(max-width: 639.98px)" srcset="/media/pitch-poster-vertical.jpg" /><img src="/media/pitch-poster.jpg" alt="" loading="lazy" class="h-full w-full object-cover" /></picture>
+          <span class="tocar"><Icon name="play" /></span>
+        </button>
       </div>
     </div>
   </section>
@@ -205,6 +208,13 @@ const bars = Array.from({ length: 90 }, (_, k) => {
     muda()
     // apresentação
     const video = document.querySelector<HTMLVideoElement>('#pitch')!, play = document.querySelector('#play')!
-    play.addEventListener('click', () => { play.remove(); video.controls = true; video.focus(); video.play() })
+    play.addEventListener('click', () => {
+      // só o vídeo do formato desta tela é baixado, e só agora
+      video.src = (matchMedia('(max-width: 639.98px)').matches ? video.dataset.emPe : video.dataset.deitado)!
+      video.poster = play.querySelector('img')!.currentSrc
+      play.remove(); video.controls = true; video.focus(); video.play().catch(() => {})
+    })
+    // rolou e o vídeo saiu da tela: pausa. Na janelinha flutuante a pessoa escolheu continuar vendo.
+    new IntersectionObserver(([e]) => { if (e.intersectionRatio < 0.25 && document.pictureInPictureElement !== video) video.pause() }, { threshold: [0, 0.25] }).observe(video)
   </script>
 </Layout>
