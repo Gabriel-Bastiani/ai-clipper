@@ -12,7 +12,7 @@ const { updated, here } = {
   es: { updated: 'Última actualización', here: 'En esta página' },
 }[lang]
 const texto = html.replaceAll('%%EMAIL%%', EMAIL).replace(/href="(\/[^"]*)"/g, (_, p) => `href="${href(lang, p)}"`)
-const toc = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
+const toc = [...html.replace(/<\/?mark>/g, '').matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
 ---
 <Layout title={title} description={description} lang={lang} path={path}>
   {/* /privacy e /terms abrem sem desvio do servidor (Google e TikTok conferem esses endereços); quem lê em português ou espanhol segue para a página
