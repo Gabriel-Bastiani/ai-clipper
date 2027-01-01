@@ -38,6 +38,6 @@ const toc = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[
         <ol class="space-y-2 text-text">{toc.map(([id, t]) => <li><a class="hover:underline" href={`#${id}`}>{t}</a></li>)}</ol>
       </div>
     </nav>
-    <article class="legal min-w-0 max-w-[46em]"><Fragment set:html={texto} /></article>
+    <article class="legal min-w-0 max-w-[46em]"><p><mark>Cópia só para leitura: em amarelo, o que muda em relação ao site no ar.</mark></p><Fragment set:html={texto} /></article>
   </div>
 </Layout>

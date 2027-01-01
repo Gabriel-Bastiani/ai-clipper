@@ -174,3 +174,5 @@ button { cursor: pointer; }
 @keyframes rm-fala{0%,58%,100%{transform:translate(626px,880px) scaleY(1) translate(-626px,-880px)}62%,70%{transform:translate(626px,880px) scaleY(.5) translate(-626px,-880px)}66%,74%{transform:translate(626px,880px) scaleY(1) translate(-626px,-880px)}}
 @media (prefers-reduced-motion:reduce){.rm-anim .rm-top,.rm-anim .rm-e,.rm-anim .rm-d,.rm-anim .rm-boca{animation:none!important}}
 .rm.rm-solto{transform:none}
+
+.legal mark { background: #ffe97a; color: inherit; padding: .05em .1em; border-radius: .2em; }
