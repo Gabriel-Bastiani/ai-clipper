@@ -54,7 +54,7 @@ const en = {
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Capture from anywhere', d: 'Record Twitch and Kick lives as they happen (it can start by itself when an authorized creator goes live), process the last broadcast, the most watched Twitch clips, a link or a video from your computer.', alt: 'Capture screen' },
       { img: 'revisao', icon: 'circle-check', t: 'Review before anything is posted', d: 'Each clip arrives with a score, a suggested title, description and hashtags. Approve, reject, edit the text, choose which accounts receive it, or do the same from Telegram. Bulk actions handle many clips at once.', alt: 'Review screen' },
-      { img: 'metricas', icon: 'chart-column', t: 'Learn what works', d: 'Views, likes and comments of your published clips come back to Metrics. The AI judge learns from your decisions and from real results to suggest better clips over time.', alt: 'Metrics screen' },
+      { img: 'metricas', icon: 'chart-column', t: 'Learn what works', d: 'Views, likes and comments of your published clips come back to Metrics. The AI judge learns from your decisions and from real results, except YouTube’s, to suggest better clips over time.', alt: 'Metrics screen' },
       { img: 'painel', icon: 'layout-dashboard', t: 'Always know what is happening', d: 'The dashboard shows what is recording, processing and waiting for you, plus your connected accounts and disk space. A Status screen checks every service.', alt: 'Dashboard screen' },
     ],
     blurred: 'creator names blurred',
@@ -107,7 +107,7 @@ const en = {
     faqT: 'Frequently asked questions',
     faq: [
       ['Is AI Clipper free?', 'Yes. The app is free. Some platforms or AI providers you choose to connect may have their own limits or costs.'],
-      ['Does AI Clipper see my videos or accounts?', 'Your videos, no: they stay on your computer and go straight to the platforms. Our server keeps your AI Clipper account, the encrypted connections you make without keys and public facts about the channels you clip, without your name or email: in their place we keep only a scrambled code. Support sees what you send it. Details are in the Privacy Policy.'],
+      ['Does AI Clipper see my videos or accounts?', 'Your videos, no: they stay on your computer and go straight to the platforms. Our server keeps your AI Clipper account, the encrypted connections you make without keys, your usage data as text (lists, history and post numbers) and public facts about the channels you clip, without your name or email: in their place we keep only a scrambled code. Support sees what you send it. Details are in the Privacy Policy.'],
       ['How do I disconnect TikTok or another account?', 'Open Dashboard → Platforms in the app and click Disconnect. You can also remove the app’s access in the security settings of each platform.'],
       ['How do I delete my data?', 'Delete clips and videos inside the app, or uninstall it and remove its folder. Delete your account under My account. For data sent to Support, email us and we delete it within 15 days.'],
       ['Can I clip any streamer?', 'Only creators who authorized you. A public stream is not an authorization. See the Terms of Service.'],
@@ -162,7 +162,7 @@ const pt: Dict = {
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Capture de qualquer lugar', d: 'Grave lives da Twitch e da Kick na hora (pode começar sozinho quando um criador autorizado entra ao vivo), processe a última transmissão, os clipes mais vistos da Twitch, um link ou um vídeo do computador.', alt: 'tela Capturar' },
       { img: 'revisao', icon: 'circle-check', t: 'Revise antes de qualquer post', d: 'Cada clipe chega com nota, título, descrição e hashtags sugeridos. Aprove, rejeite, edite o texto, escolha as contas que recebem, ou faça tudo pelo Telegram. Ações em lote resolvem vários de uma vez.', alt: 'tela Revisão' },
-      { img: 'metricas', icon: 'chart-column', t: 'Aprenda o que funciona', d: 'Visualizações, curtidas e comentários dos clipes publicados voltam para Métricas. O juiz de IA aprende com as suas decisões e com os resultados reais.', alt: 'tela Métricas' },
+      { img: 'metricas', icon: 'chart-column', t: 'Aprenda o que funciona', d: 'Visualizações, curtidas e comentários dos clipes publicados voltam para Métricas. O juiz de IA aprende com as suas decisões e com os resultados reais, menos os do YouTube.', alt: 'tela Métricas' },
       { img: 'painel', icon: 'layout-dashboard', t: 'Saiba sempre o que está acontecendo', d: 'O painel mostra o que está gravando, processando e esperando você, além das contas conectadas e do espaço em disco. A tela Status confere cada serviço.', alt: 'Painel' },
     ],
     blurred: 'nomes de criadores borrados',
@@ -215,7 +215,7 @@ const pt: Dict = {
     faqT: 'Perguntas frequentes',
     faq: [
       ['O AI Clipper é grátis?', 'Sim. O app é grátis. Algumas plataformas ou provedores de IA que você escolher conectar podem ter limites ou custos próprios.'],
-      ['O AI Clipper vê meus vídeos ou contas?', 'Seus vídeos, não: ficam no seu computador e vão direto para as plataformas. Nosso servidor guarda a sua conta do AI Clipper, as conexões feitas sem chaves (criptografadas) e fatos públicos sobre os canais que você clipa, sem o seu nome nem o seu e-mail: no lugar fica só um código embaralhado. O Suporte vê o que você mandar para ele. Os detalhes estão na Política de Privacidade.'],
+      ['O AI Clipper vê meus vídeos ou contas?', 'Seus vídeos, não: ficam no seu computador e vão direto para as plataformas. Nosso servidor guarda a sua conta do AI Clipper, as conexões feitas sem chaves (criptografadas), os dados do seu uso em texto (listas, histórico e números das publicações) e fatos públicos sobre os canais que você clipa, sem o seu nome nem o seu e-mail: no lugar fica só um código embaralhado. O Suporte vê o que você mandar para ele. Os detalhes estão na Política de Privacidade.'],
       ['Como desconecto o TikTok ou outra conta?', 'Abra Painel → Plataformas no app e clique em Desconectar. Você também pode tirar o acesso do app nas configurações de segurança de cada plataforma.'],
       ['Como apago meus dados?', 'Apague clipes e vídeos dentro do app, ou desinstale e remova a pasta. Apague a conta em Minha conta. Para dados enviados ao Suporte, mande um e-mail e apagamos em até 15 dias.'],
       ['Posso clipar qualquer streamer?', 'Só criadores que autorizaram você. Live pública não é autorização. Veja os Termos de Uso.'],
@@ -269,7 +269,7 @@ const es: Dict = {
     blocks: [
       { img: 'capturar', icon: 'radio', t: 'Captura desde cualquier lugar', d: 'Graba directos de Twitch y Kick al momento (puede empezar solo cuando un creador autorizado sale en vivo), procesa la última transmisión, los clips más vistos de Twitch, un enlace o un video de tu computadora.', alt: 'pantalla Capturar' },
       { img: 'revisao', icon: 'circle-check', t: 'Revisa antes de publicar', d: 'Cada clip llega con puntuación, título, descripción y hashtags sugeridos. Aprueba, rechaza, edita el texto, elige qué cuentas lo reciben o hazlo todo desde Telegram. Las acciones en lote resuelven muchos a la vez.', alt: 'pantalla Revisión' },
-      { img: 'metricas', icon: 'chart-column', t: 'Aprende qué funciona', d: 'Las vistas, likes y comentarios de tus clips publicados vuelven a Métricas. El juez de IA aprende de tus decisiones y de los resultados reales.', alt: 'pantalla Métricas' },
+      { img: 'metricas', icon: 'chart-column', t: 'Aprende qué funciona', d: 'Las vistas, likes y comentarios de tus clips publicados vuelven a Métricas. El juez de IA aprende de tus decisiones y de los resultados reales, menos los de YouTube.', alt: 'pantalla Métricas' },
       { img: 'painel', icon: 'layout-dashboard', t: 'Siempre sabes qué está pasando', d: 'El panel muestra lo que se está grabando, procesando y esperándote, además de tus cuentas conectadas y el espacio en disco. La pantalla Estado revisa cada servicio.', alt: 'Panel' },
     ],
     blurred: 'nombres de creadores difuminados',
@@ -322,7 +322,7 @@ const es: Dict = {
     faqT: 'Preguntas frecuentes',
     faq: [
       ['¿AI Clipper es gratis?', 'Sí. La app es gratis. Algunas plataformas o proveedores de IA que elijas conectar pueden tener sus propios límites o costos.'],
-      ['¿AI Clipper ve mis videos o cuentas?', 'Tus videos, no: se quedan en tu computadora y van directo a las plataformas. Nuestro servidor guarda tu cuenta de AI Clipper, las conexiones hechas sin claves (cifradas) y hechos públicos sobre los canales de los que haces clips, sin tu nombre ni tu correo: en su lugar queda solo un código hecho con una clave secreta. Soporte ve lo que le envías. Los detalles están en la Política de Privacidad.'],
+      ['¿AI Clipper ve mis videos o cuentas?', 'Tus videos, no: se quedan en tu computadora y van directo a las plataformas. Nuestro servidor guarda tu cuenta de AI Clipper, las conexiones hechas sin claves (cifradas), los datos de tu uso en texto (listas, historial y números de las publicaciones) y hechos públicos sobre los canales de los que haces clips, sin tu nombre ni tu correo: en su lugar queda solo un código hecho con una clave secreta. Soporte ve lo que le envías. Los detalles están en la Política de Privacidad.'],
       ['¿Cómo desconecto TikTok u otra cuenta?', 'Abre Panel → Plataformas en la app y haz clic en Desconectar. También puedes quitar el acceso de la app en la configuración de seguridad de cada plataforma.'],
       ['¿Cómo borro mis datos?', 'Borra clips y videos dentro de la app, o desinstálala y elimina su carpeta. Borra la cuenta en Mi cuenta. Para datos enviados a Soporte, escríbenos y los borramos en un máximo de 15 días.'],
       ['¿Puedo clipear a cualquier streamer?', 'Solo a creadores que te autorizaron. Un directo público no es una autorización. Consulta los Términos de Servicio.'],
