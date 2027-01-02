@@ -1,7 +1,7 @@
 ---
 // Páginas legais: uma por idioma (/en, /pt e /es), como o resto do site. /privacy e /terms, os endereços dados ao Google e ao TikTok, mostram o inglês.
 import Layout from './Layout.astro'
-import { EMAIL, LEGAL_DATE } from '../data'
+import { EMAIL, LEGAL_DATE, PAID_NOTICE_DAYS } from '../data'
 import { T, href, type Lang } from '../i18n'
 interface Props { lang: Lang; path: string; title: string; description: string; html: string }
 const { lang, path, title, description, html } = Astro.props
@@ -11,7 +11,7 @@ const { updated, here } = {
   pt: { updated: 'Última atualização', here: 'Nesta página' },
   es: { updated: 'Última actualización', here: 'En esta página' },
 }[lang]
-const texto = html.replaceAll('%%EMAIL%%', EMAIL).replace(/href="(\/[^"]*)"/g, (_, p) => `href="${href(lang, p)}"`)
+const texto = html.replaceAll('%%EMAIL%%', EMAIL).replaceAll('%%DAYS%%', String(PAID_NOTICE_DAYS)).replace(/href="(\/[^"]*)"/g, (_, p) => `href="${href(lang, p)}"`)
 const toc = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]])
 ---
 <Layout title={title} description={description} lang={lang} path={path}>
