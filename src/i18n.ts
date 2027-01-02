@@ -85,7 +85,7 @@ const en = {
   },
   download: {
     title: 'Download AI Clipper for Windows, free', meta: 'Download AI Clipper for Windows: free installer with automatic updates.',
-    h1: 'Download AI Clipper', lead: 'For Windows. Free today. Updates arrive automatically inside the app.', btn: 'Download for Windows', freeNote: 'Some features may become paid in the future, always with notice first.', notes: 'Release notes',
+    h1: 'Download AI Clipper', lead: 'For Windows. Free today. Updates arrive automatically inside the app.', btn: 'Download for Windows', notes: 'Release notes',
     pausedT: 'Sign-ups are paused.', paused: 'AI Clipper needs an account to open, and new ones will only be available at the official launch. If you already have an account, download and sign in as usual. Follow the news on',
     small: 'Signed updates. The installer is about 6 MB and downloads the AI models during setup.',
     startT: 'Get started', reqT: 'Requirements',
@@ -198,7 +198,7 @@ const pt: Dict = {
   },
   download: {
     title: 'Baixar o AI Clipper para Windows, grátis', meta: 'Baixe o AI Clipper para Windows: instalador grátis com atualização automática.',
-    h1: 'Baixe o AI Clipper', lead: 'Para Windows. Hoje é grátis. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', freeNote: 'Alguns recursos podem virar pagos no futuro, sempre com aviso antes.', notes: 'Novidades',
+    h1: 'Baixe o AI Clipper', lead: 'Para Windows. Hoje é grátis. As atualizações chegam sozinhas pelo app.', btn: 'Baixar para Windows', notes: 'Novidades',
     pausedT: 'Os cadastros estão pausados.', paused: 'O AI Clipper pede uma conta para abrir, e novas contas só no lançamento oficial. Se você já tem conta, baixe e entre normalmente. Acompanhe as novidades no',
     small: 'Atualizações assinadas. O instalador tem uns 6 MB e baixa os modelos de IA durante a instalação.',
     startT: 'Primeiros passos', reqT: 'Requisitos',
@@ -310,7 +310,7 @@ const es: Dict = {
   },
   download: {
     title: 'Descargar AI Clipper para Windows, gratis', meta: 'Descarga AI Clipper para Windows: instalador gratis con actualizaciones automáticas.',
-    h1: 'Descarga AI Clipper', lead: 'Para Windows. Hoy es gratis. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', freeNote: 'Algunas funciones pueden pasar a ser de pago en el futuro, siempre con aviso previo.', notes: 'Novedades',
+    h1: 'Descarga AI Clipper', lead: 'Para Windows. Hoy es gratis. Las actualizaciones llegan solas dentro de la app.', btn: 'Descargar para Windows', notes: 'Novedades',
     pausedT: 'Los registros están en pausa.', paused: 'AI Clipper pide una cuenta para abrirse, y las cuentas nuevas llegarán con el lanzamiento oficial. Si ya tienes cuenta, descarga y entra como siempre. Sigue las novedades en',
     small: 'Actualizaciones firmadas. El instalador pesa unos 6 MB y descarga los modelos de IA durante la instalación.',
     startT: 'Primeros pasos', reqT: 'Requisitos',
