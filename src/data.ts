@@ -2,7 +2,8 @@
 export const REPO = 'https://github.com/Gabriel-Bastiani/ai-clipper-download'
 export const DISCORD = 'https://discord.gg/NE6Q4MVpvD'
 export const EMAIL = 'contatogabrielvalverde@gmail.com'
-/** Data dos Termos e da Privacidade: tem que ser igual ao TERMS_VERSION do servidor de contas. */
+/** Data dos Termos e da Privacidade: tem que ser igual ao TERMS_VERSION do servidor de contas.
+ *  PROVISÓRIA nesta versão: o texto mudou, então no dia do lançamento troque pela data do dia, aqui e nos lugares listados no PR. */
 export const LEGAL_DATE = '2027-01-01'
 /** Dias de aviso antes de um recurso gratuito virar pago. Aparece nos Termos (item 9) e na pergunta "É grátis?", nos 3 idiomas. */
 export const PAID_NOTICE_DAYS = 30

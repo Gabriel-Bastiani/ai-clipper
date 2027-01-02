@@ -18,7 +18,7 @@ Este repositório guarda o site público do AI Clipper (páginas, Política de P
 - Quatro enquadramentos, com escolha por clipe: jogo inteiro, ampliado ou com a câmera em cima.
 - Capa automática, no momento que você escolher ou com uma imagem fixa por conta (YouTube e Facebook).
 - Nada é publicado sem a sua aprovação, no app ou pelo Telegram.
-- No TikTok, por enquanto o app só publica em privado; para sair público, ele prepara tudo e você posta à mão.
+- No TikTok, por enquanto, ele prepara o vídeo e o texto e você posta à mão.
 - Métricas dos clipes publicados voltam para o app, e o juiz de IA aprende com elas.
 - **Privado de verdade:** vídeos e clipes ficam no seu computador e nunca passam pelo servidor do AI Clipper, que guarda a conta, os seus registros em texto e as conexões feitas sem chaves. O que vai para ele está na Política de Privacidade.
 - Português, English e Español.

@@ -100,7 +100,7 @@ const bars = Array.from({ length: 90 }, (_, k) => {
       <form id="contas" data-btn={JSON.stringify(t.okBtn)} data-done={JSON.stringify(t.okDone)}>
         <fieldset data-cascata="volta" class="grid gap-2.5">
           <legend class="mb-3 text-lg font-bold">{t.okLabel}</legend>
-          {['YouTube Shorts', 'TikTok', 'Instagram Reels'].map((n, i) => (
+          {['YouTube Shorts', 'Instagram Reels', 'Facebook Reels'].map((n, i) => (
             <label class="flex min-h-[60px] cursor-pointer items-center gap-3.5 rounded-xl bg-white px-4 text-[1.06rem] font-semibold">
               <input type="checkbox" checked={i < 2} class="h-[22px] w-[22px] shrink-0 accent-violet" /><span>{n}</span><span class="ml-auto font-normal text-soft">{t.okHandle}</span>
             </label>
