@@ -18,12 +18,11 @@ export async function latest(): Promise<{ version: string; exe: string; date: st
   }
 }
 
-/** Aviso de cadastros pausados na página de download. Desligado: o cadastro fica aberto na 1.16.0. Só ligar junto com a chave signup_open do servidor de contas. */
+/** Aviso de cadastros pausados na página de download. Desligado: o cadastro fica aberto na 2.0.0. Só ligar junto com a chave signup_open do servidor de contas. */
 export const SIGNUP_PAUSED: boolean = false
-/** A conta só é exigida da 1.16.0 em diante: antes disso, o aviso de cadastros não aparece. */
+/** A conta só é exigida da 2.0.0 em diante: antes disso, o aviso de cadastros não aparece. */
 export function needsAccount(version: string) {
-  const [a, b] = version.split('.').map(Number)
-  return a > 1 || (a === 1 && b >= 16)
+  return Number(version.split('.')[0]) >= 2
 }
 
 /** Lugar da conta e da Comunidade no topo, no menu do celular e no rodapé. Vazio = não aparece.

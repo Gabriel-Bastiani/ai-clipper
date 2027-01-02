@@ -27,7 +27,7 @@ Este repositório guarda o site público do AI Clipper (páginas, Política de P
 |---|---|
 | ![Painel](public/shots/painel.jpg) | ![Métricas](public/shots/metricas.jpg) |
 
-Prints da versão 1.16, com nomes e números de exemplo.
+Prints da versão 2.0, com nomes e números de exemplo.
 
 ## Políticas
 
